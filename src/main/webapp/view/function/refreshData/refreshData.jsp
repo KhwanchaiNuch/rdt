@@ -1,0 +1,30 @@
+
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<div class="modal fade bd-example-modal-lg" id="modalRefreshData">
+    <div class="modal-dialog modal-l modalRefreshData" style="max-width: 70% !important;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="modal_refreshData_title">Run Graph</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="card-body">
+                    <div class="row" id="modal_refreshData_detail">
+                     
+                    </div>                     
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                <button id="modal_submit" type="submit" class="btn btn-primary" onclick="refreshData.againRefreshData('Skip');"> Skip </button>
+                <button id="modal_submit" type="submit" class="btn btn-primary" onclick="refreshData.againRefreshData('Execute');"> Execute </button>
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->

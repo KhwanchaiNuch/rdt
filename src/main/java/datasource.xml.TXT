@@ -1,0 +1,499 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:jee="http://www.springframework.org/schema/jee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+  http://www.springframework.org/schema/jee http://www.springframework.org/schema/jee/spring-jee.xsd">
+
+  <bean class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+    <property name="locations" value="classpath:datasource.properties"/>
+  </bean>
+
+ <!-- Deploy to Local Server -->
+<!--
+     <bean id="etlBay"
+		class="org.springframework.jdbc.datasource.DriverManagerDataSource">
+		<property name="driverClassName" value="${jdbc.driver}" />
+		<property name="url"
+			value="${jdbc.url}${jdbc.schema.etl}" />
+		<property name="username" value="${jdbc.username}" />
+		<property name="password" value="${jdbc.password}" />
+	</bean>
+	<bean id="af1Bay"
+		class="org.springframework.jdbc.datasource.DriverManagerDataSource">
+        <property name="driverClassName" value="${jdbc.driver}" />
+        <property name="url"
+            value="${jdbc.url}${jdbc.schema.af1}" />
+        <property name="username" value="${jdbc.username}" />
+        <property name="password" value="${jdbc.password}" />
+	</bean>
+	<bean id="stgBay"
+		class="org.springframework.jdbc.datasource.DriverManagerDataSource">
+        <property name="driverClassName" value="${jdbc.driver}" />
+        <property name="url"
+            value="${jdbc.url}${jdbc.schema.stg}" />
+        <property name="username" value="${jdbc.username}" />
+        <property name="password" value="${jdbc.password}" />
+	</bean>
+-->
+
+<!-- Deploy to Tomcat Server -->
+<!--
+<bean id="af1Bay" class="org.springframework.jndi.JndiObjectFactoryBean">
+	<property name="jndiName" value="java:comp/env/jdbc/af1"/>
+</bean>
+<bean id="etlBay" class="org.springframework.jndi.JndiObjectFactoryBean">
+	<property name="jndiName" value="java:comp/env/jdbc/etl"/>
+</bean>
+<bean id="stgBay" class="org.springframework.jndi.JndiObjectFactoryBean">
+	<property name="jndiName" value="java:comp/env/jdbc/stg"/>
+</bean>
+-->
+
+
+<!-- Deploy to Tomcat Server KS-->
+<!--
+<bean id="af1Bay" class="org.springframework.jndi.JndiObjectFactoryBean">
+	<property name="jndiName" value="java:comp/env/jdbc/af1"/>
+</bean>
+<bean id="etlBay" class="org.springframework.jndi.JndiObjectFactoryBean">
+	<property name="jndiName" value="java:comp/env/jdbc/etlKs"/>
+</bean>
+<bean id="stgBay" class="org.springframework.jndi.JndiObjectFactoryBean">
+	<property name="jndiName" value="java:comp/env/jdbc/stgKs"/>
+</bean>
+-->
+
+<!-- Deploy to Websphere Server -->
+
+<bean id="af1Bay" class="org.springframework.jndi.JndiObjectFactoryBean">
+	<property name="jndiName" value="jdbc/afDS"/>
+</bean>
+<bean id="etlBay" class="org.springframework.jndi.JndiObjectFactoryBean">
+	<property name="jndiName" value="jdbc/etlDS"/>
+</bean>
+<bean id="stgBay" class="org.springframework.jndi.JndiObjectFactoryBean">
+	<property name="jndiName" value="jdbc/stgDS"/>
+</bean>
+
+
+
+    <bean id="queryAF1" class="com.rdt.dao.Query">
+        <property name="dataSource" ref="af1Bay" />
+    </bean>
+    <bean id="queryETL" class="com.rdt.dao.Query">
+        <property name="dataSource" ref="etlBay" />
+    </bean>
+
+
+    <bean id="exportDsDao" class="com.rdt.dao.ExportDsDao">
+        <property name="dataSource" ref="etlBay" />
+    </bean>
+
+	<bean id="menuDao" class="com.rdt.dao.MenuDao">
+		<property name="dataSource" ref="af1Bay" />
+	</bean>
+	<bean id="errMsgDao" class="com.rdt.dao.ErrMsgDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="showFieldDao" class="com.rdt.dao.ShowFieldDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="possibleValueDao" class="com.rdt.dao.PossibleValueDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="mdBotClassificationDao" class="com.rdt.dao.MdBotClassificationDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="mdCalendarDao" class="com.rdt.dao.MdCalendarDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="mdMappingCodeDao" class="com.rdt.dao.MdMappingCodeDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="mdFxDao" class="com.rdt.dao.MdFxDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="mdFxTransDao" class="com.rdt.dao.MdFxTransDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="mdFxOstDao" class="com.rdt.dao.MdFxOstDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="mdLosFinalDao" class="com.rdt.dao.MdLosFinalDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="dsIroDao" class="com.rdt.dao.DsIroDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="mdFxOthersDao" class="com.rdt.dao.MdFxOthersDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="mdDocRefDao" class="com.rdt.dao.MdDocRefDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="mdDrvTransDao" class="com.rdt.dao.MdDrvTransDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="mdTxPurposeInfoDao" class="com.rdt.dao.MdTxPurposeInfoDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="dsFtxDao" class="com.rdt.dao.DsFtxDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="rdtFtxDao" class="com.rdt.dao.rdtFtxDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="dsIboDao" class="com.rdt.dao.DsIboDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="dsFpssDao" class="com.rdt.dao.DsFpssDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="dsFpsfDao" class="com.rdt.dao.DsFpsfDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="dsOpaDao" class="com.rdt.dao.DsOpaDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="roleTableDao" class="com.rdt.dao.RoleTableDao">
+		<property name="dataSource" ref="af1Bay" />
+	</bean>
+
+	<bean id="logHdrDao" class="com.rdt.dao.AuditLogHdrDao">
+		<property name="dataSource" ref="af1Bay" />
+	</bean>
+
+	<bean id="logDtlDao" class="com.rdt.dao.AuditLogDtlDao">
+		<property name="dataSource" ref="af1Bay" />
+	</bean>
+	<bean id="rptSetupDao" class="com.rdt.dao.RptSetupDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="mdArRelArDao" class="com.rdt.dao.MdArRelArDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="mdArRelIpDao" class="com.rdt.dao.MdArRelIpDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="mdArRelFiDao" class="com.rdt.dao.MdArRelFiDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="mdCusDao" class="com.rdt.dao.MdCusDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="vIpNameDao" class="com.rdt.dao.VIpNameDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="vWebDsDarDao" class="com.rdt.dao.VWebDsDarDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="dsFtsDao" class="com.rdt.dao.DsFtsDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="dsBlsDao" class="com.rdt.dao.DsBlsDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="dsArsDao" class="com.rdt.dao.DsArsDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="mdIpiDao" class="com.rdt.dao.MdIpiDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="mdIpIdDao" class="com.rdt.dao.MdIpIdDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="mdIpiMonthlyDao" class="com.rdt.dao.MdIpiMonthlyDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="mdDarDao" class="com.rdt.dao.MdDarDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="mdCosDao" class="com.rdt.dao.MdCosDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="mdCcsDao" class="com.rdt.dao.MdCcsDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="mdCrsDao" class="com.rdt.dao.MdCrsDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="mdFlaDao" class="com.rdt.dao.MdFlaDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="mdFxpDao" class="com.rdt.dao.MdFxpDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+    <bean id="mdFxpFinalDao" class="com.rdt.dao.MdFxpFinalDao">
+        <property name="dataSource" ref="etlBay" />
+    </bean>
+	<bean id="mdFxmDao" class="com.rdt.dao.MdFxmDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="mdFxmRelFinalDao" class="com.rdt.dao.MdFxmRelFinalDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="dsFcpDao" class="com.rdt.dao.DsFcpDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+
+	<bean id="mdFxuDao" class="com.rdt.dao.MdFxuDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="mdIntSchd" class="com.rdt.dao.MdIntSchdDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="glMappingDao" class="com.rdt.dao.GLMappingDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="mdGlBalanceDao" class="com.rdt.dao.MdGlBalanceDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="dsBsmDao" class="com.rdt.dao.DsBsmDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="versionPeriodDao" class="com.rdt.dao.VersionPeriodDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="mdDepositDao" class="com.rdt.dao.MdDepositDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="mdDepositOstDao" class="com.rdt.dao.MdDepositOstDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="mdLtxDao" class="com.rdt.dao.MdLtxDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="mdReasonDao" class="com.rdt.dao.MdReasonDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="ConfigShowHideField" class="com.rdt.dao.ConfigShowHideFieldDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="dsLpsDao" class="com.rdt.dao.DsLpsDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="mdLoanOstDao" class="com.rdt.dao.MdLoanOstDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="dsLsbDao" class="com.rdt.dao.DsLsbDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="dsTdrDao" class="com.rdt.dao.DsTdrDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="dsTcsDao" class="com.rdt.dao.DsTcsDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+
+	<bean id="mdLarDao" class="com.rdt.dao.MdLarDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="dsAmsDao" class="com.rdt.dao.DsAmsDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="dsDcdDao" class="com.rdt.dao.DsDcdDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="dsCarDao" class="com.rdt.dao.DsCarDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="mdFxMonthlyDao" class="com.rdt.dao.MdFxMonthlyDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="mdDrvDao" class="com.rdt.dao.MdDrvDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="mdDrvMonthlyDao" class="com.rdt.dao.MdDrvMonthlyDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="mdNonDrvDao" class="com.rdt.dao.MdNonDrvDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="mdNonDrvMonthlyDao" class="com.rdt.dao.MdNonDrvMonthlyDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="dsSwaDao" class="com.rdt.dao.DsSwaDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="mdDrvOstDao" class="com.rdt.dao.MdDrvOstDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="dsEpeDao" class="com.rdt.dao.DsEpeDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+
+	<bean id="dfDwtDao" class="com.rdt.dao.DfDwtDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="vExchRateDao" class="com.rdt.dao.VExchRateDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="vSpotRateDao" class="com.rdt.dao.VSpotRateDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="dfSlbDao" class="com.rdt.dao.DfSlbDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="dfOlbDao" class="com.rdt.dao.DfOlbDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="mdBdaDao" class="com.rdt.dao.MdBdaDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="vFtsSpotDao" class="com.rdt.dao.VFtsSpotDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="vArPtxDao" class="com.rdt.dao.VArPtxDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="vFtsFlowNewDao" class="com.rdt.dao.VFtsFlowNewDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="vFtsFlowDao" class="com.rdt.dao.VFtsFlowDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="vArLtxTransDao" class="com.rdt.dao.VArLtxTransDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+	<bean id="mdDebtInstDao" class="com.rdt.dao.MdDebtInstDao">
+		<property name="dataSource" ref="etlBay" />
+
+	</bean>
+	<bean id="mdEquityInstDao" class="com.rdt.dao.MdEquityInstDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+
+
+	<bean id="dsLmsDao" class="com.rdt.dao.DsLmsDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="mdEbsFinalDao" class="com.rdt.dao.MdEbsFinalDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="dsDipDao" class="com.rdt.dao.DsDipDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="mdCollateralDao" class="com.rdt.dao.MdCollateralDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="user" class="com.rdt.dao.UserDao">
+          <property name="dataSource"  ref="af1Bay" />
+    </bean>
+    <bean id="exportOrImportDao" class="com.rdt.dao.ExportOrImportDao">
+          <property name="dataSource"  ref="etlBay" />
+    </bean>
+	<bean id="dataInquiryLtxDao" class="com.rdt.dao.DataInquiryLtxDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="dataInquiryFtxDao" class="com.rdt.dao.DataInquiryFtxDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="mdWebShowFieldGroupDao" class="com.rdt.dao.MdWebShowFieldGroupDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="intCustomerRelateDao" class="com.rdt.dao.IntCustomerRelateDao">
+		<property name="dataSource" ref="stgBay" />
+	</bean>
+	<bean id="ipiRequestDao" class="com.rdt.dao.IpiRequestDao">
+		<property name="dataSource" ref="stgBay" />
+	</bean>
+	<bean id="dsFtuDao" class="com.rdt.dao.DsFtuDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="LarNewDao" class="com.rdt.dao.LarNewDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="dsCarNewDao" class="com.rdt.dao.DsCarNewDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="mdSmdDao" class="com.rdt.dao.MdSmdDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="dsOprcDao" class="com.rdt.dao.DsOprcDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="dsOprsDao" class="com.rdt.dao.DsOprsDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="dsOprfDao" class="com.rdt.dao.DsOprfDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="mdCosTransDao" class="com.rdt.dao.MdCosTransDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+    <bean id="fxCustDao" class="com.rdt.dao.FxCustDao">
+        <property name="dataSource" ref="stgBay" />
+    </bean>
+    <bean id="fxCustAddrDao" class="com.rdt.dao.FxCustAddrDao">
+        <property name="dataSource" ref="etlBay" />
+    </bean>
+    <bean id="fxFormDao" class="com.rdt.dao.FxFormDao">
+        <property name="dataSource" ref="etlBay" />
+    </bean>
+    <bean id="jasper" class="com.rdt.service.JasperService">
+        <property name="dataSource" ref="etlBay" />
+    </bean>
+    <bean id="mdEbsDao" class="com.rdt.dao.MdEbsDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="mdEbsTransDao" class="com.rdt.dao.MdEbsTransDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="dsIvpDao" class="com.rdt.dao.DsIvpDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="dsMlarDao" class="com.rdt.dao.DsMlarDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+	<bean id="mdIpiSearchDao" class="com.rdt.dao.MdIpiSearchDao">
+		<property name="dataSource" ref="etlBay" />
+	</bean>
+</beans>

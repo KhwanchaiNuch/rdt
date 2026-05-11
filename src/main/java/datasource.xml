@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:jee="http://www.springframework.org/schema/jee"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+  http://www.springframework.org/schema/jee http://www.springframework.org/schema/jee/spring-jee.xsd">
+
+	<bean
+		class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+		<property name="locations"
+			value="classpath:datasource.properties" />
+			
+	</bean>
+	<!-- Deploy to Local Server -->
+ <bean id="rdtRef"
+		class="org.springframework.jdbc.datasource.DriverManagerDataSource">
+		<property name="driverClassName" value="${jdbc.driver}" />
+		<property name="url" value="${jdbc.url}${jdbc.schema.rdt}" />
+		<property name="username" value="${jdbc.username}" />
+		<property name="password" value="${jdbc.password}" />
+	</bean>
+	<bean id="af1Ref"
+		class="org.springframework.jdbc.datasource.DriverManagerDataSource">
+		<property name="driverClassName" value="${jdbc.driver}" />
+		<property name="url" value="${jdbc.url}${jdbc.schema.af1}" />
+		<property name="username" value="${jdbc.username}" />
+		<property name="password" value="${jdbc.password}" />
+	</bean> 
+	<!-- Deploy to Websphere Server -->
+   <!--  <bean id="af1Ref" class="org.springframework.jndi.JndiObjectFactoryBean"> 
+		<property name="jndiName" value="jdbc/afDS" />
+	</bean>
+
+	<bean id="rdtRef" class="org.springframework.jndi.JndiObjectFactoryBean">
+		<property name="jndiName" value="jdbc/rdtDS" />
+	</bean>  --> 
+
+ 
+	<bean id="queryAF1" class="com.rdt.dao.Query">
+		<property name="dataSource" ref="af1Ref" />
+	</bean> 
+	<bean id="queryRDT" class="com.rdt.dao.Query">
+		<property name="dataSource" ref="rdtRef" />
+	</bean> 
+
+
+	<bean id="logDtlDao" class="com.rdt.dao.AuditLogDtlDao">
+		<property name="dataSource" ref="af1Ref" />
+	</bean>
+	<bean id="logHdrDao" class="com.rdt.dao.AuditLogHdrDao">
+		<property name="dataSource" ref="af1Ref" />
+	</bean>
+	<bean id="errMsgDao" class="com.rdt.dao.ErrMsgDao">
+		<property name="dataSource" ref="rdtRef" />
+	</bean>
+	<bean id="exportDsDao" class="com.rdt.dao.ExportDsDao">
+		<property name="dataSource" ref="rdtRef" />
+	</bean>
+	<bean id="exportMenuDao" class="com.rdt.dao.ExportMenuDao">
+		<property name="dataSource" ref="af1Ref" />
+	</bean>
+	<bean id="mdBotClassificationDao"
+		class="com.rdt.dao.MdBotClassificationDao">
+		<property name="dataSource" ref="rdtRef" />
+	</bean>
+	<bean id="mdReasonDao" class="com.rdt.dao.MdReasonDao">
+		<property name="dataSource" ref="rdtRef" />
+	</bean>
+	<bean id="mdWebShowFieldGroupDao"
+		class="com.rdt.dao.MdWebShowFieldGroupDao">
+		<property name="dataSource" ref="rdtRef" />
+	</bean>
+	<bean id="menuDao" class="com.rdt.dao.MenuDao">
+		<property name="dataSource" ref="af1Ref" />
+	</bean>
+	<bean id="possibleValueDao" class="com.rdt.dao.PossibleValueDao">
+		<property name="dataSource" ref="rdtRef" />
+	</bean>
+	<bean id="roleTableDao" class="com.rdt.dao.RoleTableDao">
+		<property name="dataSource" ref="af1Ref" />
+	</bean>
+	<bean id="rptSetupDao" class="com.rdt.dao.RptSetupDao">
+		<property name="dataSource" ref="rdtRef" />
+	</bean>
+	<bean id="showFieldDao" class="com.rdt.dao.ShowFieldDao">
+		<property name="dataSource" ref="rdtRef" />
+	</bean>
+	<bean id="user" class="com.rdt.dao.UserDao">
+		<property name="dataSource" ref="af1Ref" />
+	</bean>
+		 <bean id="config" class="com.rdt.dao.ConfigDao">
+      <property name="dataSource"  ref="af1Ref" />    
+  	</bean>
+
+
+</beans>

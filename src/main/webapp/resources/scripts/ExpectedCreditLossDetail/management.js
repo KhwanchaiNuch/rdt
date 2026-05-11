@@ -1,0 +1,329 @@
+var selectRemove = [];
+/*var expectedCreditLossDetails  = {};
+var finalExpectedCreditLossDetails  = {};*/
+var management = function(){
+	return {
+		add  : function(mode){
+			expectedCreditLossDetails  = {};
+			finalExpectedCreditLossDetails  = {};
+			configData = {};
+			configData.mode = "add"
+			mode = 'add';
+			console.log("mode : ",mode);	
+			
+			document.getElementById("modaltitle").innerHTML = 'Add New Expected Credit Loss Details';
+
+			$('#reservationdate').datetimepicker({format: 'DD/MM/YYYY',});
+		
+			
+			$("#data_date").val(''); $( "#data_date" ).removeClass("is-invalid");
+			$("#account_id").val(''); $( "#account_id" ).removeClass("is-invalid");
+			$("#probability_of_default").val(''); $( "#probability_of_default" ).removeClass("is-invalid");
+			$("#loss_given_default").val(''); $( "#loss_given_default" ).removeClass("is-invalid");
+			$("#drawn_exposure_at_default_drawn_ead_in_baht").val(''); $( "#drawn_exposure_at_default_drawn_ead_in_baht" ).removeClass("is-invalid");
+			$("#drawn_expected_credit_loss_drawn_ecl_in_baht").val(''); $( "#drawn_expected_credit_loss_drawn_ecl_in_baht" ).removeClass("is-invalid");
+			$("#drawn_provision_for_loan_loss_amount_in_baht").val(''); $( "#drawn_provision_for_loan_loss_amount_in_baht" ).removeClass("is-invalid");
+			
+			$("#undrawn_exposure_at_default_undrawn_ead_in_baht").val(''); $( "#undrawn_exposure_at_default_undrawn_ead_in_baht" ).removeClass("is-invalid");		
+			$("#undrawn_expected_credit_loss_undrawn_ecl_in_baht").val(''); $( "#undrawn_expected_credit_loss_undrawn_ecl_in_baht" ).removeClass("is-invalid");				
+			$("#undrawn_provision_for_loan_loss_amount_in_baht").val(''); $( "#undrawn_provision_for_loan_loss_amount_in_baht" ).removeClass("is-invalid");
+			/*if(mode){
+			document.getElementById("modaltitle").innerHTML = 'Add New Expected Credit Loss Details';	
+			$("#editModal").modal({ backdrop: "static", keyboard: false, show: true });
+			}*/
+			//expectedCreditLossDetails = {};
+			$("#editModal").modal({ backdrop: "static", keyboard: false, show: true });
+	
+		},
+		edit : function(m){
+			configData = {};
+            configData.mode = "edit"
+            mode = m;
+			document.getElementById("modaltitle").innerHTML = 'Edit Expected Credit Loss Details';
+			if(mode == 'copy'){
+				configData.mode = "copy"
+				mode = 'copy';
+				document.getElementById("modaltitle").innerHTML = 'Copy Expected Credit Loss Details';
+			}
+						
+			/*if(mode != 'copy'){
+			document.getElementById("modaltitle").innerHTML = 'Edit Expected Credit Loss Details';
+			}
+			else{
+			document.getElementById("modaltitle").innerHTML = 'Copy Expected Credit Loss Details';	
+			}*/
+			
+			$("#data_date").val(''); $( "#data_date" ).removeClass("is-invalid");
+			$("#account_id").val(''); $( "#account_id" ).removeClass("is-invalid");
+			$("#probability_of_default").val(''); $( "#probability_of_default" ).removeClass("is-invalid");
+			$("#loss_given_default").val(''); $( "#loss_given_default" ).removeClass("is-invalid");
+			$("#drawn_exposure_at_default_drawn_ead_in_baht").val(''); $( "#drawn_exposure_at_default_drawn_ead_in_baht" ).removeClass("is-invalid");
+			$("#drawn_expected_credit_loss_drawn_ecl_in_baht").val(''); $( "#drawn_expected_credit_loss_drawn_ecl_in_baht" ).removeClass("is-invalid");
+			$("#drawn_provision_for_loan_loss_amount_in_baht").val(''); $( "#drawn_provision_for_loan_loss_amount_in_baht" ).removeClass("is-invalid");
+
+			$("#undrawn_exposure_at_default_undrawn_ead_in_baht").val(''); $( "#undrawn_exposure_at_default_undrawn_ead_in_baht" ).removeClass("is-invalid");		
+			$("#undrawn_expected_credit_loss_undrawn_ecl_in_baht").val(''); $( "#undrawn_expected_credit_loss_undrawn_ecl_in_baht" ).removeClass("is-invalid");				
+			$("#undrawn_provision_for_loan_loss_amount_in_baht").val(''); $( "#undrawn_provision_for_loan_loss_amount_in_baht" ).removeClass("is-invalid");			
+			$("#editModal").modal({ backdrop: "static", keyboard: false, show: true });
+			
+			var data = JSON.stringify(expectedCreditLossDetails);
+			if(PrgMode == 'FINAL'){
+				data = JSON.stringify(finalExpectedCreditLossDetails)
+			}
+			
+			console.log("data : ",data);
+			
+			$.ajax({
+				url: '/rdt/maintenance/crd/expectedcreditlossdetail/detail',
+				type: "POST",
+				data: data, // look data
+				contentType: 'expectedcreditlossdetail/json; charset=utf-8',
+				dataType: "json",
+				crossDomain: true,
+				success: function(res){
+					console.log("res : ",res);
+					expectedCreditLossDetails = res.expectedCreditLossDetails;
+					finalExpectedCreditLossDetails = res.finalExpectedCreditLossDetails;
+					//console.log("expectedCreditLossDetails : ",expectedCreditLossDetails);
+									
+					$("#data_date").val(expectedCreditLossDetails.data_date); 
+					$("#account_id").val(expectedCreditLossDetails.account_id);
+					$("#probability_of_default").val(expectedCreditLossDetails.probability_of_default_pd);
+					$("#loss_given_default").val(expectedCreditLossDetails.loss_given_default_lgd);
+					$("#drawn_exposure_at_default_drawn_ead_in_baht").val(expectedCreditLossDetails.drawn_exposure_at_default_drawn_ead_in_baht);
+					$("#drawn_expected_credit_loss_drawn_ecl_in_baht").val(expectedCreditLossDetails.drawn_expected_credit_loss_drawn_ecl_in_baht);
+					$("#drawn_provision_for_loan_loss_amount_in_baht").val(expectedCreditLossDetails.drawn_provision_for_loan_loss_amount_in_baht); 
+					$("#undrawn_exposure_at_default_undrawn_ead_in_baht").val(expectedCreditLossDetails.undrawn_exposure_at_default_undrawn_ead_in_baht);
+					$("#undrawn_expected_credit_loss_undrawn_ecl_in_baht").val(expectedCreditLossDetails.undrawn_expected_credit_loss_undrawn_ecl_in_baht);
+					$("#undrawn_provision_for_loan_loss_amount_in_baht").val(expectedCreditLossDetails.undrawn_provision_for_loan_loss_amount_in_baht);
+					$( "#data_date" ).removeClass("is-invalid");
+					$( "#account_id" ).removeClass("is-invalid");
+					$( "#drawnECL" ).removeClass("is-invalid");
+					$( "#drawn_provision_for_loan_loss_amount_in_baht" ).removeClass("is-invalid");
+					$("#dept_code").val(expectedCreditLossDetails.dept_code); 
+					
+					if(mode == 'copy'){ 
+						delete expectedCreditLossDetails['OBJID'];
+						delete expectedCreditLossDetails['GRPHID'];
+					}
+					
+					
+				}, error : function(xhr, ajaxOption, throwError){
+					toastr.error("Get Data Error");
+				}
+			});
+		},
+		copy : function (obj) {
+			console.log("obj : ",obj);
+			expectedCreditLossDetails = obj;
+			delete expectedCreditLossDetails["GRPHID"];
+			management.edit('copy');
+			
+		},
+		submit : function(){
+			//configData = {};
+			configData.mode = mode; 
+			configData.data = {}
+			configData.data = expectedCreditLossDetails;
+			//console.log("Data Submit : "+configData.data);
+			
+			configData.data.data_date = $("#data_date").val() || '';
+			configData.data.account_id = $("#account_id").val() || '';
+			configData.data.probability_of_default_pd = $("#probability_of_default").val() || '';
+			configData.data.loss_given_default_lgd = $("#loss_given_default").val() || '';
+			configData.data.drawn_exposure_at_default_drawn_ead_in_baht = $("#drawn_exposure_at_default_drawn_ead_in_baht").val() || '';
+			configData.data.drawn_expected_credit_loss_drawn_ecl_in_baht = $("#drawn_expected_credit_loss_drawn_ecl_in_baht").val() || '';
+			configData.data.drawn_provision_for_loan_loss_amount_in_baht = $("#drawn_provision_for_loan_loss_amount_in_baht").val() || '';
+			configData.data.undrawn_exposure_at_default_undrawn_ead_in_baht = $("#undrawn_exposure_at_default_undrawn_ead_in_baht").val() || '';
+			configData.data.undrawn_expected_credit_loss_undrawn_ecl_in_baht = $("#undrawn_expected_credit_loss_undrawn_ecl_in_baht").val() || '';
+			configData.data.undrawn_provision_for_loan_loss_amount_in_baht = $("#undrawn_provision_for_loan_loss_amount_in_baht").val() || '';
+			configData.data.dept_code = $("#dept_code").val() || '';
+			configData.finalExpectedCreditLossDetails = finalExpectedCreditLossDetails;		
+			
+			if(configData.data.data_date == ''){$( "#data_date" ).addClass("is-invalid"); }else{$( "#data_date" ).removeClass("is-invalid");}
+			if(configData.data.account_id == ''){$( "#account_id" ).addClass("is-invalid"); }else{$( "#account_id" ).removeClass("is-invalid");}
+			if(configData.data.drawn_expected_credit_loss_drawn_ecl_in_baht == ''){$( "#drawn_expected_credit_loss_drawn_ecl_in_baht" ).addClass("is-invalid"); }else{$( "#drawn_expected_credit_loss_drawn_ecl_in_baht" ).removeClass("is-invalid");}
+			if(configData.data.drawn_provision_for_loan_loss_amount_in_baht == ''){$( "#drawn_provision_for_loan_loss_amount_in_baht" ).addClass("is-invalid"); }else{$( "#drawn_provision_for_loan_loss_amount_in_baht" ).removeClass("is-invalid");}
+			
+			var search_data_date = $("#search_data_date").val();
+			if(configData.data.data_date != '' && configData.data.account_id != '' 
+			&& configData.data.drawn_expected_credit_loss_drawn_ecl_in_baht != '' &&configData.data.drawn_provision_for_loan_loss_amount_in_baht != '' 
+			 ){
+				console.log("Config Data : ",configData);
+				$.ajax({
+					url: '/rdt/maintenance/crd/expectedcreditlossdetail/processing',
+					type: "POST",
+					data: JSON.stringify(configData),
+					contentType: 'expectedcreditlossdetail/json; charset=utf-8',
+					dataType: "json",
+					crossDomain: true,
+					success: function(res){
+						console.log("Detail : ",res);
+						if(res.status == "SUCCESS"){
+							toastr.success('Save Data Successfully');
+								//page.search(numPage);
+								$("#editModal").modal("hide");
+								//page.search(numPage);
+								if (PrgMode == 'MANAGEMENT') {
+									objDetail = configData.data;
+							   	   page.search(numPage);
+								}
+	
+						}else{
+							toastr.error('Failed added data ! ' + res.msg);
+						}
+						
+					}, error: function(xhr, ajaxOptions, thrownError) {
+						toastr.error('Failed added data ! Please inform the relevant person.');
+					}
+				});
+			}
+		},
+		selectRowDelete : function(){
+			var type = [];
+			$("input[name='selectRow']:checked").each(function (i) {
+                type[i] = $(this).val();
+            });
+
+			if(type.length > 0){
+				document.getElementById("txtSelectRowDelete").innerHTML = "Selected : &nbsp;"+type.length+"&nbsp; Rows"; 
+			}else{
+				document.getElementById("txtSelectRowDelete").innerHTML = ""; 
+			}
+		},
+		remove : function(){
+			selectRemove = [];
+			$("input[name='selectRow']:checked").each(function (i) {
+                selectRemove[i] = $(this).val();
+            });
+			console.log(selectRemove);
+			$("#modal-delete").modal({ backdrop: "static", keyboard: false, show: true });
+			document.getElementById('modal_delete_data').innerHTML=''+selectRemove.length;
+		
+		},
+		confirmRemove : function(){
+			$("#modal-delete").modal("hide");
+			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			
+			var data = {};
+
+			data.objIds = selectRemove.toString();
+			console.log('data : ',data);
+			var res = $.ajax({
+				url: '/rdt/maintenance/crd/expectedcreditlossdetail/remove',
+				type: "POST",	
+				data: JSON.stringify(data), // look here!
+				contentType: 'application/json; charset=utf-8',
+				dataType: "json",
+				crossDomain: true,
+				success: function(res) {
+					console.log(res);
+					
+					if(res.status == 'SUCCESS'){
+						setTimeout(function() {
+							toastr.success(res.msg);
+							$("#loadingModal").modal("hide");
+						}, 500);
+						document.getElementById("txtSelectRowDelete").innerHTML = ""; 
+						page.search(numPage);
+					}else{
+						setTimeout(function() {
+							toastr.error(res.msg);
+							$("#loadingModal").modal("hide");
+						}, 500);
+				
+						
+					}
+			
+				}, error: function(xhr, ajaxOptions, thrownError) {					
+					setTimeout(function() {
+						toastr.error('Failed Delete ! ');
+						$("#loadingModal").modal("hide");
+					}, 500)
+				
+				}
+			});
+		},
+		selectCreditAccount: function (id) {
+			objSelected = {};
+			objSelected.id = id;
+			$("#search_select_CreditAccount").val('');
+			document.getElementById("dataTableCreditAccount").innerHTML= '';
+			document.getElementById("btnSearchCreditAccount").innerHTML= '<span class="btn-icon-wrapper pr-2 opacity-7"> <i class="fa fa-search fa-w-20"></i></span> SEARCH';
+			document.getElementById("btnSearchCreditAccount").disabled = false;
+		
+			
+			var table = $("#tableCreditAccount").DataTable();
+			$("#modalCreditAccount").modal({ backdrop: "static", keyboard: false, show: true });
+		
+		},
+		searchCreditAccount : function () {
+			console.log('searchCreditAccount');
+			
+			var search_select_CreditAccount = $("#search_select_CreditAccount").val() || '';
+			var data_date = $("#data_date").val() || '';
+			if(search_select_CreditAccount != ''){
+				document.getElementById("btnSearchCreditAccount").innerHTML= '<span class="btn-icon-wrapper pr-2 opacity-7"> <i class="fa fa-spinner fa-spin fa-w-20"></i></span> SEARCH';
+				document.getElementById("btnSearchCreditAccount").disabled = true;
+				
+				configData = {};
+				configData.data = search_select_CreditAccount;
+				configData.data_date = data_date;
+				var table = $('#tableCreditAccount').DataTable();
+				document.getElementById("dataTableCreditAccount").innerHTML = '';
+				table.clear().draw();
+				table.destroy();
+			
+				$.ajax({
+					url: '/rdt/credit/creditaccount/getdatalist',
+					type: "POST",
+					data: JSON.stringify(configData), // look here!
+					contentType: 'application/json; charset=utf-8',
+					dataType: "json",
+					crossDomain: true,
+					success: function(res) {	
+						console.log(res);
+						var option = res.data;
+						var strHtml = '';
+						option.forEach(option => {
+							option.id = objSelected.id;
+							var obj = JSON.stringify(option);
+							strHtml += "<tr ondblclick='management.selectRoleCreditAccount(" + obj + ")'>";
+							strHtml += '<td>'+option.account_id+'</td>';
+							strHtml += '<td>'+option.entity_id+'</td>';
+							strHtml += '<td>'+option.original_contract_number+'</td>';
+							strHtml += '</tr>'
+						});
+						document.getElementById("dataTableCreditAccount").innerHTML= strHtml;
+						
+						setTimeout(function() { management.updateTableCreditAccount(); }, 300);
+					}, error: function(xhr, ajaxOptions, thrownError) {
+						document.getElementById("dataTableCreditAccount").innerHTML= '';
+						setTimeout(function() { management.updateTableCreditAccount(); }, 300);
+						toastr.error("Search Data Error");
+					}
+				});
+				
+				
+			}
+			
+		},
+		selectRoleCreditAccount : function (obj) {
+			document.getElementById(obj.id).value = obj.account_id;
+
+			setTimeout(function() { $("#modalCreditAccount").modal("hide"); }, 100);	
+		},
+		
+		
+		updateTableCreditAccount: function() {		
+			$("#tableCreditAccount").DataTable();	
+			document.getElementById("btnSearchCreditAccount").innerHTML= '<span class="btn-icon-wrapper pr-2 opacity-7"> <i class="fa fa-search fa-w-20"></i></span> SEARCH';
+			document.getElementById("btnSearchCreditAccount").disabled = false;	
+		},	
+			
+	}
+}();
+jQuery(document).ready(function() {
+
+
+});

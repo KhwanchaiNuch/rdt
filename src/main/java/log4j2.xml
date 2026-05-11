@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration>
+    <Appenders>
+        <Console name="RDTConsoleLogger" target="SYSTEM_OUT">
+            <PatternLayout pattern="%-5p (%13F:%M:%L) - %m%n"/>
+        </Console>
+    </Appenders>
+    <Loggers>
+        <Logger name="org.springframework.context" level="off" additivity="false">
+        	<AppenderRef ref="RDTConsoleLogger"/>
+        </Logger>
+        
+        <Logger name="java.net" level="info" additivity="false">
+        	<AppenderRef ref="RDTConsoleLogger"/>
+        </Logger>
+
+        <Logger name="javax.servlet.http" level="info" additivity="false">
+        	<AppenderRef ref="RDTConsoleLogger"/>
+        </Logger>
+	
+        <Root level="info">
+            <AppenderRef ref="RDTConsoleLogger"/>
+        </Root>
+    </Loggers>
+</Configuration>

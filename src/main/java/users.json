@@ -1,0 +1,21 @@
+[
+    {"user" : "support_user", "role" : "FSO_COMMSVC_GRP3_AP,IPI_PAYMENT_AP,FSO_TL_GRP3_AP,FIN_USER_AP,FSO_TL_GRP2_AP,FSO_TL_GRP1_AP,FSO_NEWACCT_GRP2_AP,FSO_NEWACCT_GRP1_AP,FSO_COMMSVC_GRP1_AP,FSO_COMMSVC_GRP2_AP,FSO_PAYMENT_GRP1_AP,IPI_TL_AP,IPI_COMMSVC_AP,SUPPORT_USER_AP,GMO_USER_AP,GMO_SUPER_USER_AP,FSO_PAYMENT_GRP2_AP,FSO_PAYMENT_GRP3_AP,GFC_USER,IPI_BOTH_AP", "section" : "DEPT_CODE"},
+    {"user" : "db2admin", "role" : "'SUPPORT_USER_AP','BDCCSUPER','IPI_BOTH_AP','FSO_NEWACCT_GRP1_AP','FSO_COMMSVC_GRP1_AP'", "section" : "TL,GMO,NEWACCT,payment"},
+    {"user" : "fso_newacct_g1", "role" : "'FSO_NEWACCT_GRP1_AP'", "section" : "NEWACCT"},
+    {"user" : "fso_tl_grp1_a1", "role" : "'FSO_TL_GRP1_AP'", "section" : "TL"},
+    {"user" : "GMO_SUPER_USER_AP", "role" : "'GMO_SUPER_USER_AP'", "section" : "GMO"},
+    {"user" : "fso_tl_grp2_a2", "role" : "'FSO_TL_GRP2_AP'", "section" : "TL"},
+    {"user" : "FSO_PAYMENT_GRP1_AP", "role" : "'FSO_PAYMENT_GRP1_AP'", "section" : "payment"},
+    {"user" : "fso_commsvc_g1", "role" : "'FSO_COMMSVC_G1'", "section" : "commsvc"},
+    {"user" : "smtb-it1", "role" : "'SMTB-RDT-RMD'", "section" : "DEFAULT"},
+    {"user" : "smtb-rmd1", "role" : "'SMTB-RDT-RMD'", "section" : "DEFAULT"},
+    
+     {"user" : "CBD-MAKER", "role" : "'CBD-MAKER'", "section" : "DEFAULT"},
+     {"user" : "CARD-MAKER", "role" : "'CARD-MAKER'", "section" : "DEFAULT"},
+     
+     {"user" : "CBD-OCBC_CAD_USER_AP", "role" : "'OCBC_CAD_USER_AP'", "section" : "CAD"},
+     {"user" : "multi-dept-act", "role" : "'IPI_BOTH_AP','FSO_NEWACCT_GRP1_AP','FSO_COMMSVC_GRP1_AP'", "section" : "NEWACCT"},
+     {"user" : "FIN_USER_AP", "role" : "'FIN_USER_AP'", "section" : "FIN"},
+     {"user" : "LOCAL_IT_A1", "role" : "'LOCAL_IT_A1'", "section" : "IT"}
+     
+]

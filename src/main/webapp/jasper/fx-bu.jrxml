@@ -1,0 +1,1854 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="fxForm1" language="groovy" pageWidth="595" pageHeight="842" columnWidth="561" leftMargin="17" rightMargin="17" topMargin="15" bottomMargin="20" uuid="4dae8504-2b90-46c9-8e08-866460c09d3d">
+	<property name="ireport.zoom" value="1.4641000000000033"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<subDataset name="Table Dataset 1" uuid="b93ebee9-66ea-42b0-8c0f-0f9d21d86753"/>
+	<subDataset name="Table Dataset 2" uuid="ded2aaf0-04da-4bae-9551-ecd9163ea688"/>
+	<parameter name="name_of_author" class="java.lang.String">
+		<defaultValueExpression><![CDATA["Bank of Ayudhya PCL."]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select * from v_web_rep_ftx
+where pcs_dte = '2016-12-26'
+and arr_nbr like '%833048%']]>
+	</queryString>
+	<field name="objid" class="java.lang.String"/>
+	<field name="dept_code" class="java.lang.String"/>
+	<field name="arr_nbr" class="java.lang.String"/>
+	<field name="pcs_dte" class="java.lang.String"/>
+	<field name="bnk_brn_nme" class="java.lang.String"/>
+	<field name="bank_tran_id" class="java.lang.String"/>
+	<field name="loan_dep_tran_type" class="java.lang.String"/>
+	<field name="cus_unique_id" class="java.lang.String"/>
+	<field name="cus_fullname" class="java.lang.String"/>
+	<field name="cus_country" class="java.lang.String"/>
+	<field name="cus_address" class="java.lang.String"/>
+	<field name="cus_tel" class="java.lang.String"/>
+	<field name="cus_national" class="java.lang.String"/>
+	<field name="cus_bus_type" class="java.lang.String"/>
+	<field name="benef_fullname" class="java.lang.String"/>
+	<field name="benef_country" class="java.lang.String"/>
+	<field name="rel_benef_sender" class="java.lang.String"/>
+	<field name="benef_address" class="java.lang.String"/>
+	<field name="tran_date" class="java.lang.String"/>
+	<field name="ccy_id" class="java.lang.String"/>
+	<field name="tran_amt" class="java.math.BigDecimal"/>
+	<field name="exchg_rate" class="java.math.BigDecimal"/>
+	<field name="pm_mtd" class="java.lang.String"/>
+	<field name="purpose" class="java.lang.String"/>
+	<field name="other_des" class="java.lang.String"/>
+	<field name="appr_doc_nbr" class="java.lang.String"/>
+	<field name="appr_doc_dte" class="java.lang.String"/>
+	<field name="category" class="java.lang.String"/>
+	<field name="term_range" class="java.lang.String"/>
+	<field name="term" class="java.math.BigDecimal"/>
+	<field name="term_unit" class="java.lang.String"/>
+	<field name="num_of_install" class="java.math.BigDecimal"/>
+	<field name="install_term" class="java.math.BigDecimal"/>
+	<field name="fst_install_date" class="java.lang.String"/>
+	<field name="int_rate_typ" class="java.lang.String"/>
+	<field name="int_rate" class="java.math.BigDecimal"/>
+	<field name="disburse_dte" class="java.lang.String"/>
+	<field name="repay_due_indc" class="java.lang.String"/>
+	<field name="loan_decl_type" class="java.lang.String"/>
+	<field name="part_flag" class="java.lang.String"/>
+	<field name="debt_issue_date" class="java.lang.String"/>
+	<field name="debt_inst_iss_amt" class="java.math.BigDecimal"/>
+	<field name="fst_pay_dte" class="java.lang.String"/>
+	<field name="num_prn_pay" class="java.math.BigDecimal"/>
+	<field name="acc_num" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="802" splitType="Stretch">
+			<elementGroup>
+				<line>
+					<reportElement x="0" y="0" width="560" height="1" uuid="e04e3d9f-3892-47c1-9793-206bcf3f273f"/>
+				</line>
+				<line direction="BottomUp">
+					<reportElement x="0" y="0" width="1" height="758" uuid="fd5d7a81-87a8-4498-a38e-cad75d8a1dd0"/>
+				</line>
+				<line direction="BottomUp">
+					<reportElement x="560" y="0" width="1" height="758" uuid="abcdbd42-f8d3-46b8-832c-c9798d862e8b"/>
+				</line>
+				<line>
+					<reportElement x="0" y="61" width="560" height="1" uuid="e7ee577c-195c-4b5a-b303-6a3087f7522a"/>
+				</line>
+				<line direction="BottomUp">
+					<reportElement x="282" y="62" width="1" height="130" uuid="04de7481-493d-4932-ba3d-e98bf39feca8"/>
+				</line>
+				<line>
+					<reportElement x="0" y="192" width="560" height="1" uuid="31770a47-5286-4157-8743-23fb73dd3271"/>
+				</line>
+				<line>
+					<reportElement x="0" y="285" width="560" height="1" uuid="d5db0a9a-f13d-4e3f-bc26-c2b9f925988c"/>
+				</line>
+				<line>
+					<reportElement x="0" y="340" width="560" height="1" uuid="9b511565-69ba-460b-97b0-a37b1b9dd189"/>
+				</line>
+				<line direction="BottomUp">
+					<reportElement x="281" y="341" width="1" height="416" uuid="37f06829-ca7a-48cf-ba71-f0039359967f"/>
+				</line>
+				<line>
+					<reportElement x="0" y="589" width="560" height="1" uuid="2389d742-4b91-4cc2-8bb1-f80445da0243"/>
+				</line>
+				<line>
+					<reportElement x="0" y="757" width="561" height="1" uuid="ab22b091-ac93-4a8f-bea7-b51a61220651"/>
+				</line>
+			</elementGroup>
+			<elementGroup>
+				<staticText>
+					<reportElement x="1" y="1" width="559" height="34" uuid="b988c79f-07ea-4263-bcbd-1180bba65d80"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Taeyhom" size="11" isBold="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[แบบการทำธุรกรรมเงินตราต่างประเทศ
+Foreign Exchange Transaction Form]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="1" y="35" width="559" height="13" uuid="128eeb5b-d11c-409e-98f4-b4551ab60963"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[(เฉพาะธุรกรรมตั้งแต่ 50,000 ดอลลาร์สหรัฐอเมริกาหรือเทียบเท่าตามอัตราตลาด) (For transactions value at USD 50,000 or above or equivalent at market rate)]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="1" y="48" width="240" height="13" uuid="1f84dff8-bdc3-4d80-90af-88eb046797c3"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[ชื่อนิติบุคคลรับอนุญาต Name of Authorized Financial Institution]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="386" y="48" width="51" height="13" uuid="3baef33b-80d7-4081-9a35-98e69d478f14"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[สาขา Branch]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="241" y="48" width="145" height="13" forecolor="#0033FF" uuid="f295d352-5e66-4293-a6df-6e975917a20b"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$P{name_of_author}]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement x="437" y="48" width="123" height="13" forecolor="#0033FF" uuid="380937fd-d4c7-4fc2-a8b2-1425066cfb98"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{bnk_brn_nme}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement mode="Transparent" x="1" y="2" width="559" height="13" forecolor="#0033FF" uuid="1caf8cd0-e9e8-4777-9f27-7dc0e2769d16"/>
+					<textElement textAlignment="Right">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph rightIndent="15"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{arr_nbr}+" / "+$F{dept_code}]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement mode="Transparent" x="1" y="14" width="559" height="9" forecolor="#000000" uuid="7e4c9505-739b-4efb-b019-3d0ad9895b7b"/>
+					<textElement textAlignment="Right">
+						<font fontName="Taeyhom" size="6" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph rightIndent="15"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Ref TX No. : "+($F{bank_tran_id}==null?"-":$F{bank_tran_id})]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement mode="Transparent" x="0" y="23" width="559" height="9" forecolor="#000000" uuid="ec97c4cf-d341-4861-b158-590516b89220"/>
+					<textElement textAlignment="Right">
+						<font fontName="Taeyhom" size="6" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph rightIndent="15"/>
+					</textElement>
+					<textFieldExpression><![CDATA["POA : "+new SimpleDateFormat("dd/MM/yyyy").format(new SimpleDateFormat("yyyy-MM-dd").parse($F{tran_date}))]]></textFieldExpression>
+				</textField>
+			</elementGroup>
+			<elementGroup>
+				<staticText>
+					<reportElement x="1" y="63" width="99" height="13" uuid="a666b12f-a6ad-4cda-a7ca-b8a597149c89"/>
+					<textElement>
+						<font fontName="Taeyhom" size="9" isBold="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[1. ข้อมูลผู้ทำธุรกรรม]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="100" y="63" width="182" height="13" uuid="9a8ae043-cd77-4a1e-a3b7-a10836c3aba8"/>
+					<textElement>
+						<font fontName="Taeyhom" size="9" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[Customer Information]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="1" y="76" width="180" height="13" uuid="963ddb22-c7ba-44f8-ac0b-b49fb4ffd6a0"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[เลขหมายประจำตัว Indentification Number]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement x="181" y="76" width="101" height="13" forecolor="#0033FF" uuid="b5b5787b-cc47-451f-b09d-6ce6727e1725"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{cus_unique_id}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="1" y="89" width="51" height="13" uuid="e5928423-0908-4552-8e2b-a0f604ab23a9"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[ชื่อ Name]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement x="52" y="89" width="129" height="25" forecolor="#0033FF" uuid="38d1f996-cfae-42f8-8a53-e1801d033968"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{cus_fullname}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="181" y="89" width="75" height="13" uuid="0439584b-ac2c-426a-851f-67ccd9b6eef2"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[สัญชาติ  Nationality]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement x="256" y="89" width="26" height="13" forecolor="#0033FF" uuid="25e826b1-b3bd-49c6-b350-d6d03dd2ec0b"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{cus_national}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="1" y="114" width="66" height="13" uuid="7f02aecb-a73e-4545-bf84-f2cb364fef96"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[ที่อยู่ Address]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement x="67" y="114" width="215" height="37" forecolor="#0033FF" uuid="dff63b91-d849-473a-b044-04b1da005d80"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{cus_address}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="1" y="151" width="75" height="13" uuid="4948d4cc-7465-411e-a467-3e88c6059b8b"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[ประเทศ Country]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement x="76" y="151" width="64" height="13" forecolor="#0033FF" uuid="4af1f9f9-6c6a-48ab-95e7-06438f386d58"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{cus_country}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="140" y="151" width="80" height="13" uuid="2f3b0c8b-d6a4-4a2d-8468-70111cbbd46d"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[โทรศัพท์ Telephone]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement x="220" y="151" width="62" height="13" forecolor="#0033FF" uuid="cfa598f1-0d37-4616-8776-7fe9c1a0d934"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{cus_tel}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="1" y="164" width="117" height="13" uuid="0fc6c260-7e71-4d1a-92da-be3b27b2812a"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[ประเภทธุรกิจ Business Type]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement x="118" y="164" width="164" height="13" forecolor="#0033FF" uuid="267a984b-82b8-43cc-9791-94edd37eab09"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{cus_bus_type}]]></textFieldExpression>
+				</textField>
+			</elementGroup>
+			<elementGroup>
+				<staticText>
+					<reportElement x="283" y="63" width="98" height="13" uuid="86bbc752-ccec-4bb3-8195-e1294e825b5c"/>
+					<textElement>
+						<font fontName="Taeyhom" size="9" isBold="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[2. ข้อมูลผู้รับ/ส่งเงิน]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="381" y="63" width="179" height="13" uuid="81830bc5-b3ca-4f72-b524-c73ea97c8e9b"/>
+					<textElement>
+						<font fontName="Taeyhom" size="9" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[Beneficiary or Sender Information]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="283" y="89" width="51" height="13" uuid="929470fe-7d1f-41b0-9e65-089607c56741"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[ชื่อ Name]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement x="334" y="89" width="226" height="25" forecolor="#0033FF" uuid="4d8ae684-68c6-41cc-bffb-6da90eaaf9ed"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{benef_fullname}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="283" y="114" width="66" height="13" uuid="89eba4be-55a9-476c-8e69-84cb19b15d54"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[ที่อยู่ Address]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement x="349" y="114" width="211" height="37" forecolor="#0033FF" uuid="fbd6e121-3edc-4696-86f9-3f12f4ede45f"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph rightIndent="5"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{benef_address}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="283" y="151" width="75" height="13" uuid="a5f83063-c81a-48a2-82aa-70d0a14ac8ed"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[ประเทศ Country]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement x="358" y="151" width="202" height="13" forecolor="#0033FF" uuid="7e8ac480-45b2-4995-b3a7-2107d5fe8478"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{benef_country}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="283" y="164" width="277" height="13" uuid="11ab0df1-1eb1-429e-bce3-71019de95cf6"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[ความเกี่ยวพันกับผู้ทำธุรกรรม Relationship with Customer]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement x="289" y="177" width="9" height="12" uuid="3d3103c2-b0a3-449b-8320-0c5d4cef4b97"/>
+				</rectangle>
+				<textField>
+					<reportElement x="289" y="177" width="9" height="13" forecolor="#0033FF" uuid="37cfd4db-7469-4417-bc61-b36de7d2c5ec"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="2" spacingBefore="1"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{rel_benef_sender} != null ?
+(("172063,172013,172023").contains($F{rel_benef_sender}) == true ? "X" : "")
+: ""]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="301" y="177" width="181" height="13" uuid="520f0653-c1b4-49cd-8b82-8b5aaa8a2931"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[ธุรกิจในเครือหรือผู้ถือหุ้น Affiliate or Shareholder]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement x="484" y="177" width="9" height="12" uuid="508df1d2-41a8-4a83-ab65-e5a68948867c"/>
+				</rectangle>
+				<textField>
+					<reportElement x="484" y="177" width="9" height="13" forecolor="#0033FF" uuid="7dda83ce-517e-4e92-9a53-6d91ba5634a1"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="2" spacingBefore="1"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{rel_benef_sender} != null ?
+(("172063,172013,172023").contains($F{rel_benef_sender}) == false ? "X" : "")
+: ""]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="496" y="177" width="64" height="13" uuid="637b672e-ad5d-499b-8a8f-4af9c40041d1"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[อื่นๆ Others]]></text>
+				</staticText>
+			</elementGroup>
+			<elementGroup>
+				<staticText>
+					<reportElement x="1" y="193" width="132" height="13" uuid="eac9e83e-bacc-475c-bfaa-dd646f2b45d0"/>
+					<textElement>
+						<font fontName="Taeyhom" size="9" isBold="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[3.ธุรกรรมเงินตราต่างประเทศ]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="133" y="193" width="427" height="13" uuid="cad7f5bb-587b-4028-9e6e-271d90779c60"/>
+					<textElement>
+						<font fontName="Taeyhom" size="9" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[Foreign Exchange Transaction]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="1" y="206" width="58" height="13" uuid="599e9684-9927-4396-9a16-5b43f16f991b"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[ประเภท Type]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement x="127" y="206" width="9" height="12" uuid="dcd40fb2-9c58-4096-8ea4-623f43f10243"/>
+				</rectangle>
+				<staticText>
+					<reportElement x="73" y="206" width="53" height="13" uuid="6fb88aa6-50de-49b1-b065-a41709370c6a"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[ซื้อ Purchase]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement x="61" y="206" width="9" height="12" uuid="1cea1319-915a-4cfd-9927-9803ec160351"/>
+				</rectangle>
+				<staticText>
+					<reportElement x="140" y="206" width="37" height="13" uuid="39a0d478-719c-4a7c-8c20-0856b20d51cd"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[ขาย Sell]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement x="178" y="206" width="9" height="12" uuid="2d841ec0-8a2d-493f-968a-ac072d3a3657"/>
+				</rectangle>
+				<staticText>
+					<reportElement x="191" y="206" width="52" height="13" uuid="a7ecc3b7-8514-488c-a0e7-25176109e943"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[ฝาก Deposit]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement x="245" y="206" width="9" height="12" uuid="10246d16-8f3e-4a44-b470-631020fabbd6"/>
+				</rectangle>
+				<staticText>
+					<reportElement x="258" y="206" width="57" height="13" uuid="ab364963-cc89-467f-a5a8-0bec58eff367"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[ถอน Withdraw]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement x="316" y="206" width="9" height="12" uuid="ef64607e-a01a-4a10-8087-c3ad7f179438"/>
+				</rectangle>
+				<staticText>
+					<reportElement x="329" y="206" width="125" height="13" uuid="32189365-7617-42c6-92fe-77675a25b5e2"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[ไม่ขาย ไม่ฝาก Not Sell nor Deposit]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="454" y="206" width="106" height="13" uuid="c753526a-8a5b-430f-b830-a961df745504"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[[ _ รับ Receive _ จ่าย Pay]]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="1" y="219" width="115" height="13" uuid="60e49986-73be-4189-a6d9-b762b3f3ff04"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[บัญชีเลขที่ Account Number]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="231" y="219" width="60" height="13" uuid="47875366-2e55-49af-9081-dbe355fc1d4a"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[ชื่อเจ้าของบัญชี]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement x="116" y="219" width="115" height="13" forecolor="#0033FF" uuid="eb868605-9100-434e-91d6-c79bfd00fbca"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{acc_num}]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement x="291" y="219" width="269" height="13" forecolor="#0033FF" uuid="e97c4461-d69f-4385-8470-1dd91273835d"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{cus_fullname}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="1" y="232" width="230" height="13" uuid="f1a0e7ac-e9b0-41d8-a0ea-ff13872d931f"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[วิธีการชำระเงิน Payment Method]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="231" y="232" width="329" height="13" uuid="8a7b490f-3313-4f63-b103-43e382d344d0"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[Name of Account Owner]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement x="7" y="245" width="9" height="12" uuid="f48f43d2-cd6a-48a9-8904-b38b8f4335d5"/>
+				</rectangle>
+				<staticText>
+					<reportElement x="19" y="245" width="56" height="13" uuid="78735f0c-a7da-496a-b4a4-e55ca609d17c"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[ธนบัตร Note]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement x="76" y="245" width="9" height="12" uuid="2ff4dd03-8a37-40f3-93f9-f01d04b21e1d"/>
+				</rectangle>
+				<staticText>
+					<reportElement x="89" y="245" width="26" height="13" uuid="8543c5cd-d869-4467-927e-36361c942df5"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[T/C]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement x="116" y="245" width="9" height="12" uuid="2fd59978-cb13-402e-b874-6a43dc104d02"/>
+				</rectangle>
+				<staticText>
+					<reportElement x="128" y="245" width="29" height="13" uuid="d688ff67-e9d8-4246-8151-e5fc564d3f76"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[Draft]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement x="158" y="245" width="9" height="12" uuid="1cb15474-5463-45a5-b769-ffb0938e32cd"/>
+				</rectangle>
+				<staticText>
+					<reportElement x="171" y="245" width="72" height="13" uuid="5c456e22-9f62-403f-bdff-5de88981561c"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[T/T,T/R,M/T]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement x="245" y="245" width="9" height="12" uuid="247227bf-a1af-4c40-aadb-5e27432c5194"/>
+				</rectangle>
+				<staticText>
+					<reportElement x="258" y="245" width="49" height="13" uuid="01f815c2-1868-447a-bae2-7dbe24e86cf4"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[SWIFT]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement x="309" y="245" width="9" height="12" uuid="19a0cc1b-b56f-4223-9d33-af36fd4d5a74"/>
+				</rectangle>
+				<staticText>
+					<reportElement x="321" y="245" width="48" height="13" uuid="72f1af54-3297-4d41-9c0c-ab3553ab8a36"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[อื่นๆ Others]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="369" y="245" width="191" height="13" forecolor="#0033FF" uuid="0ddbddb2-724b-4f71-9dfe-2c83237ee535"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[""]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="1" y="258" width="88" height="13" uuid="7affb8a9-03db-4283-b51a-a76b754d4827"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[สกุลเงิน Currency]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement x="89" y="258" width="68" height="13" forecolor="#0033FF" uuid="528ed943-f0e4-428b-bdd0-944ece55c9e8"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{ccy_id}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="157" y="258" width="72" height="13" uuid="0d06ffd5-74bb-4886-9e41-4a36a378208f"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[จำนวนเงิน Amount]]></text>
+				</staticText>
+				<textField pattern="#,##0.00" isBlankWhenNull="true">
+					<reportElement x="229" y="258" width="89" height="13" forecolor="#0033FF" uuid="f3df997c-2e04-45ff-9766-4fe75dbe9941"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{tran_amt}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="318" y="258" width="120" height="13" uuid="410cecaa-754d-4348-b88f-0df33ed15fa4"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[อัตราแลกเปลี่ยน Exchange Rate]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="1" y="271" width="559" height="13" forecolor="#0033FF" uuid="ffdbdf6e-3db6-4735-81ae-50b8fa28d696"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<textFieldExpression><![CDATA[""]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement x="438" y="258" width="122" height="13" forecolor="#0033FF" uuid="91ebb8d9-ae26-4974-ba23-07ba28b84f97"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{exchg_rate}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="245" y="206" width="9" height="13" forecolor="#0033FF" uuid="307c7c4b-48bc-471d-ae5b-a5a4c67f30b6"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="2" spacingBefore="1"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{loan_dep_tran_type} != null ?
+(("184004,184005,184006,184008,184009").contains($F{loan_dep_tran_type}) == true ? "X" : "")
+: ""]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="178" y="206" width="9" height="13" forecolor="#0033FF" uuid="8fd3d9d7-ddcf-4ab9-98ec-7c96d135929f"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="2" spacingBefore="1"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{loan_dep_tran_type} != null ?
+(("184002,184010").contains($F{loan_dep_tran_type}) == true ? "X" : "")
+: ""]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="7" y="245" width="9" height="13" forecolor="#0033FF" uuid="795164c3-2b23-44e7-935d-f1dae0a6f166"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="2" spacingBefore="1"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{pm_mtd} != null ?
+(("234001").contains($F{pm_mtd}) == true ? "X" : "")
+: ""]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="76" y="245" width="9" height="13" forecolor="#0033FF" uuid="350fa06f-35a5-46b6-8d1f-975302a5c75f"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="2" spacingBefore="1"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{pm_mtd} != null ?
+(("234002").contains($F{pm_mtd}) == true ? "X" : "")
+: ""]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="116" y="245" width="9" height="13" forecolor="#0033FF" uuid="7d12ff91-793d-4806-b2a0-4c7e3fc5d62a"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="2" spacingBefore="1"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{pm_mtd} != null ?
+(("234003").contains($F{pm_mtd}) == true ? "X" : "")
+: ""]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="158" y="245" width="9" height="13" forecolor="#0033FF" uuid="14b4e975-2db3-4d0e-a2df-08ce70890a4f"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="2" spacingBefore="1"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{pm_mtd} != null ?
+(("234004").contains($F{pm_mtd}) == true ? "X" : "")
+: ""]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="245" y="245" width="9" height="13" forecolor="#0033FF" uuid="f4090cc3-7cd9-421c-b3ad-e2e857a409a0"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="2" spacingBefore="1"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{pm_mtd} != null ?
+(("234005").contains($F{pm_mtd}) == true ? "X" : "")
+: ""]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="309" y="245" width="9" height="13" forecolor="#0033FF" uuid="7d9c5b94-7327-4ee2-bacb-d9293a8f5d75"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="2" spacingBefore="1"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{pm_mtd} != null ?
+(("234006").contains($F{pm_mtd}) == true ? "X" : "")
+: ""]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="127" y="206" width="9" height="13" forecolor="#0033FF" uuid="11dd2c26-16c4-4371-a869-0fa0eb85a044"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="2" spacingBefore="1"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{loan_dep_tran_type} != null ?
+(("182001").contains($F{loan_dep_tran_type}) == true ? "X" : "")
+: ""]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="61" y="206" width="9" height="13" forecolor="#0033FF" uuid="44d4d704-7d81-4326-9392-0c619ee8af00"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="2" spacingBefore="1"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{loan_dep_tran_type} != null ?
+(("182002").contains($F{loan_dep_tran_type}) == true ? "X" : "")
+: ""]]></textFieldExpression>
+				</textField>
+			</elementGroup>
+			<elementGroup>
+				<staticText>
+					<reportElement x="1" y="286" width="75" height="13" uuid="48e3ad43-b1db-4629-b8ef-c7a72735f524"/>
+					<textElement>
+						<font fontName="Taeyhom" size="9" isBold="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[4. วัตถุประสงค์]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="76" y="286" width="40" height="13" uuid="2ae7892c-d34c-45b5-80a5-8c0fea21cba2"/>
+					<textElement>
+						<font fontName="Taeyhom" size="9" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[Purpose]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement x="116" y="287" width="41" height="13" forecolor="#0033FF" uuid="de2d04e3-5045-462c-b98a-db4ec1a817f5"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{purpose}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="158" y="287" width="95" height="13" uuid="d9d921f7-50fa-411d-8a54-7efdb6899d1d"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[โปรดระบุ Please specify]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement x="254" y="287" width="306" height="13" forecolor="#0033FF" uuid="522678e5-5d48-452f-a17e-e9d615f2bd76"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{other_des}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="1" y="300" width="281" height="13" uuid="9c2c88c3-45a6-4253-8a9f-c52e7fddb918"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[โปรดระบุชื่อผู้ส่งออกหรือผู้นำเข้า Please specify name of exporter or importer]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="282" y="300" width="278" height="13" forecolor="#0033FF" uuid="8764630b-cd76-4c36-82b4-a8553849b01f"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[""]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="1" y="313" width="559" height="13" uuid="74a8df26-e967-447a-9595-78555334c936"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="30"/>
+					</textElement>
+					<text><![CDATA[(กรณีวัตถุประสงค์เป็นสินค้า และผู้รับเงินจ่ายเงินมิได้เป็นผู้ส่งออก/ผู้นำเข้า) (For trade purpose and beneficiary or sender not exporter or importer)]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="1" y="326" width="333" height="13" uuid="e9a8b04b-0d15-404e-ab86-73e33a7375de"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[หนังสืออนุญาตเจ้าพนักงาน(ถ้ามี) เลขที่ Component Officer's Approval Letter (If any) Number]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="397" y="326" width="75" height="13" uuid="2b83fb00-54fe-41dc-b549-2c9f884e19e3"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[วันที่ Issued Date]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement x="334" y="326" width="63" height="13" forecolor="#0033FF" uuid="952cd8d6-f780-4cbb-9b83-e97eafa441bf"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{appr_doc_nbr}]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement x="472" y="326" width="88" height="13" forecolor="#0033FF" uuid="9ac20021-bf2f-45f7-871f-2c16964a7dd4"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{appr_doc_dte}]]></textFieldExpression>
+				</textField>
+			</elementGroup>
+			<elementGroup>
+				<staticText>
+					<reportElement x="1" y="341" width="132" height="13" uuid="bc985184-fe09-4e3a-8c8b-ce8ac472cac7"/>
+					<textElement>
+						<font fontName="Taeyhom" size="9" isBold="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[5. การกู้ยืมเงินตราต่างประเทศ]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="133" y="341" width="148" height="13" uuid="d5e88976-a463-4756-aa6a-17a46bc8b9d2"/>
+					<textElement>
+						<font fontName="Taeyhom" size="9" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[Foreign Currency Borrowing]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="282" y="341" width="278" height="13" uuid="bb08fea3-4178-4883-9c2e-861bf227637d"/>
+					<textElement>
+						<font fontName="Taeyhom" size="9" isBold="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[การชำระคืนเงินต้นเงินกู้ หรือ ไถ่ถอนตราสารหนี้]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="19" y="354" width="262" height="13" uuid="e7bf614b-7774-4948-b963-2b63a99ac3c8"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[กู้ยืมโดยตรง Direct Borrowing]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement x="7" y="354" width="9" height="12" uuid="665e56dc-2506-46e7-8ea1-886a2027efbb"/>
+				</rectangle>
+				<staticText>
+					<reportElement x="282" y="354" width="55" height="13" uuid="03dea818-328c-44b1-9678-90d24c0c6d0a"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" isBold="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[คืนต้นเงินกู้]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="337" y="354" width="223" height="13" uuid="121d65e8-1786-4807-9a2c-2ba609df4ec5"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[Loan Principal Repayment]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement x="7" y="367" width="9" height="12" uuid="e992c046-2f42-4c95-950e-6c2db609c085"/>
+				</rectangle>
+				<staticText>
+					<reportElement x="19" y="367" width="182" height="13" uuid="4f7f4bc0-2c07-4ae1-8f02-b91f0ccf8ef0"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[ออกตราสารหนี้ Issue Debt Securities ประเภท Type]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement x="201" y="367" width="80" height="13" forecolor="#0033FF" uuid="69a00e61-f5a3-40a2-8c22-75aacd0704fa"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[""]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="282" y="367" width="67" height="13" uuid="d2db6a11-f99f-492c-93ec-122db987bd4e"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[จำนวน  Amount]]></text>
+				</staticText>
+				<textField pattern="#,##0.00" isBlankWhenNull="true">
+					<reportElement x="369" y="367" width="191" height="13" forecolor="#0033FF" uuid="97903f47-be4b-4baf-a849-b74e9bf1e2fa"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[("184004").contains($F{loan_dep_tran_type}) == true ?
+$F{tran_amt} : ""]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="282" y="380" width="147" height="13" uuid="33946c48-3e99-484a-bb1c-97176c8c3068"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph lineSpacing="Single" leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[วันที่เบิกครั้งแรก  First Withdrawal Date]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement x="429" y="380" width="131" height="13" forecolor="#0033FF" uuid="c898d955-cdba-4265-9fa5-15bcb0acad57"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[new SimpleDateFormat("dd/MM/yyyy").format(new SimpleDateFormat("yyyy-MM-dd").parse($F{disburse_dte}))]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="282" y="393" width="278" height="13" uuid="63f219d8-3c4a-4a71-87e1-ae6f6a235da3"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[การชำระ  Repayment]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="1" y="393" width="26" height="13" uuid="a0f97075-1058-4269-ab70-bb806b1666c9"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" isBold="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[อายุ]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="27" y="393" width="254" height="13" uuid="2a6183da-52d2-48e4-b09c-f444ceb63929"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[Maturity]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement x="7" y="406" width="9" height="12" uuid="a28b1910-c06a-4b16-8216-4f6a74b28808"/>
+				</rectangle>
+				<staticText>
+					<reportElement x="19" y="406" width="122" height="13" uuid="d0802546-a8ba-4b28-bea8-e9ce33c576fc"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[มีกำหนดระยะเวลา Term]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement x="7" y="419" width="9" height="12" uuid="53b35666-57db-40fb-9f1e-e050a985f2c5"/>
+				</rectangle>
+				<staticText>
+					<reportElement x="19" y="419" width="262" height="13" uuid="1ccab902-524c-4fb5-ad32-c9716c7fd6a1"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[เมื่อทวงถาม On Demand]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement x="7" y="432" width="9" height="12" uuid="5e3a5f80-f301-4bd2-a0b0-5d63e89155cc"/>
+				</rectangle>
+				<staticText>
+					<reportElement x="19" y="432" width="262" height="13" uuid="9874c2cc-0ac6-4b27-bb02-e67df129f679"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[ไม่กำหนดเวลาชำระเงิน Not Specified]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement x="289" y="406" width="9" height="12" uuid="c6941114-2833-4a73-b070-226e2c7a7c35"/>
+				</rectangle>
+				<staticText>
+					<reportElement x="301" y="406" width="127" height="13" uuid="42a2d49a-583f-4ea1-b053-496832c65c44"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[ชำระก่อนกำหนด Early Repayment]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement x="429" y="406" width="9" height="12" uuid="11200349-528b-4103-b246-6b1c2165183a"/>
+				</rectangle>
+				<staticText>
+					<reportElement x="441" y="406" width="119" height="13" uuid="eed4024f-37a8-4fe3-9a06-49125e21570e"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[เงินกู้ครบกำหนด At Maturity]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="282" y="419" width="278" height="13" uuid="1182a669-a28f-4d46-a8af-92228f6072a0"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[ประเภท Type]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement x="289" y="432" width="9" height="12" uuid="5e2a6b35-12f6-496f-b9c1-d3d31de6e395"/>
+				</rectangle>
+				<staticText>
+					<reportElement x="301" y="432" width="259" height="13" uuid="47b5c5c5-8abd-423f-976f-16d5370c4ac2"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[เงินกู้นำเข้า Loan Proceeds brought in]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement x="289" y="445" width="9" height="12" uuid="4d7328e9-34b6-44f5-9ee0-5bea57ebb637"/>
+				</rectangle>
+				<staticText>
+					<reportElement x="301" y="445" width="259" height="13" uuid="bf5bbebf-9cee-41a7-8aa9-d8f031f2a968"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[เงินกู้ไม่นำเข้า Loan Proceeds not brought in]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="282" y="458" width="278" height="13" uuid="a2bbfc9f-28e9-491b-92c9-d8002152b090"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[อายุ Maturity]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement x="429" y="471" width="9" height="12" uuid="2e2537bd-d844-47ae-89d3-1c472291d10a"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="289" y="471" width="9" height="12" uuid="40c6e85c-0674-4472-bdb2-9f17d4bb0ab8"/>
+				</rectangle>
+				<staticText>
+					<reportElement x="441" y="471" width="119" height="13" uuid="a11223fa-8691-452d-944a-cd2a50dd0f4d"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[เกิน 1 ปี Over 1 Year]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="301" y="471" width="127" height="13" uuid="bc39dde2-417b-4b59-9b64-f280acda2484"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[ไม่เกิน 1 ปี Not more than 1 year]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="1" y="458" width="55" height="13" uuid="595a0566-8b20-449b-961a-2adb2831f663"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" isBold="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[การชำระคืน]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="56" y="458" width="225" height="13" uuid="6f1f60e9-e2b5-40c9-acb0-5f3ab5093892"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[Repayment]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement x="7" y="471" width="9" height="12" uuid="fde19f1f-4e0b-41a5-8021-7fe7ae9f8e43"/>
+				</rectangle>
+				<staticText>
+					<reportElement x="19" y="471" width="162" height="13" uuid="f7efe57b-66fd-4f0f-95fa-f023478a8579"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[คืนต้นเงินเต็มจำนวนวันที่ Full Repayment Date]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement x="7" y="484" width="9" height="12" uuid="2165a242-4a80-40fc-a054-0b1bb5c6444f"/>
+				</rectangle>
+				<textField>
+					<reportElement x="7" y="484" width="9" height="13" forecolor="#0033FF" uuid="62ce4759-143a-4308-9292-0c109925c2ad"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="2" spacingBefore="1"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{num_of_install} != null ?
+(Integer.parseInt($F{num_of_install}) > 1 ? "X" : "")
+: ""]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="19" y="484" width="48" height="13" uuid="bb9674c3-43bd-4898-991e-44e6106a44d2"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[ผ่อนชำระเป็น]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement x="67" y="484" width="48" height="13" forecolor="#0033FF" uuid="227ab3c1-773c-4de2-97bc-8c7e51768247"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{num_of_install} != null ?
+(Integer.parseInt($F{num_of_install}) > 1 ? $F{num_of_install} : "")
+: ""]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="115" y="484" width="25" height="13" uuid="3aacfbd4-d0d2-4d81-a04d-d12a1d3d140d"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[งวด]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="140" y="484" width="141" height="13" uuid="917cd639-cef8-421d-a23f-df990f581ef9"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[Number of Installments]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="19" y="497" width="48" height="13" uuid="9f9618e6-569d-496a-84a4-1220b83d2528"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[ห่างกันงวดละ]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement x="67" y="497" width="73" height="13" forecolor="#0033FF" uuid="c35022cc-6c6d-481d-b5ae-53785899cfb1"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{num_of_install} != null ?
+(Integer.parseInt($F{num_of_install}) > 1 ? $F{install_term} : "")
+: ""]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="140" y="497" width="141" height="13" uuid="bc397e29-9c3b-496d-b7fb-1b329ed96827"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[Installment Period in Month(s)]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="19" y="510" width="121" height="13" uuid="7adb3140-56fb-4def-93eb-80f82c6bca4c"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[เริ่มงวดแรกวันที่ First Installment Date]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement x="140" y="510" width="141" height="13" forecolor="#0033FF" uuid="6ebbd0fc-05d1-4ad5-a6a5-2de9d1286216"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{num_of_install} != null ?
+(Integer.parseInt($F{num_of_install}) > 1 ?
+    new SimpleDateFormat("dd/MM/yyyy").format(new SimpleDateFormat("yyyy-MM-dd").parse($F{fst_install_date})): "")
+: ""]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="282" y="484" width="75" height="13" uuid="1d353b06-a25b-4d8e-9c0c-215de3aa6e91"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" isBold="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[ไถ่ถอนตราสารหนี้]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="357" y="484" width="203" height="13" uuid="f34cc178-bdd9-46bd-b521-f8a00b46b925"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[Debt Securities Redemption]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="282" y="497" width="278" height="13" uuid="e8490fa9-2d07-4960-a5d3-61ace84770b4"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[ประเภท Type]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="301" y="523" width="259" height="13" uuid="a83207ec-836f-44e2-a939-3bc63cd87913"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[เงินไม่นำเข้า Proceeds not brought in]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement x="289" y="523" width="9" height="12" uuid="10869a40-79d1-4380-aadd-868e720401fd"/>
+				</rectangle>
+				<staticText>
+					<reportElement x="301" y="510" width="259" height="13" uuid="08231c3d-9fab-4c7f-93a3-6224ad07890f"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[เงินนำเข้า Proceeds brought in]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement x="289" y="510" width="9" height="12" uuid="6967b1f7-f4d7-47e8-b78f-d8c329a04187"/>
+				</rectangle>
+				<staticText>
+					<reportElement x="1" y="523" width="60" height="13" uuid="39352f2a-8b41-4746-b8c2-a8ee7b2232ac"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" isBold="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[อัตราดอกเบี้ย]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="61" y="523" width="220" height="13" uuid="af4e0d08-7595-4fd1-8530-a02ab83ae79a"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[Interest Rate]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement x="7" y="536" width="9" height="12" uuid="bf52db64-8b83-4bd0-a3e4-5eb3a09351ac"/>
+				</rectangle>
+				<staticText>
+					<reportElement x="19" y="536" width="106" height="13" uuid="38637e1a-b737-4da6-a120-759bd433c9ea"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[ไม่คิดดอกเบี้ย No Interrest]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement x="128" y="536" width="9" height="12" uuid="dc8835dc-0547-448d-99f9-bb35f7ac2747"/>
+				</rectangle>
+				<staticText>
+					<reportElement x="141" y="536" width="40" height="13" uuid="00739b57-86ad-4653-8810-b60ac9551608"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[SIBOR+]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement x="181" y="536" width="38" height="13" forecolor="#0033FF" uuid="69bb6cd6-d78b-4f9b-af61-50e2ca13d6c7"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[("162032").contains($F{int_rate_typ}) == true ? $F{int_rate} : ""]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="219" y="536" width="62" height="13" uuid="22398c23-ccb3-41a5-9b49-6e8d2cb88b29"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[% ต่อปี Per Year]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="19" y="549" width="60" height="13" uuid="cee6540a-2fc2-4c04-ba72-aa8d0e099651"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[อัตราคงที่ Fixed]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="141" y="549" width="40" height="13" uuid="ff414497-c2f9-425c-8481-48b0a0af8e27"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[LIBOR+]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement x="128" y="549" width="9" height="12" uuid="164df1ce-724f-402d-b0f1-ba34aceb80b9"/>
+				</rectangle>
+				<textField isBlankWhenNull="true">
+					<reportElement x="181" y="549" width="38" height="13" forecolor="#0033FF" uuid="8e57d240-419c-4ccb-a2ff-959f7d3393b0"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[("162033").contains($F{int_rate_typ}) == true ? $F{int_rate} : ""]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="219" y="549" width="62" height="13" uuid="16e117d2-df7a-474f-9570-08b9145abc49"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[% ต่อปี Per Year]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement x="7" y="549" width="9" height="12" uuid="79f0d963-9ed6-4cbe-a7d4-31ce0c90b15e"/>
+				</rectangle>
+				<textField isBlankWhenNull="true">
+					<reportElement x="79" y="549" width="30" height="13" forecolor="#0033FF" uuid="616ada35-8e19-4214-a94c-ced9f12303f9"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[("162029").contains($F{int_rate_typ}) == true ? $F{int_rate} : ""]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="109" y="549" width="16" height="13" uuid="e157c3da-39bd-40c3-936b-82f922080920"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[%]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="19" y="562" width="106" height="13" uuid="b9e26681-329b-425f-a350-8b31a7218bf2"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[อื่นๆ Others ระบุ Please Specify]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement x="7" y="562" width="9" height="12" uuid="73e30651-7e1b-4dfa-aed4-3831302cec60"/>
+				</rectangle>
+				<textField isBlankWhenNull="true">
+					<reportElement x="125" y="562" width="156" height="13" forecolor="#0033FF" uuid="ebaded2e-470d-43f9-9c0f-ad42e6f8d9bc"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[(
+    ("162031").contains($F{int_rate_typ}) == true ? "BIBOR" + " " + $F{int_rate} :
+    (("162034").contains($F{int_rate_typ}) == true ? "TIBOR" + " " + $F{int_rate} :
+    (("162035").contains($F{int_rate_typ}) == true ? "MOR" + " " + $F{int_rate} :
+    (("162036").contains($F{int_rate_typ}) == true ? "MLR" + " " + $F{int_rate} :
+    (("162037").contains($F{int_rate_typ}) == true ? "MRR" + " " + $F{int_rate} :
+    (("162001").contains($F{int_rate_typ}) == true ? "THBFIX" + " " + $F{int_rate} :
+    (("162038").contains($F{int_rate_typ}) == true ? "Others" + " " + $F{int_rate} :
+    "" ))))))
+)]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="282" y="536" width="99" height="13" uuid="20fbb603-2ba4-4a85-90ab-d088bc833725"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[การชำระ Redemption]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement x="382" y="536" width="9" height="12" uuid="4ab44565-0e4e-45c9-a17c-ce2e5e9e040b"/>
+				</rectangle>
+				<staticText>
+					<reportElement x="394" y="536" width="63" height="13" uuid="5a75d1e5-62ca-417a-aa3b-9f589cc9d92e"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[ทั้งจำนวน Full]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="471" y="536" width="89" height="13" uuid="78569e49-d928-46f4-8024-8ff92da110ca"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[บางส่วน Partly]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement x="459" y="536" width="9" height="12" uuid="57d7f822-f3b6-40e1-9cd0-3a02b8fe1c4a"/>
+				</rectangle>
+				<staticText>
+					<reportElement x="282" y="549" width="120" height="13" uuid="aa6b69ae-5762-45fa-9520-b39009759ace"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[วันที่ออกตราสารหนี้ Issued Date]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement x="402" y="549" width="33" height="13" forecolor="#0033FF" uuid="d0f95853-7f06-405e-a047-4b5e3cd6161d"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{debt_issue_date}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="435" y="549" width="76" height="13" uuid="d545726c-6107-49b9-8428-6cbed858c803"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[จำนวนเงิน Amount]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement x="511" y="549" width="49" height="13" forecolor="#0033FF" uuid="500fe7ec-3274-4d3e-8924-c1fe2fbd559d"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{debt_inst_iss_amt}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="282" y="562" width="278" height="13" uuid="bdfff781-de64-48ef-abca-a9031814f09b"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[ชำระดอกเบี้ยจำนวนเงิน Interest Repayment Amount]]></text>
+				</staticText>
+				<textField pattern="#,##0.00" isBlankWhenNull="true">
+					<reportElement x="282" y="575" width="278" height="13" forecolor="#0033FF" uuid="fbe52ba1-0f99-4fbd-b557-f6d3f07f3f10"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<textFieldExpression><![CDATA[("184005").contains($F{loan_dep_tran_type}) == true ?
+new BigDecimal($F{tran_amt}) : ""]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="7" y="406" width="9" height="13" forecolor="#0033FF" uuid="ac7a0edf-dd2e-4abe-8bbc-19af8369e6f0"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="2" spacingBefore="1"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{term_range} != null ?
+(("310002,310029").contains($F{term_range}) == false ? "X" : "")
+: ""]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="7" y="419" width="9" height="13" forecolor="#0033FF" uuid="edd0fa86-3274-4d78-a76d-418908e84364"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="2" spacingBefore="1"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{term_range} != null ?
+(("310002").contains($F{term_range}) == true ? "X" : "")
+: ""]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="7" y="432" width="9" height="13" forecolor="#0033FF" uuid="fecf1074-32d4-4713-a614-88ce233bef8b"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="2" spacingBefore="1"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{term_range} != null ?
+(("310029").contains($F{term_range}) == true ? "X" : "")
+: ""]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="289" y="471" width="9" height="13" forecolor="#0033FF" uuid="84865b7a-22ff-451c-b5ec-455c0b1c0169"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="2" spacingBefore="1"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{term_range} != null ?
+(("310001").contains($F{term_range}) == true ? "X" : "")
+: ""]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="429" y="471" width="9" height="13" forecolor="#0033FF" uuid="7a4ffdcc-736a-42fa-9ab3-ccb0e3846738"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="2" spacingBefore="1"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{term_range} != null ?
+(("310018").contains($F{term_range}) == true ? "X" : "")
+: ""]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="289" y="406" width="9" height="13" forecolor="#0033FF" uuid="e9b126b1-6f96-4cb9-96b2-20a1596602e1"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="2" spacingBefore="1"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{repay_due_indc} != null ?
+(("271002").contains($F{repay_due_indc}) == true ? "X" : "")
+: ""]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="429" y="406" width="9" height="13" forecolor="#0033FF" uuid="e127f29e-c4d4-4104-96b5-53991347e201"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="2" spacingBefore="1"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{repay_due_indc} != null ?
+(("271001").contains($F{repay_due_indc}) == true ? "X" : "")
+: ""]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="289" y="432" width="9" height="13" forecolor="#0033FF" uuid="a238d799-2101-41c5-a1b1-959f7bc721a4"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="2" spacingBefore="1"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{loan_decl_type} != null ?
+(("183001").contains($F{loan_decl_type}) == true ? "X" : "")
+: ""]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="289" y="445" width="9" height="13" forecolor="#0033FF" uuid="bbb214fe-f7e7-4209-a1f8-fbcf723c4a46"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="2" spacingBefore="1"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{loan_decl_type} != null ?
+(("183002,183003,183004,183005").contains($F{loan_decl_type}) == true ? "X" : "")
+: ""]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="289" y="510" width="9" height="13" forecolor="#0033FF" uuid="6a175dbb-0509-4909-859d-a9ded68a20fc"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="2" spacingBefore="1"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{loan_decl_type} != null ?
+(("183001").contains($F{loan_decl_type}) == true ? "X" : "")
+: ""]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="289" y="523" width="9" height="13" forecolor="#0033FF" uuid="f9d935ae-da4e-4604-ab10-94f1bbbd6bd1"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="2" spacingBefore="1"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{loan_decl_type} != null ?
+(("183002,183003,183004,183005").contains($F{loan_decl_type}) == true ? "X" : "")
+: ""]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="382" y="536" width="9" height="13" forecolor="#0033FF" uuid="d74afcfd-84e2-496f-97f2-79a9ca048e67"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="2" spacingBefore="1"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{part_flag} != null ?
+(("1").contains($F{part_flag}) == true ? "X" : "")
+: ""]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="459" y="535" width="9" height="13" forecolor="#0033FF" uuid="9a3f7ca0-7a3e-490c-82ea-8903c5955ca4"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="2" spacingBefore="1"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{part_flag} != null ?
+(("0").contains($F{part_flag}) == true ? "X" : "")
+: ""]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="7" y="536" width="9" height="13" forecolor="#0033FF" uuid="7bbf9176-5744-4a41-b847-97b2a8308899"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="2" spacingBefore="1"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{int_rate_typ} != null ?
+(("162039").contains($F{int_rate_typ}) == true ? "X" : "")
+: ""]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="7" y="549" width="9" height="13" forecolor="#0033FF" uuid="60d1ece2-e51a-486a-86a1-a85df46531d3"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="2" spacingBefore="1"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{int_rate_typ} != null ?
+(("162029").contains($F{int_rate_typ}) == true ? "X" : "")
+: ""]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="128" y="536" width="9" height="13" forecolor="#0033FF" uuid="dfc429f4-69bc-4aa1-8a04-40d8e4ce9247"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="2" spacingBefore="1"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{int_rate_typ} != null ?
+(("162032").contains($F{int_rate_typ}) == true ? "X" : "")
+: ""]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="128" y="549" width="9" height="13" forecolor="#0033FF" uuid="0f11a042-b77c-4517-98e0-4efc944104ff"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="2" spacingBefore="1"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{int_rate_typ} != null ?
+(("162033").contains($F{int_rate_typ}) == true ? "X" : "")
+: ""]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="7" y="562" width="9" height="13" forecolor="#0033FF" uuid="18ffe54f-bcac-4364-9e4f-bb1685d1f418"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="2" spacingBefore="1"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{int_rate_typ} != null ?
+(("162031,162034,162035,162036,162037,162001,162038")
+    .contains($F{int_rate_typ}) == true ? "X" : "")
+: ""]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement x="181" y="471" width="100" height="13" forecolor="#0033FF" uuid="55c6359b-d3e4-42bb-9ff9-aa66f59801cc"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[new SimpleDateFormat("dd/MM/yyyy").format(new SimpleDateFormat("yyyy-MM-dd").parse($F{fst_pay_dte}))]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="7" y="471" width="9" height="13" forecolor="#0033FF" uuid="212e15d3-1ef3-4985-b3f7-2f08f43a63db"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="2" spacingBefore="1"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{num_prn_pay} != null ?
+($F{num_prn_pay} <= 1 ? "X" : "")
+: ""]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement x="141" y="406" width="40" height="13" forecolor="#0033FF" uuid="5aee1be7-8d4d-4add-9f5d-af102efa3ab8"/>
+					<textElement textAlignment="Right" markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{term}]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement x="181" y="406" width="100" height="13" forecolor="#0033FF" uuid="a7e8a9ab-ff13-4246-96db-299eed41d0cc"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<textFieldExpression><![CDATA[($F{term_unit} == "D" ? "Day" :
+($F{term_unit} == "M" ? "Month" :
+($F{term_unit} == "Y" ? "Year" : "")
+)
+)]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement x="349" y="367" width="20" height="13" forecolor="#0033FF" uuid="0e743cbd-ddfd-4a10-8114-7677c9867037"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[("184004").contains($F{loan_dep_tran_type}) == true ?
+$F{ccy_id} : ""]]></textFieldExpression>
+				</textField>
+			</elementGroup>
+			<elementGroup>
+				<staticText>
+					<reportElement x="1" y="590" width="125" height="13" uuid="e11f6183-1862-4368-87b4-8a5a79efa445"/>
+					<textElement>
+						<font fontName="Taeyhom" size="9" isBold="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[6. คำรับรองของผู้ทำธุรกรรม]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="126" y="590" width="155" height="13" uuid="ed8a63ae-5b16-4fa6-857d-2cfd4969439d"/>
+					<textElement>
+						<font fontName="Taeyhom" size="9" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[Foreign Currency Borrowing]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="1" y="603" width="280" height="13" uuid="abee3491-460b-46dd-92b6-06a5d3c96f3a"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="20"/>
+					</textElement>
+					<text><![CDATA[ขอรับรองว่ารายการที่ระบุไว้ถูกต้องตามความเป็นจริง]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="1" y="616" width="280" height="13" uuid="eacc76ab-e2b3-45a4-a28a-af152c8b3510"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="20"/>
+					</textElement>
+					<text><![CDATA[I hereby certify that the above statement is true and correct.]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="41" y="629" width="195" height="63" forecolor="#0033FF" uuid="98fc5e3f-0514-4387-bade-febeae10bbe7"/>
+					<textElement textAlignment="Center" verticalAlignment="Bottom" markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<textFieldExpression><![CDATA[""]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="41" y="691" width="195" height="13" uuid="4c180668-232e-4dbd-94b9-a0181726e00d"/>
+					<textElement textAlignment="Center">
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[ ....................................................................]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="41" y="704" width="195" height="13" uuid="9b8655a1-f132-4c28-81fc-9e6d5d8231fa"/>
+					<textElement textAlignment="Center">
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[(....................................................................)]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="41" y="717" width="195" height="13" uuid="70b7f553-fb6f-447a-9541-6d5d4531abcc"/>
+					<textElement textAlignment="Center">
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[ลายมือชื่อของผู้ทำธุรกรรม]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="41" y="730" width="195" height="13" uuid="2995e0a5-e859-498e-87da-cc0e9ebec2ea"/>
+					<textElement textAlignment="Center">
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[Signature of Customer]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="41" y="743" width="59" height="13" uuid="08e27256-7376-4249-80cb-07a7a598953e"/>
+					<textElement textAlignment="Right">
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph rightIndent="5"/>
+					</textElement>
+					<text><![CDATA[วันที่ Date]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement x="100" y="743" width="136" height="13" forecolor="#0033FF" uuid="180797f0-2937-4716-96a1-0af1404b8b5f"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<textFieldExpression><![CDATA[new SimpleDateFormat("dd/MM/yyyy").format(new SimpleDateFormat("yyyy-MM-dd").parse($F{tran_date}))]]></textFieldExpression>
+				</textField>
+			</elementGroup>
+			<elementGroup>
+				<staticText>
+					<reportElement x="282" y="590" width="278" height="13" uuid="7da608a4-0c04-4a6c-bbdf-7bbbadf7b132"/>
+					<textElement>
+						<font fontName="Taeyhom" size="9" isBold="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[7. คำรับรองของนิติบุคคลรับอนุญาต]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="282" y="603" width="278" height="13" uuid="ca78288f-4484-45d3-9789-56ff0d81b686"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="20"/>
+					</textElement>
+					<text><![CDATA[ขอรับรองว่าได้ตรวจสอบรายการข้างต้นและธุรกรรมถูกต้องตามความเป็น]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="282" y="616" width="278" height="13" uuid="5358e71f-7a5e-49dd-891e-8e15fd47f7e2"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="12"/>
+					</textElement>
+					<text><![CDATA[จริงและเป็นไปตามกฎหมายควบคุมการแลกเปลี่ยนเงิน]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="282" y="642" width="278" height="13" uuid="b7e9a687-f2c2-4ac4-9c06-7f4f0b097d87"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="12"/>
+					</textElement>
+					<text><![CDATA[to be true and correct and in compliance with the Exchange Control Law.]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="282" y="629" width="278" height="13" uuid="b8fd5569-4834-4aa7-8f66-6030e5cf11ff"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="20"/>
+					</textElement>
+					<text><![CDATA[We hereby certify that the above transactions have been verified]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="322" y="655" width="195" height="37" forecolor="#0033FF" uuid="418f085a-1c49-47dc-ba3b-f7ed80217bf1"/>
+					<textElement textAlignment="Center" verticalAlignment="Bottom" markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<textFieldExpression><![CDATA[""]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="322" y="691" width="195" height="13" uuid="155019ce-1e7e-498e-b452-2faa51001735"/>
+					<textElement textAlignment="Center">
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[ ....................................................................]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="322" y="704" width="195" height="13" uuid="954cfce4-cbae-4334-b297-7fa2712407dd"/>
+					<textElement textAlignment="Center">
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[(....................................................................)]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="322" y="743" width="59" height="13" uuid="659a70ed-6d2e-4a9f-aac1-f6a93eeab02c"/>
+					<textElement textAlignment="Right">
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph rightIndent="5"/>
+					</textElement>
+					<text><![CDATA[วันที่ Date]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="322" y="717" width="195" height="13" uuid="7457ce06-ff3e-43df-b656-aa65f5bf18bf"/>
+					<textElement textAlignment="Center">
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[ลายมือชื่อและตราประทับของนิติบุคคลรับอนุญาต]]></text>
+				</staticText>
+				<textField pattern="dd/MM/yyyy">
+					<reportElement x="381" y="743" width="136" height="13" forecolor="#0033FF" uuid="020882c7-8567-4b45-b80a-5fc352153154"/>
+					<textElement markup="none">
+						<font fontName="Taeyhom" size="8" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<textFieldExpression><![CDATA[new SimpleDateFormat("dd/MM/yyyy").format(new SimpleDateFormat("yyyy-MM-dd").parse($F{tran_date}))]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="322" y="730" width="195" height="13" uuid="b9d491b9-394d-4406-9023-eaed7ae68f9f"/>
+					<textElement textAlignment="Center">
+						<font fontName="Taeyhom" size="8" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+					</textElement>
+					<text><![CDATA[Signature of Customer]]></text>
+				</staticText>
+			</elementGroup>
+			<elementGroup>
+				<staticText>
+					<reportElement x="0" y="760" width="35" height="12" uuid="fb9b9d29-663c-423c-b82e-2523fe0cad49"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" isBold="true" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[คำเตือน]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="0" y="760" width="561" height="21" uuid="279d92f8-1050-4aa8-b667-0da3e05dce02"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" isBold="false" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5" tabStopWidth="35"/>
+					</textElement>
+					<text><![CDATA[	ผู้ใดฝ่าฝืนหรือละเลยไม่ปฏิบัติตามกฏกระทรวง ประกาศหรือคำสั่งที่ออกตามความในพระราชบัญญัติควบคุมการแลกเปลี่ยนเงิน พ.ศ.2485 มีความผิดต่อระวาง โทษปรับไม่เกินสองหมื่นบาท หรือจำคุกไม่เกินสามปี หรือทั้งปรับทั้งจำ]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="0" y="781" width="42" height="12" uuid="3e3d4769-286e-41db-a87d-bb99956f10c5"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" isBold="true" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<text><![CDATA[Warming]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="0" y="781" width="561" height="21" uuid="dd19c162-d22a-4f9c-9cf0-9635890be6f0"/>
+					<textElement>
+						<font fontName="Taeyhom" size="8" isBold="false" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+						<paragraph leftIndent="5" tabStopWidth="42"/>
+					</textElement>
+					<text><![CDATA[	Any person whom contravenes or fails to comply with the Ministerial Regulations, Notifications, or Directions issued under the Exchange Control Ace B.E. 2485 shall be lable to a fine at maximum of twenty thousand Baht or to imprisonment at maximum of three years or both. ]]></text>
+				</staticText>
+			</elementGroup>
+		</band>
+	</detail>
+</jasperReport>
