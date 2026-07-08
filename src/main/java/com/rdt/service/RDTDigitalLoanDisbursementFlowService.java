@@ -95,6 +95,13 @@ public class RDTDigitalLoanDisbursementFlowService {
 			param.put("mode", "A");
 			Boolean maintPermAdd = roleService.permission(param);
 			map.put("permAdd", maintPermAdd.toString());
+			Map<String, String> paramRemove = new HashMap<String, String>();
+			paramRemove.put("roleId", role);
+			paramRemove.put("deptCode", m.get("dept_code"));
+			paramRemove.put("fcnCode", "Digital Loan Disbursement Flow");
+			paramRemove.put("mode", "D");
+			Boolean maintPermRemove = roleService.permission(paramRemove);
+			map.put("permRemove", maintPermRemove.toString());
 			
 			
 			

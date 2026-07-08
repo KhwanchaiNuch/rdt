@@ -96,6 +96,13 @@ public class RDTInterestReferenceValueService {
 			param.put("mode", "A");
 			Boolean maintPermAdd = roleService.permission(param);
 			map.put("permAdd", maintPermAdd.toString());
+			Map<String, String> paramRemove = new HashMap<String, String>();
+			paramRemove.put("roleId", role);
+			paramRemove.put("deptCode", m.get("dept_code"));
+			paramRemove.put("fcnCode", "Interest Reference Value");
+			paramRemove.put("mode", "D");
+			Boolean maintPermRemove = roleService.permission(paramRemove);
+			map.put("permRemove", maintPermRemove.toString());
 			
 			
 			
@@ -174,13 +181,23 @@ public class RDTInterestReferenceValueService {
 		}
 		
 		if(objSearch.get("data_date") != "" && objSearch.get("data_date") != null && !objSearch.get("data_date").toString().isEmpty()) {
-			sql += " and  data_date = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("data_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("data_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  data_date = ? ";
+					params.add(_sqlDate);
+				}
+			}
 		}
 		
 		if(objSearch.get("effective_date") != "" && objSearch.get("effective_date") != null && !objSearch.get("effective_date").toString().isEmpty()) {
-			sql += " and  effective_date = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("effective_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("effective_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  effective_date = ? ";
+					params.add(_sqlDate);
+				}
+			}
 		}
 		
 		if(objSearch.get("reference_rate_id") != "" && objSearch.get("reference_rate_id") != null && !objSearch.get("reference_rate_id").toString().isEmpty()) {

@@ -11,73 +11,158 @@ var strHtmlDeptCodeCPEN = '';
 var fcnCodeDelete = '';
 var management = function() {
 
+	function buildOption(list) {
+		var html = '<option value="">--Select Option--</option>';
+		if (list && list.length > 0) {
+			list.forEach(function(obj) {
+				html += '<option value="' + obj.cls_code + '">'
+					 + obj.cls_code + ' - ' + obj.description
+					 + '</option>';
+			});
+		}
+		return html;
+	}
+
+	function buildOptionCodeOnly(list) {
+		// Variant used for rdtADJUST in original (no description suffix)
+		var html = '<option value="">--Select Option--</option>';
+		if (list && list.length > 0) {
+			list.forEach(function(obj) {
+				html += '<option value="' + obj.cls_code + '">' + obj.cls_code + '</option>';
+			});
+		}
+		return html;
+	}
+
+	function loadClassification(ds, callback) {
+			_showLoading();
+		$.ajax({
+			url: "/rdt/maintenance/ctp/jcp/getList?ds=" + (ds || ''),
+			type: "GET",
+			contentType: 'application/json',
+			dataType: "json",
+			crossDomain: true,
+			success: function(res) {
+				classification = res;
+				callback(res);
+				_hideLoading();
+			},
+			error: function(xhr, ajaxOptions, thrownError) {
+				toastr.error(xhr.responseText || 'Load data failed');
+				_hideLoading();
+			}
+		});
+	}
+
+	function reloadInnerHTML($el, html, value) {
+		if (!$el || !$el.length) return;
+		$el.html(html);
+		if (value && $el.find("option[value='" + value + "']").length) {
+			$el.val(String(value));
+		}
+	}
 
 	return {
 		//main function to initiate the module
-		getList: function() {
-			$.ajax({
-				url: "../ctp/jcp/getList?ds=" + $("#data_date").val() || '',
-				type: "GET",
-				contentType: 'application/json',
-				dataType: "json",
-				crossDomain: true,
-				success: function(res) {
-					console.log('getList : ', res);
+		getListJuristic: function(ds, done) {
+			var currentOrdinaryCounterpartyType = $("#ordinary_counterparty_type").val() || "";
+			var currentOrdinaryCountryOfResidence = $("#ordinary_country_of_residence").val() || "";
+			var currentOrdinaryNationality = $("#ordinary_nationality").val() || "";
+			var currentRelationshipToReporterType = $("#relationship_to_reporter_type").val() || "";
+			var currentEmploymentStatus = $("#personalloanprofile_employment_status").val() || "";
+			var currentEmploymentCharacteristic = $("#personalloanprofile_employment_characteristic").val() || "";
+			var currentOccupation = $("#personalloanprofile_occupation").val() || "";
 
-					classification = res;
+			loadClassification(ds, function(res) {
+				rdt014 = res.rdt014;
+				rdt015 = res.rdt015;
+				rdt010 = res.rdt010;
+				rdt022 = res.rdt022;
+				rdt035 = res.rdt035;
+				rdt056 = res.rdt056;
+				rdtJCP13 = res.rdtJCP13;
+				rdt052 = res.rdt052;
+				rdt028 = res.rdt028;
+				rdt027 = res.rdt027;
+				rdt043 = res.rdt043;
+				rdtP022 = res.rdtP022;
+				rdtADJUST = res.rdtADJUST;
 
-					rdt014 = classification.rdt014;
-					rdt015 = classification.rdt015;
-					rdt010 = classification.rdt010;
-					rdt022 = classification.rdt022;
-					rdt035 = classification.rdt035;
-					rdt056 = classification.rdt056;
-					rdtJCP13 = classification.rdtJCP13;
-					rdt052 = classification.rdt052;
-					rdt028 = classification.rdt028;
-					rdt027 = classification.rdt027;
-					rdt043 = classification.rdt043;
-					rdtP022 = classification.rdtP022;
-					rdtADJUST = classification.rdtADJUST;
+				// Keep original behavior: use innerHTML (no select2 destroy/init for jcp)
+				str014 = buildOption(res.rdt014);
+				str015 = buildOption(res.rdt015);
+				str052 = buildOption(res.rdt052);
+				strP022 = buildOption(res.rdtP022);
+				strADJUST = buildOptionCodeOnly(res.rdtADJUST);
+				str028 = buildOption(res.rdt028);
+				str027 = buildOption(res.rdt027);
+				str043 = buildOption(res.rdt043);
 
-					str014 = '<option value="">--Select Option--</option>';
-					rdt014.forEach(obj014 => { str014 += '<option value="' + obj014.cls_code + '">' + obj014.cls_code + ' - ' + obj014.description + '</option>'; });
+				reloadInnerHTML($("#ordinary_counterparty_type"), str014, currentOrdinaryCounterpartyType);
+				reloadInnerHTML($("#ordinary_country_of_residence"), str015, currentOrdinaryCountryOfResidence);
+				reloadInnerHTML($("#ordinary_nationality"), str015, currentOrdinaryNationality);
+				reloadInnerHTML($("#relationship_to_reporter_type"), str052, currentRelationshipToReporterType);
+				reloadInnerHTML($("#personalloanprofile_employment_status"), str028, currentEmploymentStatus);
+				reloadInnerHTML($("#personalloanprofile_employment_characteristic"), str027, currentEmploymentCharacteristic);
+				reloadInnerHTML($("#personalloanprofile_occupation"), str043, currentOccupation);
 
-					str015 = '<option value="">--Select Option--</option>';
-					rdt015.forEach(obj015 => { str015 += '<option value="' + obj015.cls_code + '">' + obj015.cls_code + ' - ' + obj015.description + '</option>'; });
-
-					str052 = '<option value="">--Select Option--</option>';
-					rdt052.forEach(obj052 => { str052 += '<option value="' + obj052.cls_code + '">' + obj052.cls_code + ' - ' + obj052.description + '</option>'; });
-
-					strP022 = '<option value="">--Select Option--</option>';
-					rdtP022.forEach(objP022 => { strP022 += '<option value="' + objP022.cls_code + '">' + objP022.cls_code + ' - ' + objP022.description + '</option>'; });
-
-					strADJUST = '<option value="">--Select Option--</option>';
-					rdtADJUST.forEach(objADJUST => { strADJUST += '<option value="' + objADJUST.cls_code + '">' + objADJUST.cls_code + '</option>'; });
-					
-					document.getElementById("ordinary_counterparty_type").innerHTML = str014;
-					document.getElementById("ordinary_country_of_residence").innerHTML = str015;
-					document.getElementById("ordinary_nationality").innerHTML = str015;
-
-					document.getElementById("relationship_to_reporter_type").innerHTML = str052;
-
-					str028 = '<option value="">--Select Option--</option>';
-					rdt028.forEach(obj028 => { str028 += '<option value="' + obj028.cls_code + '">' + obj028.cls_code + ' - ' + obj028.description + '</option>'; });
-					str027 = '<option value="">--Select Option--</option>';
-					rdt027.forEach(obj027 => { str027 += '<option value="' + obj027.cls_code + '">' + obj027.cls_code + ' - ' + obj027.description + '</option>'; });
-					str043 = '<option value="">--Select Option--</option>';
-					rdt043.forEach(obj043 => { str043 += '<option value="' + obj043.cls_code + '">' + obj043.cls_code + ' - ' + obj043.description + '</option>'; });
-
-					document.getElementById("personalloanprofile_employment_status").innerHTML = str028;
-					document.getElementById("personalloanprofile_employment_characteristic").innerHTML = str027;
-					document.getElementById("personalloanprofile_occupation").innerHTML = str043;
-
-				}, error: function(xhr, ajaxOptions, thrownError) {
-
-					toastr.error(xhr);
+				if (typeof done === 'function') {
+					done(res);
 				}
 			});
-
+		},
+		getListCounterpartyxId: function(ds, done) {
+			var cIdType = $("#counterpartyxid_identification_type").val() || "";
+			var cIdCountry = $("#counterpartyxid_identification_type_country").val() || "";
+			var cAdjust = $("#counterpartyxid_adjust_flag").val() || "";
+			loadClassification(ds, function(res) {
+				rdt035 = res.rdt035; str035 = buildOption(res.rdt035);
+				rdt015 = res.rdt015; str015 = buildOption(res.rdt015);
+				rdtADJUST = res.rdtADJUST; strADJUST = buildOptionCodeOnly(res.rdtADJUST);
+				reloadInnerHTML($("#counterpartyxid_identification_type"), str035, cIdType);
+				reloadInnerHTML($("#counterpartyxid_identification_type_country"), str015, cIdCountry);
+				reloadInnerHTML($("#counterpartyxid_adjust_flag"), strADJUST, cAdjust);
+				if (typeof done === 'function') done(res);
+			});
+		},
+		getListPersonalLoanProfile: function(ds, done) {
+			var cEmpStat = $("#personalloanprofile_employment_status").val() || "";
+			var cEmpChar = $("#personalloanprofile_employment_characteristic").val() || "";
+			var cOccupation = $("#personalloanprofile_occupation").val() || "";
+			loadClassification(ds, function(res) {
+				rdt028 = res.rdt028; str028 = buildOption(res.rdt028);
+				rdt027 = res.rdt027; str027 = buildOption(res.rdt027);
+				rdt043 = res.rdt043; str043 = buildOption(res.rdt043);
+				reloadInnerHTML($("#personalloanprofile_employment_status"), str028, cEmpStat);
+				reloadInnerHTML($("#personalloanprofile_employment_characteristic"), str027, cEmpChar);
+				reloadInnerHTML($("#personalloanprofile_occupation"), str043, cOccupation);
+				if (typeof done === 'function') done(res);
+			});
+		},
+		getListBusinessLoanProfile: function(ds, done) {
+			var cCountry = $("#businessloanprofile_main_factory_country").val() || "";
+			var cLocation = $("#businessloanprofile_main_factory_location").val() || "";
+			var cFirmSize = $("#businessloanprofile_standardized_firm_size").val() || "";
+			loadClassification(ds, function(res) {
+				rdt015 = res.rdt015; str015 = buildOption(res.rdt015);
+				rdtP022 = res.rdtP022; strP022 = buildOption(res.rdtP022);
+				rdt056 = res.rdt056; str056 = buildOption(res.rdt056);
+				reloadInnerHTML($("#businessloanprofile_main_factory_country"), str015, cCountry);
+				reloadInnerHTML($("#businessloanprofile_main_factory_location"), strP022, cLocation);
+				reloadInnerHTML($("#businessloanprofile_standardized_firm_size"), str056, cFirmSize);
+				if (typeof done === 'function') done(res);
+			});
+		},
+		getListRelationshipToReporter: function(ds, done) {
+			var cType = $("#relationship_to_reporter_type").val() || "";
+			loadClassification(ds, function(res) {
+				rdt052 = res.rdt052; str052 = buildOption(res.rdt052);
+				reloadInnerHTML($("#relationship_to_reporter_type"), str052, cType);
+				if (typeof done === 'function') done(res);
+			});
+		},
+		getList: function() {
+			management.getListJuristic($("#data_date").val());
 		},
 		addJuristic: function(dataType) {
 			configData = {};
@@ -821,6 +906,7 @@ var management = function() {
 						}
 					}
 
+					management.getListJuristic($("#data_date").val());
 				}, error: function(xhr, ajaxOptions, thrownError) {
 					toastr.error("Get Data Error");
 				}
@@ -3327,7 +3413,7 @@ var management = function() {
 		confirmRemoveJuristic: function() {
 			console.log('selectRemoveJuristic : ', selectRemoveJuristic);
 			$("#modal-delete").modal("hide");
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 
 			var data = {};
 
@@ -3346,7 +3432,7 @@ var management = function() {
 					if (res.status == 'SUCCESS') {
 						setTimeout(function() {
 							toastr.success(res.msg);
-							$("#loadingModal").modal("hide");
+							_hideLoading();
 						}, 500);
 						page.search(numPage);
 					} else {
@@ -3354,13 +3440,13 @@ var management = function() {
 						if (res.msg == 'Not success. This data set is called.') {
 							setTimeout(function() {
 								toastr.warning(res.msg);
-								$("#loadingModal").modal("hide");
+								_hideLoading();
 							}, 500);
 							page.search(numPage);
 						} else {
 							setTimeout(function() {
 								toastr.error(res.msg);
-								$("#loadingModal").modal("hide");
+								_hideLoading();
 							}, 500);
 
 						}
@@ -3373,7 +3459,7 @@ var management = function() {
 				}, error: function(xhr, ajaxOptions, thrownError) {
 					setTimeout(function() {
 						toastr.error('Failed Delete ! ');
-						$("#loadingModal").modal("hide");
+						_hideLoading();
 					}, 500)
 
 				}
@@ -3488,11 +3574,11 @@ jQuery(document).ready(function() {
 			$('#dept_code').select2();
 			$('#ordinary_dept_code').select2();
 			$('#search_counterparty_type').select2();
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+			_hideLoading();
 
 		}, error: function(xhr, ajaxOptions, thrownError) {
 			toastr.error(xhr);
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+			_hideLoading();
 		}
 	});
 

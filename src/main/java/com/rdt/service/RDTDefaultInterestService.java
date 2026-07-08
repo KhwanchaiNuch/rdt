@@ -95,6 +95,13 @@ public class RDTDefaultInterestService {
 			param.put("mode", "A");
 			Boolean maintPermAdd = roleService.permission(param);
 			map.put("permAdd", maintPermAdd.toString());
+			Map<String, String> paramRemove = new HashMap<String, String>();
+			paramRemove.put("roleId", role);
+			paramRemove.put("deptCode", m.get("dept_code"));
+			paramRemove.put("fcnCode", "Default Interest");
+			paramRemove.put("mode", "D");
+			Boolean maintPermRemove = roleService.permission(paramRemove);
+			map.put("permRemove", maintPermRemove.toString());
 			
 			
 			

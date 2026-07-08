@@ -30,7 +30,7 @@ var page = function() {
 
 		},
 		loadContent: function() {
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 	
 			$.ajax({
 				url: "/rdt/maintenance/crd/dr/getList?ds=",
@@ -75,11 +75,11 @@ var page = function() {
 					
 					$('#datetimesearch_data_date').datetimepicker({format: 'DD/MM/YYYY',});
 					$('#search_dept_code').select2();
-					setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+					_hideLoading();
 
 				}, error: function(xhr, ajaxOptions, thrownError) {
 					toastr.error(xhr);
-					setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+					_hideLoading();
 				}
 			});
 			
@@ -93,7 +93,7 @@ var page = function() {
 			
 					
 			
-				$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+				_showLoading();
 				$( "#search_data_date" ).removeClass("is-invalid");
 
 				var table = $('#table').DataTable();
@@ -142,7 +142,11 @@ var page = function() {
 								strHtml += "<tr ondblclick='page.view(" + obj + ")'>";
 								strHtml += '<td>';
 					
-								strHtml += '<input type="checkbox" name="selectRow" value="'+data[i].OBJID+'" onchange="management.selectRowDelete()">';
+								if (data[i].permRemove == "true" || data[i].permRemove == "Y") {
+									strHtml += '<input type="checkbox" name="selectRow" value="'+data[i].OBJID+'" onchange="management.selectRowDelete()">';
+								} else {
+									strHtml += '<input type="checkbox" disabled>';
+								}
 								if(data[i].permAdd == "true"){
 									strHtml += "<div class='status circle circle-copy' data-toggle='tooltip' data-placement='right' title='copy'><i class='fas fa-copy' aria-hidden='true' onclick='management.copyDebt("+obj+")'></i></div>";
 								}else{
@@ -199,7 +203,7 @@ var page = function() {
 	
 		
 			setTimeout(function() { 
-				$("#loadingModal").modal("hide"); 
+				_hideLoading(); 
 				if(mode == "edit"){
 					page.view(objDetail);
 				}
@@ -219,6 +223,8 @@ var page = function() {
 			
 		},
 		view: function(obj) {
+			management.getListDebtMain(obj.data_date, function() {
+
 			
 			/*juristicCounterparty = obj;*/
 			objDetail = obj;
@@ -228,7 +234,7 @@ var page = function() {
 			
 			listdebtRestructuringMethod = [];
 
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			
 			rdt039 = classification.rdt039;
 			rdt025 = classification.rdt025;
@@ -353,16 +359,17 @@ var page = function() {
 					}, error: function(xhr, ajaxOptions, thrownError) {
 						/*page.updateTable();*/
 						toastr.error(xhr);
-					}
+					},
+					complete: function() { _hideLoading(); }
 				});
 			
 
-
 			$('html, body').animate({ scrollTop: $("#detail").offset().top - 60 }, 500);
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 500);
+		
+			});
 		},
 		showValidationModal: function(obj) {
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			document.getElementById("dataTableValidation").innerHTML = "";
 			/*$("#validationModal").modal({backdrop: "static", keyboard: false, show: true });*/
 			var data = {};
@@ -396,7 +403,7 @@ var page = function() {
 				}
 			});
 			setTimeout(function() {
-				$("#loadingModal").modal("hide");
+				_hideLoading();
 				$("#validationModal").modal({ backdrop: "static", keyboard: false, show: true });
 			}, 500);
 

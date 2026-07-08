@@ -44,7 +44,7 @@ var page = function() {
 
 		},
 		loadContent: function() {
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 
 			$.ajax({
 				url: "../creditaccount/dr/getList?ds=",
@@ -91,9 +91,7 @@ var page = function() {
 					$('#search_validation_status').select2();
 					$('#search_dept_code').select2();
 
-					setTimeout(function() {
-						$("#loadingModal").modal("hide");
-					}, 1000);
+					_hideLoading();
 
 					if (perm_CAC == 'F' || perm_CACD == 'F' || perm_CC == 'F' || perm_MGL == 'F' || perm_PJF == 'F' ||
 						perm_FXL == 'F') {
@@ -189,7 +187,7 @@ var page = function() {
 			}
 
 
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			$("#search_data_date").removeClass("is-invalid");
 
 			var table = $('#table').DataTable();
@@ -326,7 +324,7 @@ var page = function() {
 			});
 
 
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+			_hideLoading();
 
 
 		},
@@ -345,8 +343,16 @@ var page = function() {
 			debtRestructuring = obj;
 			finalDebtRestructuring = obj;
 
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 
+			$.ajax({
+				url: "../creditaccount/dr/getList?ds=" + (obj.data_date || ''),
+				type: "GET",
+				contentType: 'application/json',
+				dataType: "json",
+				crossDomain: true,
+				success: function(resCls) {
+					classification = resCls;
 			rdt006 = classification.rdt006;
 			rdt026 = classification.rdt026;
 			rdt025 = classification.rdt025;
@@ -427,16 +433,21 @@ var page = function() {
 				}, error: function(xhr, ajaxOptions, thrownError) {
 					/*page.updateTable();*/
 					toastr.error(xhr);
-				}
+				},
+				complete: function() { _hideLoading(); }
 			});
 
-
-
 			$('html, body').animate({ scrollTop: $("#detail").offset().top - 60 }, 500);
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 500);
-		},
+		
+				},
+				error: function(xhr, ajaxOptions, thrownError) {
+					toastr.error(xhr);
+					_hideLoading();
+				}
+			});
+},
 		showValidationModal: function(obj) {
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			document.getElementById("dataTableValidation").innerHTML = "";
 			/*$("#validationModal").modal({backdrop: "static", keyboard: false, show: true });*/
 			var data = {};
@@ -477,7 +488,7 @@ var page = function() {
 				}
 			});
 			setTimeout(function() {
-				$("#loadingModal").modal("hide");
+				_hideLoading();
 				$("#validationModal").modal({ backdrop: "static", keyboard: false, show: true });
 			}, 500);
 

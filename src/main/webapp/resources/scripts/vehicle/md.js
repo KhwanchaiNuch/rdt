@@ -132,27 +132,7 @@ var page = function() {
 
 		search: function(p) {
 
-			$.ajax({
-				url: "../crd/vehicle/getList?ds=" + $("#search_data_date").val() || '',
-				type: "GET",
-				contentType: 'application/json',
-				dataType: "json",
-				crossDomain: true,
-				success: function(res) {
-					classification = res;
-
-					rdt072 = classification.rdt072;
-					rdt073 = classification.rdt073;
-
-
-
-				}, error: function(xhr, ajaxOptions, thrownError) {
-
-					toastr.error(xhr);
-				}
-			});
-
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 
 			document.getElementById("detail").style.display = 'none';
 			document.getElementById("txtSelectRowDelete").innerHTML = "";
@@ -204,7 +184,11 @@ var page = function() {
 							strHtml += "<tr ondblclick='page.view(" + obj + ")'>";
 							strHtml += '<td>';
 
-							strHtml += '<input type="checkbox" name="selectRow" value="' + data[i].OBJID + '" onchange="management.selectRowDelete()">';
+							if (data[i].permRemove == "true" || data[i].permRemove == "Y") {
+								strHtml += '<input type="checkbox" name="selectRow" value="' + data[i].OBJID + '" onchange="management.selectRowDelete()">';
+							} else {
+								strHtml += '<input type="checkbox" disabled>';
+							}
 							if (data[i].permAdd == "true") {
 								//strHtml += "<div class='status circle circle-copy'><i class='fas fa-copy' aria-hidden='true' onclick='management.copy("+obj+")'></i></div>";
 								strHtml += "<div class='status circle circle-copy' data-toggle='tooltip' data-placement='right' title='copy'><i class='fas fa-copy' aria-hidden='true' onclick='management.copy(" + obj + ")'></i></div>";
@@ -264,7 +248,7 @@ var page = function() {
 			var table = $("#table").DataTable({
 				"order": [[1, "desc"]],
 				"columnDefs": [
-					{ width: 40, targets: 0 },
+					{ width: 100, targets: 0, orderable: false, searchable: false },
 					{ width: 70, targets: 1 }
 				], "pageLength": paginationMax
 			});
@@ -275,7 +259,7 @@ var page = function() {
 			});
 
 			setTimeout(function() {
-				$("#loadingModal").modal("hide");
+				_hideLoading();
 				if (mode == "edit") {
 					page.view(objDetail);
 				}
@@ -295,6 +279,7 @@ var page = function() {
 
 		},
 		view: function(obj) {
+			// classification already loaded by page.loadContent — no need to call getListVehicle again
 			objDetail = obj;
 
 			currentVehicleKey = {
@@ -304,7 +289,7 @@ var page = function() {
 				dept_code: obj.dept_code
 			};
 
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 
 			$.ajax({
 				url: '/rdt/maintenance/crd/vehicle/detail',
@@ -347,45 +332,35 @@ var page = function() {
 					document.getElementById("txt_dept_code").innerHTML = obj.dept_code;
 					document.getElementById("txt_sys_id").innerHTML = obj.sys_id;
 
-					document.getElementById("data-title").innerHTML = 'Collateral ID : ' + obj.collateral_id; //objRow.portfolio_name;
+					document.getElementById("data-title").innerHTML = 'Collateral ID : ' + obj.collateral_id;
 
 					document.getElementById("txt_data_date").innerHTML = obj.data_date;
 					document.getElementById("txt_collateral_id").innerHTML = obj.collateral_id;
-					//document.getElementById("txt_vehicle_brand").innerHTML = obj.vehicle_brand;
 					var vehicle_brand_obj = rdt072.find(eml => eml.cls_code == obj.vehicle_brand);
 					if (vehicle_brand_obj) {
 						document.getElementById("txt_vehicle_brand").innerHTML = vehicle_brand_obj.cls_code + " - " + vehicle_brand_obj.description;
 					} else {
-						document.getElementById("txt_vehicle_brand").innerHTML = obj.vehicle_brand;;
+						document.getElementById("txt_vehicle_brand").innerHTML = obj.vehicle_brand;
 					}
 					document.getElementById("txt_other_vehicle_brand_description").innerHTML = obj.other_vehicle_brand_description;
-					//	document.getElementById("txt_vehicle_type").innerHTML = obj.vehicle_type;	
 					var vehicle_type_obj = rdt073.find(eml => eml.cls_code == obj.vehicle_type);
-
 					if (vehicle_type_obj) {
 						document.getElementById("txt_vehicle_type").innerHTML = vehicle_type_obj.cls_code + " - " + vehicle_type_obj.description;
 					} else {
-						document.getElementById("txt_vehicle_type").innerHTML = obj.vehicle_type;;
+						document.getElementById("txt_vehicle_type").innerHTML = obj.vehicle_type;
 					}
 
 					$("span").tooltip({ container: 'body' });
-					/*document.getElementById("txt_identification_number").innerHTML = textMask(obj.identification_number);
-					document.getElementById("txt_branch_fi_code").innerHTML = obj.branch_fi_code;*/
 
 					document.getElementById("detail").style.display = 'block';
-					//document.getElementById("data-title").innerHTML = 'Portfolio Id : '+ portfolio.portfolio_id + ' '+ objRow.portfolio_name;
-
 
 				}, error: function(xhr, ajaxOptions, thrownError) {
-					/*page.updateTable();*/
 					toastr.error(xhr);
-				}
+				},
+				complete: function() { _hideLoading(); }
 			});
 
-
-
 			$('html, body').animate({ scrollTop: $("#detail").offset().top - 60 }, 500);
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 500);
 		},
 		showData: function(id) {
 			console.log("ID : ", id);

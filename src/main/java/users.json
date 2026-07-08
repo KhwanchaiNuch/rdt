@@ -16,6 +16,7 @@
      {"user" : "CBD-OCBC_CAD_USER_AP", "role" : "'OCBC_CAD_USER_AP'", "section" : "CAD"},
      {"user" : "multi-dept-act", "role" : "'IPI_BOTH_AP','FSO_NEWACCT_GRP1_AP','FSO_COMMSVC_GRP1_AP'", "section" : "NEWACCT"},
      {"user" : "FIN_USER_AP", "role" : "'FIN_USER_AP'", "section" : "FIN"},
-     {"user" : "LOCAL_IT_A1", "role" : "'LOCAL_IT_A1'", "section" : "IT"}
+     {"user" : "LOCAL_IT_A1", "role" : "cLOCAL_IT_A1'", "section" : "IT"},
+	 {"user" : "MIX_USER", "role" : "'FSO_COMMSVC_GRP3_AP','IPI_PAYMENT_AP','FSO_TL_GRP3_AP','FSO_TL_GRP2_AP','FSO_TL_GRP1_AP','FSO_NEWACCT_GRP2_AP','FSO_NEWACCT_GRP1_AP','FSO_COMMSVC_GRP1_AP','FSO_COMMSVC_GRP2_AP','FSO_PAYMENT_GRP1_AP','IPI_TL_AP','IPI_COMMSVC_AP','FSO_PAYMENT_GRP2_AP','FSO_PAYMENT_GRP3_AP'", "section" : "TL"}
      
 ]

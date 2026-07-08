@@ -178,9 +178,13 @@ public class FinalCreditAccountService {
 
 		
 
-		if(objSearch.get("data_date") != "" && objSearch.get("data_date") != null) {
-			sql += " and  cac.pcs_dte = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("data_date").toString()));
+		Object _ddObj = objSearch.get("data_date");
+		if(_ddObj != null && !_ddObj.toString().trim().isEmpty()) {
+			String _sqlDate = Process.toDateSqlFormat(_ddObj.toString());
+			if (_sqlDate != null) {
+				sql += " and  cac.pcs_dte = ? ";
+				params.add(_sqlDate);
+			}
 		}
 		
 		if(objSearch.get("account_id").toString() != "" && objSearch.get("account_id").toString() != null && !objSearch.get("account_id").toString().isEmpty() ) { 

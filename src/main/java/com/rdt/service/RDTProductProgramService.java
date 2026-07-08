@@ -96,6 +96,13 @@ public class RDTProductProgramService {
 			param.put("mode", "A");
 			Boolean maintPermAdd = roleService.permission(param);
 			map.put("permAdd", maintPermAdd.toString());
+			Map<String, String> paramRemove = new HashMap<String, String>();
+			paramRemove.put("roleId", role);
+			paramRemove.put("deptCode", m.get("dept_code"));
+			paramRemove.put("fcnCode", "Product Program");
+			paramRemove.put("mode", "D");
+			Boolean maintPermRemove = roleService.permission(paramRemove);
+			map.put("permRemove", maintPermRemove.toString());
 			
 			
 			
@@ -174,8 +181,13 @@ public class RDTProductProgramService {
 		}
 		
 		if(objSearch.get("data_date") != "" && objSearch.get("data_date") != null && !objSearch.get("data_date").toString().isEmpty()) {
-			sql += " and  data_date = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("data_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("data_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  data_date = ? ";
+					params.add(_sqlDate);
+				}
+			}
 		}
 		if(objSearch.get("product_program_id") != "" && objSearch.get("product_program_id") != null && !objSearch.get("product_program_id").toString().isEmpty()) {
 			sql += " and product_program_id like '%"+objSearch.get("product_program_id").toString()+"%' ";

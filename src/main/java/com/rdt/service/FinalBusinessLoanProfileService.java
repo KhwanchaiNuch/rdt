@@ -174,8 +174,13 @@ public class FinalBusinessLoanProfileService {
 		}
 
 		if (objSearch.get("data_date") != "" && objSearch.get("data_date") != null) {
-			sql += " and  blp.pcs_dte = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("data_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("data_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  blp.pcs_dte = ? ";
+					params.add(_sqlDate);
+				}
+			}
 		}
 		if (!objSearch.get("standardized_firm_size").toString().equals("All")) {
 			sql += " and  blp.standardized_firm_size = ? ";

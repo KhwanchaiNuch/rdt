@@ -176,8 +176,13 @@ public class FinalProductProgramService {
 		
 
 		if(objSearch.get("data_date") != "" && objSearch.get("data_date") != null) {
-			sql += " and  pp.pcs_dte = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("data_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("data_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  pp.pcs_dte = ? ";
+					params.add(_sqlDate);
+				}
+			}
 		}
 		
 		if(objSearch.get("product_program_id").toString() != "" && objSearch.get("product_program_id").toString() != null && !objSearch.get("product_program_id").toString().isEmpty() ) { 

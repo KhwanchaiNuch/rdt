@@ -1,9 +1,137 @@
 var selectRemove = [];
 var indexRelatedLoanorInvestment =null;
 var management = function() {
-	
+	var _loadingCount = 0;
+	var _loadingTimer = null;
+
+	function _showLoading() {
+		_loadingCount++;
+		if (_loadingCount === 1) {
+			if (!$('#_mgmt_loading_overlay').length) {
+				$('body').append('<div id="_mgmt_loading_overlay" style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);z-index:99999;display:flex;align-items:center;justify-content:center;"><div style="background:#fff;padding:24px 48px;border-radius:8px;font-size:16px;box-shadow:0 4px 16px rgba(0,0,0,0.2);"><i class=\"fa fa-spinner fa-spin\" style=\"margin-right:10px;\"></i>Loading...</div></div>');
+			} else {
+				$('#_mgmt_loading_overlay').show();
+			}
+			clearTimeout(_loadingTimer);
+			_loadingTimer = setTimeout(function() {
+				_loadingCount = 0;
+				$('#_mgmt_loading_overlay').hide();
+			}, 30000);
+		}
+	}
+
+	function _hideLoading() {
+		_loadingCount--;
+		if (_loadingCount <= 0) {
+			_loadingCount = 0;
+			clearTimeout(_loadingTimer);
+			setTimeout(function() { $('#_mgmt_loading_overlay').hide(); }, 300);
+		}
+	}
+
+
+	function buildOption(list) {
+		var html = '<option value="">--Select Option--</option>';
+		if (list && list.length > 0) {
+			list.forEach(function(obj) {
+				html += '<option value="' + obj.cls_code + '">' + obj.cls_code + ' - ' + obj.description + '</option>';
+			});
+		}
+		return html;
+	}
+
+	function loadClassification(ds, callback) {
+		_showLoading();
+		$.ajax({
+			url: '/rdt/maintenance/crd/transactionflow/getList?ds=' + (ds || ''),
+			type: 'GET',
+			contentType: 'application/json',
+			dataType: 'json',
+			crossDomain: true,
+			success: function(res) {
+				classification = Object.assign(classification || {}, res || {});
+				callback(res);
+				_hideLoading();
+			},
+			error: function(xhr) {
+				toastr.error(xhr.responseText || 'Load data failed');
+				_hideLoading();
+			}
+		});
+	}
+
+	function reloadSelect2($el, data, value) {
+		if (!$el || !$el.length) return;
+		if ($el.hasClass('select2-hidden-accessible')) {
+			$el.select2('destroy');
+		}
+		$el.html(buildOption(data));
+		$el.select2({ width: '100%', dropdownParent: $('#editModal').length ? $('#editModal') : $('body') });
+		if (value === null || value === undefined || value === '') return;
+		var strValue = String(value).trim();
+		var matched = false;
+		$el.find('option').each(function() {
+			if (String($(this).val()).trim() === strValue) {
+				$el.val($(this).val()).trigger('change');
+				matched = true;
+				return false;
+			}
+		});
+		if (!matched) {
+			$el.append('<option value="' + strValue + '">' + strValue + '</option>');
+			$el.val(strValue).trigger('change');
+		}
+	}
 
 	return {
+		getListTransactionFlow: function(ds, done) {
+			var c1 = $("#movement_type").val() || "";
+			var c2 = $("#transaction_purpose").val() || "";
+			var c3 = $("#currency").val() || "";
+			var c4 = $("#from_or_to_transaction_type").val() || "";
+			var c5 = $("#country_of_beneficiary_or_sender").val() || "";
+			var c6 = $("#relationship_with_beneficiary_or_sender").val() || "";
+			loadClassification(ds, function(res) {
+				reloadSelect2($("#movement_type"), res.rdt042 || [], c1);
+				reloadSelect2($("#transaction_purpose"), res.rdt060 || [], c2);
+				reloadSelect2($("#currency"), res.rdt020 || [], c3);
+				reloadSelect2($("#from_or_to_transaction_type"), res.rdt032 || [], c4);
+				reloadSelect2($("#country_of_beneficiary_or_sender"), res.rdt015 || [], c5);
+				reloadSelect2($("#relationship_with_beneficiary_or_sender"), res.rdt051 || [], c6);
+				if (typeof done === 'function') done(res);
+			});
+		},
+		getListRelatedLoanorInvestment: function(ds, done) {
+			var c1 = $("#RelatedLoanorInvestment_investment_type").val() || "";
+			var c2 = $("#RelatedLoanorInvestment_financial_market_instrument_type").val() || "";
+			var c3 = $("#RelatedLoanorInvestment_term_range").val() || "";
+			var c4 = $("#RelatedLoanorInvestment_interest_rate_type").val() || "";
+			var c5 = $("#RelatedLoanorInvestment_loan_declaration_type").val() || "";
+			var c6 = $("#RelatedLoanorInvestment_repayment_due_indicator").val() || "";
+			loadClassification(ds, function(res) {
+				reloadSelect2($("#RelatedLoanorInvestment_investment_type"), res.rdt038 || [], c1);
+				reloadSelect2($("#RelatedLoanorInvestment_financial_market_instrument_type"), res.rdt030 || [], c2);
+				reloadSelect2($("#RelatedLoanorInvestment_term_range"), res.rdt057 || [], c3);
+				reloadSelect2($("#RelatedLoanorInvestment_interest_rate_type"), res.rdt037 || [], c4);
+				reloadSelect2($("#RelatedLoanorInvestment_loan_declaration_type"), res.rdt041 || [], c5);
+				reloadSelect2($("#RelatedLoanorInvestment_repayment_due_indicator"), res.rdt053 || [], c6);
+				if (typeof done === 'function') done(res);
+			});
+		},
+		getListBOTReferenceDocument: function(ds, done) {
+			var c = $("#BOTReferenceDocument_bot_document_type").val() || "";
+			loadClassification(ds, function(res) {
+				reloadSelect2($("#BOTReferenceDocument_bot_document_type"), res.rdt009 || [], c);
+				if (typeof done === 'function') done(res);
+			});
+		},
+		getListRelatedDepositAccount: function(ds, done) {
+			var c = $("#RelatedDepositAccount_deposit_fi_code").val() || "";
+			loadClassification(ds, function(res) {
+				reloadSelect2($("#RelatedDepositAccount_deposit_fi_code"), res.rdt031 || [], c);
+				if (typeof done === 'function') done(res);
+			});
+		},
 		add: function() {
 			configData.mode = "add"
 			mode = 'add'; 
@@ -1238,7 +1366,7 @@ var management = function() {
 		},
 		confirmRemove: function(){
 			$("#modal-delete").modal("hide");
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			
 			var data = {};
 
@@ -1257,13 +1385,13 @@ var management = function() {
 					if(res.status == 'SUCCESS'){
 						setTimeout(function() {
 							toastr.success(res.msg);
-							$("#loadingModal").modal("hide");
+							$('#_mgmt_loading_overlay').hide();
 						}, 500);
 						page.search(numPage);
 					}else{
 						setTimeout(function() {
 							toastr.error(res.msg);
-							$("#loadingModal").modal("hide");
+							$('#_mgmt_loading_overlay').hide();
 						}, 500);
 				
 						
@@ -1272,7 +1400,7 @@ var management = function() {
 				}, error: function(xhr, ajaxOptions, thrownError) {					
 					setTimeout(function() {
 						toastr.error('Failed Delete ! ');
-						$("#loadingModal").modal("hide");
+						$('#_mgmt_loading_overlay').hide();
 					}, 500)
 				
 				}
@@ -1365,5 +1493,9 @@ var management = function() {
 }();
 jQuery(document).ready(function() {
 
+	$('#reservationdate').on('dp.change', function(e) {
+		if (!e.date) return;
+		management.getListTransactionFlow($('#data_date').val());
+	});
 
 });

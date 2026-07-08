@@ -34,7 +34,7 @@
 												</label>
 												<div class="col-sm-7 col-form-label">
 													<div class="input-group date" id="reservationdate"
-														data-target-input="nearest" onchange="management.getList()">
+														data-target-input="nearest" onchange="management.getListJuristic($('#data_date').val())">
 														<input type="text"
 															class="form-control datetimepicker-input form-control-sm"
 															data-target="#reservationdate" id="data_date"
@@ -609,7 +609,7 @@
 																<div class="input-group date"
 																	id="reservationdatecounterpartyxid"
 																	name="reservationdatecounterpartyxid"
-																	data-target-input="nearest">
+																	data-target-input="nearest" onchange="management.getListCounterpartyxId($('#counterpartyxid_data_date').val())">
 																	<input type="text"
 																		class="form-control datetimepicker-input form-control-sm"
 																		data-target="#reservationdatecounterpartyxid"
@@ -749,7 +749,7 @@
 																<div class="input-group date"
 																	id="reservationdatecancelPersonalLoanProfile"
 																	name="reservationdatecancelPersonalLoanProfile"
-																	data-target-input="nearest">
+																	data-target-input="nearest" onchange="management.getListPersonalLoanProfile($('#personalloanprofile_data_date').val())">
 																	<input type="text"
 																		class="form-control datetimepicker-input form-control-sm"
 																		data-target="#reservationdatecancelPersonalLoanProfile"
@@ -908,7 +908,7 @@
 																<div class="input-group date"
 																	id="reservationdatecancelBusinessLoanProfile"
 																	name="reservationdatecancelBusinessLoanProfile"
-																	data-target-input="nearest">
+																	data-target-input="nearest" onchange="management.getListBusinessLoanProfile($('#businessloanprofile_data_date').val())">
 																	<input type="text"
 																		class="form-control datetimepicker-input form-control-sm"
 																		data-target="#reservationdatecancelBusinessLoanProfile"
@@ -1052,7 +1052,7 @@
 																<div class="input-group date"
 																	id="reservationdateRelationshipToReporter"
 																	name="reservationdateRelationshipToReporter"
-																	data-target-input="nearest">
+																	data-target-input="nearest" onchange="management.getListRelationshipToReporter($('#relationshipToReporter_data_date').val())">
 																	<input type="text"
 																		class="form-control datetimepicker-input form-control-sm"
 																		data-target="#reservationdateRelationshipToReporter"

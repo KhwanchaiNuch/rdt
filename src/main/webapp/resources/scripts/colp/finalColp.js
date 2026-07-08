@@ -32,7 +32,7 @@ var page = function() {
 
 		},
 		loadContent: function() {
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 	
 			$.ajax({
 				url: "../creditline/colp/getList?ds=",
@@ -95,7 +95,7 @@ var page = function() {
 			
 			setTimeout(function() { $('#search_validation_status').select2();
 			$('#search_dept_code').select2();
-			$("#loadingModal").modal("hide"); }, 1000);
+			_hideLoading(); }, 1000);
 		
 		},
 		search: function(p) {
@@ -111,7 +111,7 @@ var page = function() {
 				}
 					
 			
-				$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+				_showLoading();
 				$( "#search_data_date" ).removeClass("is-invalid");
 
 				var table = $('#table').DataTable();
@@ -231,7 +231,7 @@ var page = function() {
 			});
 	
 		
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+			_hideLoading();
 
 
 		},
@@ -251,7 +251,7 @@ var page = function() {
 			//listCounterpartyXId = [];
 			listCounterpartyEntity = [];
 			listCounterpartyWEB = [];
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			
 			//rdtCL_10 = classification.rdtCL_10;
 			//rdtCL_11 = classification.rdtCL_11;
@@ -332,16 +332,15 @@ var page = function() {
 					}, error: function(xhr, ajaxOptions, thrownError) {
 						/*page.updateTable();*/
 						toastr.error(xhr);
-					}
+					},
+					complete: function() { _hideLoading(); }
 				});
 			
 
-
 			$('html, body').animate({ scrollTop: $("#detail").offset().top - 60 }, 500);
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 500);
 		},
 		showValidationModal: function(obj) {
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			document.getElementById("dataTableValidation").innerHTML = "";
 			/*$("#validationModal").modal({backdrop: "static", keyboard: false, show: true });*/
 			var data = {};
@@ -375,7 +374,7 @@ var page = function() {
 				}
 			});
 			setTimeout(function() {
-				$("#loadingModal").modal("hide");
+				_hideLoading();
 				$("#validationModal").modal({ backdrop: "static", keyboard: false, show: true });
 			}, 500);
 

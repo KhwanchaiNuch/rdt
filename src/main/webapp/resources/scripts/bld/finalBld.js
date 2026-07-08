@@ -37,7 +37,7 @@ var page = function() {
 
 		},
 		loadContent: function() {
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 	
 			$.ajax({
 				url: "../collateral/bld/getList?ds=",
@@ -101,7 +101,7 @@ var page = function() {
 			setTimeout(function() { $('#search_property_type').select2(); 
 			$('#search_validation_status').select2();
 			$('#search_dept_code').select2();
-			$("#loadingModal").modal("hide"); }, 1000);
+			_hideLoading(); }, 1000);
 		
 		},
 		search: function(p) {
@@ -117,7 +117,7 @@ var page = function() {
 				}
 					
 			
-				$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+				_showLoading();
 				$( "#search_data_date" ).removeClass("is-invalid");
 
 				var table = $('#table').DataTable();
@@ -245,7 +245,7 @@ var page = function() {
 			});
 	
 		
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+			_hideLoading();
 
 
 		},
@@ -263,8 +263,16 @@ var page = function() {
 		view: function(obj) {
 			building = obj;
 
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			
+			$.ajax({
+				url: "../collateral/bld/getList?ds=" + (obj.data_date || ''),
+				type: "GET",
+				contentType: 'application/json',
+				dataType: "json",
+				crossDomain: true,
+				success: function(resCls) {
+					classification = resCls;
 			rdt049 = classification.rdt049;
 			rdt015 = classification.rdt015;
 			rdt022 = classification.rdt022;			
@@ -368,16 +376,22 @@ var page = function() {
 					}, error: function(xhr, ajaxOptions, thrownError) {
 						/*page.updateTable();*/
 						toastr.error(xhr);
-					}
+					},
+					complete: function() { _hideLoading(); }
 				});
 			
 
-
 			$('html, body').animate({ scrollTop: $("#detail").offset().top - 60 }, 500);
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 500);
-		},
+		
+				},
+				error: function(xhr, ajaxOptions, thrownError) {
+					toastr.error(xhr);
+					_hideLoading();
+				}
+			});
+},
 		showValidationModal: function(obj) {
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			document.getElementById("dataTableValidation").innerHTML = "";
 			/*$("#validationModal").modal({backdrop: "static", keyboard: false, show: true });*/
 			var data = {};
@@ -411,7 +425,7 @@ var page = function() {
 				}
 			});
 			setTimeout(function() {
-				$("#loadingModal").modal("hide");
+				_hideLoading();
 				$("#validationModal").modal({ backdrop: "static", keyboard: false, show: true });
 			}, 500);
 

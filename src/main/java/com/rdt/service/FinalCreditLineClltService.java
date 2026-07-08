@@ -183,8 +183,13 @@ public class FinalCreditLineClltService {
 		
 
 		if(objSearch.get("data_date") != "" && objSearch.get("data_date") != null) {
-			sql += " and  cllt.pcs_dte = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("data_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("data_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  cllt.pcs_dte = ? ";
+					params.add(_sqlDate);
+				}
+			}
 		}	
 		if(objSearch.get("credit_line_id").toString() != "" && objSearch.get("credit_line_id").toString() != null && !objSearch.get("credit_line_id").toString().isEmpty()) {
 			sql += " and cllt.credit_line_id like '%" + objSearch.get("credit_line_id").toString() + "%' ";

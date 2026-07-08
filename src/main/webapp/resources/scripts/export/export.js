@@ -936,7 +936,7 @@
 		$scope.listCode = ["All Dept Code"];
 		$scope.inpCode = $scope.listCode[0];
 
-		$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+		_showLoading();
 		var d = new Date();
 		var strDate = d.getDate() + "/" + (d.getMonth() + 1) + "/" + d.getFullYear();
 		$scope.exportStartDate = strDate;
@@ -956,10 +956,10 @@
 		var url = "export/getRptName";
 		$http.get(url).success(function(result) {
 			$scope.resultsRptName = result.listRptName;
-			$("#loadingModal").modal("hide");
+			_hideLoading();
 		}).error(function(err, val) {
 			errorException(err, val);
-			$("#loadingModal").modal("hide");
+			_hideLoading();
 		});
 
 		var url = "export/getAllRoleId";
@@ -980,7 +980,7 @@
 				a.rows[i].className = "tr_head";
 			}
 		}*/
-		setTimeout(function() { $("#loadingModal").modal("hide"); }, 5000);
+		_hideLoading();
 	};
 	//$scope.loadResult();
 

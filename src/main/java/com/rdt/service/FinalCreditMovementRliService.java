@@ -184,8 +184,13 @@ public class FinalCreditMovementRliService {
 		
 
 		if(objSearch.get("data_date") != "" && objSearch.get("data_date") != null) {
-			sql += " and  rli.pcs_dte = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("data_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("data_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  rli.pcs_dte = ? ";
+					params.add(_sqlDate);
+				}
+			}
 		}
 		
 		if(objSearch.get("transaction_id").toString() != "" && objSearch.get("transaction_id").toString() != null && !objSearch.get("transaction_id").toString().isEmpty() ) { 

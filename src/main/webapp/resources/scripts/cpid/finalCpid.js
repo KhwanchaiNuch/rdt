@@ -59,7 +59,7 @@ var page = function() {
 
 		},
 		loadContent: function() {
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });	
+			_showLoading();	
 			
 			$.ajax({
 				url: "../counterparty/cpid/getList?fq=&ds=",
@@ -196,7 +196,7 @@ var page = function() {
 			setTimeout(function() { $('#search_identification_type').select2(); 
 			$('#search_validation_status').select2();
 			$('#search_dept_code').select2();	
-			$("#loadingModal").modal("hide"); }, 1000);
+			_hideLoading(); }, 1000);
 		
 		},
 		search: function(p) {
@@ -212,7 +212,7 @@ var page = function() {
 				}
 					
 			
-				$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+				_showLoading();
 				$( "#search_data_date" ).removeClass("is-invalid");
 
 				var table = $('#table').DataTable();
@@ -358,7 +358,7 @@ var page = function() {
 
 			});
 		
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+			_hideLoading();
 
 
 		},
@@ -378,152 +378,142 @@ var page = function() {
 			console.log('obj : ',obj);
 			juristicCounterparty = obj;
 			ordinaryCounterparty = obj;
-/*			listCounterpartyxId = [];
-			listBusinessLoanProfile = [];
-			listCounterpartyEntity = [];
-			listRelationshipToReporter = [];
-			listPersonalLoanProfile = [];*/			
-			//listCounterpartyXId = [];
-						
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
-			
+
+			_showLoading();
+
 			data_type = obj.data_type;
 			console.log("data_type : ",data_type);
-			//data_type = "CounterpartyxId";
-			
+
 			$(document).ready(function () {
 			    $("div").tooltip({container:'body'});
 				$("span").tooltip({container:'body'});
-
 			});
-			
-			//rdt035 = classification.rdt035;
-			//rdt015 = classification.rdt015;
-			rdt014 = classification.rdt014;
-			rdt015 = classification.rdt015;
-			rdt010 = classification.rdt010;
-			rdt035 = classification.rdt035;
-			rdt022 = classification.rdt022;
-			rdt056 = classification.rdt056;
-			rdtJCP13 = classification.rdtJCP13;
-			rdt052 = classification.rdt052;
-			rdt028 = classification.rdt028;
-			rdt027 = classification.rdt027;
-			rdt043 = classification.rdt043;
-			rdtP022 = classification.rdtP022;
-			
-			document.getElementById("txt_cre_dte_tme").innerHTML = obj.cre_dte_tme;
-			document.getElementById("txt_upd_dte_tme").innerHTML = obj.upd_dte_tme;
-			document.getElementById("txt_user_id").innerHTML = obj.user_id;
-			document.getElementById("txt_dept_code").innerHTML = obj.dept_code;
-			document.getElementById("txt_sys_id").innerHTML = obj.sys_id;
 
-			document.getElementById("txt_data_date").innerHTML = obj.data_date;
-			document.getElementById("txt_counterparty_id").innerHTML = '<span>'+obj.counterparty_id+'</span>';
-			
-			var identification_type_obj = rdt035.find(eml => eml.cls_code == obj.identification_type);
-			if (identification_type_obj) {
-				document.getElementById("txt_identification_type").innerHTML = identification_type_obj.cls_code + " - " + identification_type_obj.description;
-			} else {
-				document.getElementById("txt_identification_type").innerHTML = obj.identification_type;
-			}	
-			
-			var identification_type_country_obj = rdt015.find(eml => eml.cls_code == obj.identification_type_country);
-			if (identification_type_country_obj) {				
-				document.getElementById("txt_identification_type_country").innerHTML = identification_type_country_obj.cls_code + " - " + identification_type_country_obj.description;
-			} else {
-				document.getElementById("txt_identification_type_country").innerHTML = obj.identification_type_country;
-			}	
+			// โหลด classification ตาม data_date ของ record ก่อน แล้วค่อย render
+			$.ajax({
+				url: "../counterparty/cpid/getList?ds=" + (obj.data_date || ''),
+				type: "GET",
+				contentType: 'application/json',
+				dataType: "json",
+				crossDomain: true,
+				success: function(resCls) {
+					classification = resCls;
+					rdt014 = classification.rdt014;
+					rdt015 = classification.rdt015;
+					rdt010 = classification.rdt010;
+					rdt035 = classification.rdt035;
+					rdt022 = classification.rdt022;
+					rdt056 = classification.rdt056;
+					rdtJCP13 = classification.rdtJCP13;
+					rdt052 = classification.rdt052;
+					rdt028 = classification.rdt028;
+					rdt027 = classification.rdt027;
+					rdt043 = classification.rdt043;
+					rdtP022 = classification.rdtP022;
 
-			var identification_number_masking = replaceAtMask(obj.identification_number);
-			document.getElementById("txt_identification_number_masking").innerHTML = identification_number_masking;
-			document.getElementById("txt_identification_number").innerHTML = obj.identification_number;
-															
-			//document.getElementById("txt_identification_number").innerHTML = '<span><div data-toggle="tooltip" data-placement="right" title="'+obj.identification_number+'">'+ textMask(obj.identification_number) +'</div></span>';
-			
-			document.getElementById("txt_branch_fi_code").innerHTML = '<span>'+obj.branch_fi_code+'</span>';
-			document.getElementById("txt_adjust_flag").innerHTML = '<span>'+obj.adjust_flag+'</span>';
+					document.getElementById("txt_cre_dte_tme").innerHTML = obj.cre_dte_tme;
+					document.getElementById("txt_upd_dte_tme").innerHTML = obj.upd_dte_tme;
+					document.getElementById("txt_user_id").innerHTML = obj.user_id;
+					document.getElementById("txt_dept_code").innerHTML = obj.dept_code;
+					document.getElementById("txt_sys_id").innerHTML = obj.sys_id;
 
-										
-			
-/*			document.getElementById("txt_identification_number").innerHTML = textMask(obj.identification_number);
-			document.getElementById("txt_branch_fi_code").innerHTML = obj.branch_fi_code;*/
-			
-			document.getElementById("detail").style.display = 'block';
-			document.getElementById("data-title").innerHTML = 'Counterparty ID : '+ obj.counterparty_id + ' '+ obj.display_name_rdt;
-			
-				//var data = {};
-				var data = JSON.stringify(juristicCounterparty);						
-				 if(data_type == "Ordinary"){
-					data = JSON.stringify(ordinaryCounterparty);
-				    }	
+					document.getElementById("txt_data_date").innerHTML = obj.data_date;
+					document.getElementById("txt_counterparty_id").innerHTML = '<span>'+obj.counterparty_id+'</span>';
+
+					var identification_type_obj = rdt035.find(eml => eml.cls_code == obj.identification_type);
+					if (identification_type_obj) {
+						document.getElementById("txt_identification_type").innerHTML = identification_type_obj.cls_code + " - " + identification_type_obj.description;
+					} else {
+						document.getElementById("txt_identification_type").innerHTML = obj.identification_type;
+					}
+
+					var identification_type_country_obj = rdt015.find(eml => eml.cls_code == obj.identification_type_country);
+					if (identification_type_country_obj) {
+						document.getElementById("txt_identification_type_country").innerHTML = identification_type_country_obj.cls_code + " - " + identification_type_country_obj.description;
+					} else {
+						document.getElementById("txt_identification_type_country").innerHTML = obj.identification_type_country;
+					}
+
+					var identification_number_masking = replaceAtMask(obj.identification_number);
+					document.getElementById("txt_identification_number_masking").innerHTML = identification_number_masking;
+					document.getElementById("txt_identification_number").innerHTML = obj.identification_number;
+
+					document.getElementById("txt_branch_fi_code").innerHTML = '<span>'+obj.branch_fi_code+'</span>';
+					document.getElementById("txt_adjust_flag").innerHTML = '<span>'+obj.adjust_flag+'</span>';
+
+					document.getElementById("detail").style.display = 'block';
+					document.getElementById("data-title").innerHTML = 'Counterparty ID : '+ obj.counterparty_id + ' '+ obj.display_name_rdt;
+
+					var data = JSON.stringify(juristicCounterparty);
+					if(data_type == "Ordinary"){
+						data = JSON.stringify(ordinaryCounterparty);
+					}
 					data.counterparty_id = obj.counterparty_id;
 					data.pcs_dte = obj.pcs_dte;
 					data.data_date = obj.data_date;
-					data.dept_code = obj.dept_code;		
-					
-					console.log('data : ',data);					
-				$.ajax({
-					url: '../counterparty/cpid/detail',
-					type: "POST",
-					data: data, //JSON.stringify(data), // look here!
-					contentType: 'application/json; charset=utf-8',
-					dataType: "json",
-					crossDomain: true,
-					success: function(res) {						
-						console.log("Get datail");
-						data.juristicCounterparty = res.juristicCounterparty;	
-						data.ordinaryCounterparty = res.ordinaryCounterparty;						
-						data_type = obj.data_type;
-						console.log(res);
-							console.log("data_type : ",data_type);							
+					data.dept_code = obj.dept_code;
 
-						if(res.permUpdate == true && data_type == 'Juristic'){
-							document.getElementById("btn_editJuristic").disabled = false;
-							if(res.lockState == true){
-								document.getElementById("btn_editJuristic").disabled = true;
-							}else{
+					console.log('data : ',data);
+					$.ajax({
+						url: '../counterparty/cpid/detail',
+						type: "POST",
+						data: data,
+						contentType: 'application/json; charset=utf-8',
+						dataType: "json",
+						crossDomain: true,
+						success: function(res) {
+							console.log("Get datail");
+							data.juristicCounterparty = res.juristicCounterparty;
+							data.ordinaryCounterparty = res.ordinaryCounterparty;
+							data_type = obj.data_type;
+							console.log(res);
+							console.log("data_type : ",data_type);
+
+							if(res.permUpdate == true && data_type == 'Juristic'){
 								document.getElementById("btn_editJuristic").disabled = false;
-							}
-							juristicCounterparty = res.juristicCounterparty
-						}else if(res.permUpdate == true && data_type == 'Ordinary'){
-							console.log("xxx");							
-							document.getElementById("btn_editJuristic").disabled = false;
-							if(res.lockState == true){
-									console.log("lockState == true");	
-								document.getElementById("btn_editJuristic").disabled = true;
-							}else{
+								if(res.lockState == true){
+									document.getElementById("btn_editJuristic").disabled = true;
+								}else{
+									document.getElementById("btn_editJuristic").disabled = false;
+								}
+								juristicCounterparty = res.juristicCounterparty;
+							}else if(res.permUpdate == true && data_type == 'Ordinary'){
+								console.log("xxx");
+								document.getElementById("btn_editJuristic").disabled = false;
+								if(res.lockState == true){
+									console.log("lockState == true");
+									document.getElementById("btn_editJuristic").disabled = true;
+								}else{
 									console.log("lockState == flase");
-								document.getElementById("btn_editJuristic").disabled = false;
-							}
-							ordinaryCounterparty = res.ordinaryCounterparty						
-						}else {
-								console.log("xxx2");		
-							if(res.lockState == true){
-									console.log("lockState == true");	
-								document.getElementById("btn_editJuristic").disabled = true;
-							}else{
+									document.getElementById("btn_editJuristic").disabled = false;
+								}
+								ordinaryCounterparty = res.ordinaryCounterparty;
+							}else {
+								console.log("xxx2");
+								if(res.lockState == true){
+									console.log("lockState == true");
+									document.getElementById("btn_editJuristic").disabled = true;
+								}else{
 									console.log("lockState == flase");
-								document.getElementById("btn_editJuristic").disabled = false;
+									document.getElementById("btn_editJuristic").disabled = false;
+								}
 							}
+						}, error: function(xhr, ajaxOptions, thrownError) {
+							toastr.error(xhr);
 						}
-						
-						
-						
-										
-					}, error: function(xhr, ajaxOptions, thrownError) {
-						/*page.updateTable();*/
-						toastr.error(xhr);
-					}
-				});
-			
+					});
 
-
-			$('html, body').animate({ scrollTop: $("#detail").offset().top - 60 }, 500);
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 500);
+					$('html, body').animate({ scrollTop: $("#detail").offset().top - 60 }, 500);
+					_hideLoading();
+				},
+				error: function(xhr, ajaxOptions, thrownError) {
+					toastr.error(xhr);
+					_hideLoading();
+				}
+			});
 		},
 		showValidationModal: function(obj) {
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			document.getElementById("dataTableValidation").innerHTML = "";
 			/*$("#validationModal").modal({backdrop: "static", keyboard: false, show: true });*/
 			var data = {};
@@ -557,7 +547,7 @@ var page = function() {
 				}
 			});
 			setTimeout(function() {
-				$("#loadingModal").modal("hide");
+				_hideLoading();
 				$("#validationModal").modal({ backdrop: "static", keyboard: false, show: true });
 			}, 500);
 

@@ -180,8 +180,13 @@ public class RoleMappingService {
 			params.add(objSearch.get("dept_code").toString());
 		}*/
 		if(objSearch.get("eff_date") != "" && objSearch.get("eff_date") != null && !objSearch.get("eff_date").toString().isEmpty()) {
-			sql += " and  eff_date = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("eff_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("eff_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  eff_date = ? ";
+					params.add(_sqlDate);
+				}
+			}
 		}		
 		if(objSearch.get("role_user") != "" && objSearch.get("role_user") != null && !objSearch.get("role_user").toString().isEmpty()) {
 			sql += " and role_user like '%"+objSearch.get("role_user").toString()+"%' ";

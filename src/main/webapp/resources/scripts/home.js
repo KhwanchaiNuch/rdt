@@ -203,7 +203,7 @@ var home = function() {
 			XLSX.writeFile(wb, "Reports_Submission_Status.xlsx"); // ดาวน์โหลดไฟล์ Excel
 		},
 		searchJobExecution: function() {
-			$("#loadingModal").modal({ backdrop: "true", keyboard: false, show: true });
+			_showLoading();
 			var inpSysBatJob = $('#sysBatJob').is(':checked');
 			var inpJobExeDate = $('#jobExeDate').val();
 			console.log(inpJobExeDate);
@@ -287,27 +287,27 @@ var home = function() {
 								strHtml += '</tr>';
 							}
 							document.getElementById("dataTableJob").innerHTML = strHtml;
-							setTimeout(function() { $("#loadingModal").modal("hide"); }, 3000);
+							_hideLoading();
 
 						}
 
 
 					}, error: function(xhr, ajaxOptions, thrownError) {
 						toastr.error('Failed  data ! Please inform the relevant person.');
-						setTimeout(function() { $("#loadingModal").modal("hide"); }, 3000);
+						_hideLoading();
 					}
 				});
 			} else {
 				toastr.error('Invalid  Process Date ! ');
 			}
 
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 3000);
+			_hideLoading();
 
 
 		},
 
 		/*searchPage: function(page) {
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			resultSelected = [];
 			cAll = false;
 			var dateSet = inpDataSet;
@@ -332,7 +332,7 @@ var home = function() {
 		},
 */
 		searchReportValidation: function() {
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			resultSelected = [];
 			results = [];
 			data = {};
@@ -452,7 +452,7 @@ var home = function() {
 								strHtml += '</tr>';
 							}
 							document.getElementById("dataTableValidation").innerHTML = strHtml;
-							setTimeout(function() { $("#loadingModal").modal("hide"); }, 3000);
+							_hideLoading();
 
 						} else {
 
@@ -461,11 +461,11 @@ var home = function() {
 
 					}, error: function(xhr, ajaxOptions, thrownError) {
 						toastr.error('Failed added data ! Please inform the relevant person.');
-						setTimeout(function() { $("#loadingModal").modal("hide"); }, 3000);
+						_hideLoading();
 					}
 				});
 
-				setTimeout(function() { $("#loadingModal").modal("hide"); }, 3000);
+				_hideLoading();
 			}
 		},
 
@@ -490,7 +490,7 @@ var home = function() {
 
 
 		searchReportSubmission: function() {
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			resultSelected = [];
 			results = [];
 			data = {};
@@ -584,7 +584,7 @@ var home = function() {
 								strHtml += '</tr>';
 							}
 							document.getElementById("dataTableSub").innerHTML = strHtml;
-							setTimeout(function() { $("#loadingModal").modal("hide"); }, 3000);
+							_hideLoading();
 
 						} else {
 
@@ -593,11 +593,11 @@ var home = function() {
 
 					}, error: function(xhr, ajaxOptions, thrownError) {
 						toastr.error('Failed added data ! Please inform the relevant person.');
-						setTimeout(function() { $("#loadingModal").modal("hide"); }, 3000);
+						_hideLoading();
 					}
 				});
 
-				setTimeout(function() { $("#loadingModal").modal("hide"); }, 3000);
+				_hideLoading();
 			}
 
 		},
@@ -659,7 +659,7 @@ var home = function() {
 		},
 
 		reportValidationErrorMessage: function(entity) {
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			console.log("Error Message : " + entity);
 			resultValMsg = [];
 			data = {};
@@ -697,14 +697,14 @@ var home = function() {
 					document.getElementById("dataTableValidationMsg").innerHTML = strHtml;
 
 					setTimeout(function() {
-						$("#loadingModal").modal("hide");
+						_hideLoading();
 						$("#validationErrMsgModal").modal({ backdrop: "static", show: true });
 					}, 1000);
 
 				}, error: function(xhr, ajaxOptions, thrownError) {
 
 					setTimeout(function() {
-						$("#loadingModal").modal("hide");
+						_hideLoading();
 						toastr.error('Data Invalid! ');
 					}, 1000);
 				}

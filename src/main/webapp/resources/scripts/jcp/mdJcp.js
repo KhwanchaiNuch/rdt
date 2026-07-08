@@ -57,7 +57,7 @@ var page = function() {
 
 		},
 		loadContent: function() {
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 	
 			$.ajax({
 				url: "../ctp/jcp/getList?ds=",
@@ -199,11 +199,11 @@ var page = function() {
 					$('#dept_code').select2();
 					$('#ordinary_dept_code').select2();
 					$('#search_counterparty_type').select2();
-					setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+					_hideLoading();
 
 				}, error: function(xhr, ajaxOptions, thrownError) {
 					toastr.error(xhr);
-					setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+					_hideLoading();
 				}
 			});
 		},
@@ -220,7 +220,7 @@ var page = function() {
 				}*/
 					
 			
-				$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+				_showLoading();
 				$( "#search_data_date" ).removeClass("is-invalid");
 
 				var table = $('#table').DataTable();
@@ -342,7 +342,7 @@ var page = function() {
 			$.fn.dataTable.moment('DD/MM/YYYY');
 			var table = $("#table").DataTable({
 				"columnDefs" : [
-					{ width: 60, targets: 0 },
+					{ width: 100, targets: 0, orderable: false, searchable: false },
 		            { width: 70, targets: 1 }
 		        ],"pageLength": paginationMax
 			});
@@ -354,7 +354,7 @@ var page = function() {
 			});
 	
 		
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+			_hideLoading();
 
 
 		},
@@ -371,6 +371,8 @@ var page = function() {
 			
 		},
 		view: function(obj) {
+			management.getListJuristic(obj.data_date, function() {
+
 			
 			/*juristicCounterparty = obj;*/
 			console.log("obj : ",obj);
@@ -381,7 +383,7 @@ var page = function() {
 			listCounterpartyXId = [];
 			listBusinessLoanProfile = [];
 			listCounterpartyEntity = [];
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			
 			rdt014 = classification.rdt014;
 			rdt015 = classification.rdt015;
@@ -766,16 +768,17 @@ var page = function() {
 					}, error: function(xhr, ajaxOptions, thrownError) {
 						/*page.updateTable();*/
 						toastr.error(xhr);
-					}
+					},
+					complete: function() { _hideLoading(); }
 				});
 			
 
-
 			$('html, body').animate({ scrollTop: $("#detail").offset().top - 60 }, 500);
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 500);
+		
+			});
 		},
 		showValidationModal: function(obj) {
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			document.getElementById("dataTableValidation").innerHTML = "";
 			/*$("#validationModal").modal({backdrop: "static", keyboard: false, show: true });*/
 			var data = {};
@@ -809,7 +812,7 @@ var page = function() {
 				}
 			});
 			setTimeout(function() {
-				$("#loadingModal").modal("hide");
+				_hideLoading();
 				$("#validationModal").modal({ backdrop: "static", keyboard: false, show: true });
 			}, 500);
 

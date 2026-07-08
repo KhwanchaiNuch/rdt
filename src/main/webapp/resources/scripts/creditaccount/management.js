@@ -15,27 +15,56 @@ var management = function() {
 	        return html;
 	    }
 
-	    function loadClassification(ds, callback) {
-			$('body').append($('#loadingModal'));
-			 $("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
-	        $.ajax({
-	            url: "/rdt/maintenance/crd/creditaccount/getList?ds=" + (ds || ''),
-	            type: "GET",
-	            contentType: 'application/json',
-	            dataType: "json",
-	            crossDomain: true,
-	            success: function(res) {
-	                classification = res;
-	                callback(res);
-					setTimeout(function() { $("#loadingModal").modal("hide"); }, 300);
-	            },
-	            error: function(xhr, ajaxOptions, thrownError) {
-	                toastr.error(xhr.responseText || 'Load data failed');
-					setTimeout(function() { $("#loadingModal").modal("hide"); }, 300); 
-	            }
-	        });
+	    var _loadingCount = 0;
+
+	var _loadingTimer = null;
+
+	function _showLoading() {
+		_loadingCount++;
+		if (_loadingCount === 1) {
+			if (!$('#_mgmt_loading_overlay').length) {
+				$('body').append('<div id="_mgmt_loading_overlay" style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);z-index:99999;display:flex;align-items:center;justify-content:center;"><div style="background:#fff;padding:24px 48px;border-radius:8px;font-size:16px;box-shadow:0 4px 16px rgba(0,0,0,0.2);"><i class=\"fa fa-spinner fa-spin\" style=\"margin-right:10px;\"></i>Loading...</div></div>');
+			} else {
+				$('#_mgmt_loading_overlay').show();
+			}
+			clearTimeout(_loadingTimer);
+			_loadingTimer = setTimeout(function() {
+				_loadingCount = 0;
+				$('#_mgmt_loading_overlay').hide();
+			}, 30000);
+		}
+	}
+
+	function _hideLoading() {
+		_loadingCount--;
+		if (_loadingCount <= 0) {
+			_loadingCount = 0;
+			clearTimeout(_loadingTimer);
+			setTimeout(function() { $('#_mgmt_loading_overlay').hide(); }, 300);
+		}
+	}
+
+	function loadClassification(ds, callback) {
+		_showLoading();
+		$.ajax({
+			url: "/rdt/maintenance/crd/creditaccount/getList?ds=" + (ds || ''),
+			type: "GET",
+			contentType: 'application/json',
+			dataType: "json",
+			crossDomain: true,
+			success: function(res) {
+				try { callback(res); } catch(e) { console.error(e); }
+			},
+			error: function(xhr, ajaxOptions, thrownError) {
+				toastr.error('Load data failed');
+			},
+			complete: function() {
+				_hideLoading();
+			}
+		});
 	    }
 	    function reloadSelect2($el, data, value) {
+		    if (!$el || !$el.length) return;
 		    // 1. destroy select2 เดิม (ถ้ามี)
 		    if ($el.hasClass("select2-hidden-accessible")) {
 		        $el.select2('destroy');
@@ -49,25 +78,49 @@ var management = function() {
 		        width: '100%'
 		    });
 
-		    // 4. set ค่า (ถ้ามี)
-		    if (value && $el.find("option[value='" + value + "']").length) {
-		        $el.val(String(value)).trigger('change');
-		    } else {
-		        $el.val(null).trigger('change');
+		    // 4. set ค่า (ถ้ามี) - ใช้ String + trim เพื่อ tolerate type/whitespace mismatch
+		    if (value === null || value === undefined || value === '') return;
+		    var strValue = String(value).trim();
+		    var matched = false;
+		    $el.find('option').each(function() {
+		        if (String($(this).val()).trim() === strValue) {
+		            $el.val($(this).val()).trigger('change');
+		            matched = true;
+		            return false;
+		        }
+		    });
+		    // ⚠️ ถ้าไม่ match - ไม่ wipe เป็น null ปล่อยให้ caller (edit callback) set ค่าเอง
+		    // หรือถ้า value ยังไม่อยู่ใน option list ให้ insert option ชั่วคราว เพื่อให้ user เห็นค่าเดิม
+		    if (!matched) {
+		        $el.append('<option value="' + strValue + '">' + strValue + '</option>');
+		        $el.val(strValue).trigger('change');
 		    }
 		}
 
 	   
 		function renderCACDynamicFields(res) {
 
-			$("#editLKFieldsConfig").html("");
-			$("#viewLKFieldsConfig").html("");
-						
 		    var LKFieldsConfig = res.lkFieldsConfig || [];
 
-		    window.LKFieldsConfig = LKFieldsConfig; // 👈 สำคัญ (ให้ global เหมือนเดิม)
+		    // FIX #2: เก็บค่าใน edit input ปัจจุบันก่อนเคลียร์ HTML (กันค่าหายตอน rerender)
+		    var currentCACEditValues = {};
+		    if (window.LKFieldsConfig && Array.isArray(window.LKFieldsConfig)) {
+		        for (var ci = 0; ci < window.LKFieldsConfig.length; ci++) {
+		            var cfn = window.LKFieldsConfig[ci].fields_name;
+		            var $cel = $("#" + cfn);
+		            if ($cel.length) {
+		                var cv = $cel.val();
+		                if (cv !== undefined && cv !== null && cv !== '') {
+		                    currentCACEditValues[cfn] = cv;
+		                }
+		            }
+		        }
+		    }
 
-		    if (!$('#editLKFieldsConfig').length) return;
+			$("#editLKFieldsConfig").html("");
+			$("#viewLKFieldsConfig").html("");
+
+		    window.LKFieldsConfig = LKFieldsConfig; // 👈 สำคัญ (ให้ global เหมือนเดิม)
 
 		    // ===== VIEW =====
 		    var strHtml = "";
@@ -85,6 +138,9 @@ var management = function() {
 		    }
 		    $("#viewLKFieldsConfig").html(strHtml);
 
+		    // FIX #1: ถ้าไม่มี edit container (เช่นหน้า view-only) ให้ข้ามเฉพาะส่วน EDIT
+		    //         (VIEW ด้านบนถูก render ไปแล้ว) - ป้องกันไม่ให้ VIEW โดน early return บัง
+		    if (!$('#editLKFieldsConfig').length) return;
 
 		    // ===== EDIT =====
 		    strHtml = "";
@@ -125,18 +181,42 @@ var management = function() {
 		            });
 		        }
 		    }
+
+		    // FIX #2: set ค่ากลับให้ edit fields (ลำดับ: ค่าที่ผู้ใช้กรอกอยู่ > window.creditAccount)
+		    for (var si = 0; si < LKFieldsConfig.length; si++) {
+		        var sfn = LKFieldsConfig[si].fields_name;
+		        var sval = currentCACEditValues[sfn];
+		        if ((sval === undefined || sval === null || sval === '') && window.creditAccount) {
+		            sval = window.creditAccount[sfn];
+		        }
+		        if (sval !== undefined && sval !== null && sval !== '') {
+		            $("#" + sfn).val(sval);
+		        }
+		    }
 		}
 		function renderCACDDynamicFields(res) {
+
+		    var LKFieldsConfigCACD = res.lkFieldsConfigCACD || [];
+
+		    // FIX #2: เก็บค่าใน edit input ปัจจุบันก่อนเคลียร์ HTML
+		    var currentCACDEditValues = {};
+		    if (window.LKFieldsConfigCACD && Array.isArray(window.LKFieldsConfigCACD)) {
+		        for (var cdi = 0; cdi < window.LKFieldsConfigCACD.length; cdi++) {
+		            var cdfn = "credit_account_detail_" + window.LKFieldsConfigCACD[cdi].fields_name;
+		            var $cdel = $("#" + cdfn);
+		            if ($cdel.length) {
+		                var cdv = $cdel.val();
+		                if (cdv !== undefined && cdv !== null && cdv !== '') {
+		                    currentCACDEditValues[cdfn] = cdv;
+		                }
+		            }
+		        }
+		    }
 
 			$("#editLKFieldsConfigCACD").html("");
 			$("#viewLKFieldsConfigCACD").html("");
 
-			
-		    var LKFieldsConfigCACD = res.lkFieldsConfigCACD || [];
-
 		    window.LKFieldsConfigCACD = LKFieldsConfigCACD; // 👈 สำคัญ
-
-		    if (!$('#editLKFieldsConfigCACD').length) return;
 
 		    // ===== VIEW =====
 		    var strHtml = "";
@@ -154,6 +234,8 @@ var management = function() {
 		    }
 		    $("#viewLKFieldsConfigCACD").html(strHtml);
 
+		    // FIX #1: ถ้าไม่มี edit container (เช่นหน้า view-only) ให้ข้ามเฉพาะส่วน EDIT
+		    if (!$('#editLKFieldsConfigCACD').length) return;
 
 		    // ===== EDIT =====
 		    strHtml = "";
@@ -191,6 +273,18 @@ var management = function() {
 		            $('#reservationdate_credit_account_detail_' + LKFieldsConfigCACD[i].fields_name).datetimepicker({
 		                format: 'DD/MM/YYYY'
 		            });
+		        }
+		    }
+
+		    // FIX #2: set ค่ากลับให้ edit fields (ลำดับ: ค่าที่ผู้ใช้กรอกอยู่ > window.creditAccountDetail)
+		    for (var sdi = 0; sdi < LKFieldsConfigCACD.length; sdi++) {
+		        var sdfn = "credit_account_detail_" + LKFieldsConfigCACD[sdi].fields_name;
+		        var sdval = currentCACDEditValues[sdfn];
+		        if ((sdval === undefined || sdval === null || sdval === '') && window.creditAccountDetail) {
+		            sdval = window.creditAccountDetail[LKFieldsConfigCACD[sdi].fields_name];
+		        }
+		        if (sdval !== undefined && sdval !== null && sdval !== '') {
+		            $("#" + sdfn).val(sdval);
 		        }
 		    }
 		}
@@ -3177,7 +3271,7 @@ var management = function() {
 		},
 		confirmRemove: function() {
 			$("#modal-delete").modal("hide");
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 
 			var data = {};
 
@@ -3196,13 +3290,13 @@ var management = function() {
 					if (res.status == 'SUCCESS') {
 						setTimeout(function() {
 							toastr.success(res.msg);
-							$("#loadingModal").modal("hide");
+							_hideLoading();
 						}, 500);
 						page.search(numPage);
 					} else {
 						setTimeout(function() {
 							toastr.error(res.msg);
-							$("#loadingModal").modal("hide");
+							_hideLoading();
 						}, 500);
 
 
@@ -3211,7 +3305,7 @@ var management = function() {
 				}, error: function(xhr, ajaxOptions, thrownError) {
 					setTimeout(function() {
 						toastr.error('Failed Delete ! ');
-						$("#loadingModal").modal("hide");
+						_hideLoading();
 					}, 500)
 
 				}
@@ -3504,5 +3598,9 @@ var management = function() {
 }();
 jQuery(document).ready(function() {
 
+	$('#reservationdate').on('dp.change', function(e) {
+		if (!e.date) return;
+		management.getListCAC($('#data_date').val());
+	});
 
 });

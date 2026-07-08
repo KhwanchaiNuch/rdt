@@ -8,7 +8,7 @@ var management = function() {
 		getList: function() {
 
 			$.ajax({
-				url: "../crd/creditaccount/getList?ds="+$("#data_date").val() || '',
+				url: "/rdt/maintenance/crd/creditaccount/getList?ds="+$("#data_date").val() || '',
 				type: "GET",
 				contentType: 'application/json',
 				dataType: "json",
@@ -259,6 +259,14 @@ var management = function() {
 													}
 												}
 
+												// FIX #2: set ค่ากลับให้ edit fields จาก window.creditAccount
+												for (var __si = 0; __si < LKFieldsConfig.length; __si++) {
+													var __sfn = LKFieldsConfig[__si].fields_name;
+													if (window.creditAccount && window.creditAccount[__sfn] !== undefined && window.creditAccount[__sfn] !== null && window.creditAccount[__sfn] !== '') {
+														$("#" + __sfn).val(window.creditAccount[__sfn]);
+													}
+												}
+
 										}else{
 											document.getElementById("viewLKFieldsConfig").innerHTML = "";
 											document.getElementById("editLKFieldsConfig").innerHTML = "";
@@ -330,6 +338,14 @@ var management = function() {
 												for (var i = 0; i < LKFieldsConfigCACD.length; i++) {
 													if(LKFieldsConfigCACD[i].display_name_type.toUpperCase() == 'DATE'){
 															$('#reservationdate_credit_account_detail_'+ LKFieldsConfig[i].fields_name).datetimepicker({ format: 'DD/MM/YYYY', });
+													}
+												}
+
+												// FIX #2: set ค่ากลับให้ edit fields จาก window.creditAccountDetail
+												for (var __sdi = 0; __sdi < LKFieldsConfigCACD.length; __sdi++) {
+													var __sdfn = LKFieldsConfigCACD[__sdi].fields_name;
+													if (window.creditAccountDetail && window.creditAccountDetail[__sdfn] !== undefined && window.creditAccountDetail[__sdfn] !== null && window.creditAccountDetail[__sdfn] !== '') {
+														$("#credit_account_detail_" + __sdfn).val(window.creditAccountDetail[__sdfn]);
 													}
 												}
 
@@ -3542,7 +3558,7 @@ var management = function() {
 		},
 		confirmRemove: function() {
 			$("#modal-delete").modal("hide");
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 
 			var data = {};
 
@@ -3561,13 +3577,13 @@ var management = function() {
 					if (res.status == 'SUCCESS') {
 						setTimeout(function() {
 							toastr.success(res.msg);
-							$("#loadingModal").modal("hide");
+							_hideLoading();
 						}, 500);
 						page.search(numPage);
 					} else {
 						setTimeout(function() {
 							toastr.error(res.msg);
-							$("#loadingModal").modal("hide");
+							_hideLoading();
 						}, 500);
 
 
@@ -3576,7 +3592,7 @@ var management = function() {
 				}, error: function(xhr, ajaxOptions, thrownError) {
 					setTimeout(function() {
 						toastr.error('Failed Delete ! ');
-						$("#loadingModal").modal("hide");
+						_hideLoading();
 					}, 500)
 
 				}

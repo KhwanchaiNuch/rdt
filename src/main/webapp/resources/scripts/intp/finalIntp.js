@@ -67,7 +67,7 @@ var page = function() {
 
 		},
 		loadContent: function() {
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 
 			$.ajax({
 				url: "../interest/intp/getList?fq=D&ds=",
@@ -151,7 +151,7 @@ var page = function() {
 			$('#search_Frequency').select2();
 
 
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+			_hideLoading();
 
 		},
 		search: function(p) {
@@ -189,7 +189,7 @@ var page = function() {
 			});
 
 
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			$("#search_data_date").removeClass("is-invalid");
 
 			var table = $('#table').DataTable();
@@ -303,7 +303,7 @@ $.fn.dataTable.moment('DD/MM/YYYY');
 			});
 
 
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+			_hideLoading();
 
 
 		},
@@ -325,7 +325,7 @@ $.fn.dataTable.moment('DD/MM/YYYY');
 
 			listCounterpartyEntity = [];
 			listCounterpartyWEB = [];
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 
 
 			var data = JSON.stringify(obj);
@@ -361,6 +361,14 @@ $.fn.dataTable.moment('DD/MM/YYYY');
 			rdtINTP_11 = classification.rdtINTP_11
 			rdtINTP_14 = classification.rdtINTP_14
 
+			$.ajax({
+				url: "../interest/intp/getList?fq=D&ds=" + (obj.data_date || ''),
+				type: "GET",
+				contentType: 'application/json',
+				dataType: "json",
+				crossDomain: true,
+				success: function(resCls) {
+					classification = resCls;
 			rdt001 = classification.rdt001;
 			rdt002 = classification.rdt002;
 			rdt005 = classification.rdt005;
@@ -453,10 +461,17 @@ $.fn.dataTable.moment('DD/MM/YYYY');
 
 
 			$('html, body').animate({ scrollTop: $("#detail").offset().top - 60 }, 500);
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 4500);
-		},
+			_hideLoading();
+		
+				},
+				error: function(xhr, ajaxOptions, thrownError) {
+					toastr.error(xhr);
+					_hideLoading();
+				}
+			});
+},
 		showValidationModal: function(obj) {
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			document.getElementById("dataTableValidation").innerHTML = "";
 			/*$("#validationModal").modal({backdrop: "static", keyboard: false, show: true });*/
 			var data = {};
@@ -502,7 +517,7 @@ $.fn.dataTable.moment('DD/MM/YYYY');
 				}
 			});
 			setTimeout(function() {
-				$("#loadingModal").modal("hide");
+				_hideLoading();
 				$("#validationModal").modal({ backdrop: "static", keyboard: false, show: true });
 			}, 500);
 

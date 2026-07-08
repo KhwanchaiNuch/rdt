@@ -27,7 +27,7 @@ var page = function() {
 			page.loadContent();
 
 		}, loadContent: function() {
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 
 			$.ajax({
 				url: "../../servicequality/mkc/comps/getList?ds=",
@@ -87,11 +87,11 @@ var page = function() {
 					$('#search_validation_status').select2();
 					$('#search_dept_code').select2();
 					$('#dept_code').select2();
-					$("#loadingModal").modal("hide"); }, 1000);
+					_hideLoading(); }, 1000);
 
 				}, error: function(xhr, ajaxOptions, thrownError) {
 					toastr.error(xhr);
-					setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+					_hideLoading();
 				}
 			});
 
@@ -112,7 +112,7 @@ var page = function() {
 					return
 				}
 			}
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			$("#search_data_date").removeClass("is-invalid");
 
 			var table = $('#table').DataTable();
@@ -218,7 +218,7 @@ var page = function() {
 
 					} else {
 
-						setTimeout(function() { $("#loadingModal").modal("hide"); }, 500);
+						_hideLoading();
 					}
 
 				}, error: function(xhr, ajaxOptions, thrownError) {
@@ -245,7 +245,7 @@ $.fn.dataTable.moment('DD/MM/YYYY');
 			});
 
 			setTimeout(function() {
-				$("#loadingModal").modal("hide");
+				_hideLoading();
 				if (mode == "edit") {
 					page.view(objDetail);
 				} else {
@@ -273,7 +273,7 @@ $.fn.dataTable.moment('DD/MM/YYYY');
 			objDetail = obj;
 			model = {};
 			listComplaintStatus = [];
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 
 			rdt061 = classification.rdt061;
 			rdt062 = classification.rdt062;
@@ -366,13 +366,11 @@ $.fn.dataTable.moment('DD/MM/YYYY');
 				}, error: function(xhr, ajaxOptions, thrownError) {
 					/*page.updateTable();*/
 					toastr.error(xhr);
-				}
+				},
+				complete: function() { _hideLoading(); }
 			});
 
-
-
 			$('html, body').animate({ scrollTop: $("#detail").offset().top - 60 }, 500);
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 500);
 		},
 		showData: function(id) {
 			console.log("ID : ", id);
@@ -388,7 +386,7 @@ $.fn.dataTable.moment('DD/MM/YYYY');
 			}
 		},
 		showValidationModal: function(obj) {
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			document.getElementById("dataTableValidation").innerHTML = "";
 			/*$("#validationModal").modal({backdrop: "static", keyboard: false, show: true });*/
 			var data = {};
@@ -423,7 +421,7 @@ $.fn.dataTable.moment('DD/MM/YYYY');
 				}
 			});
 			setTimeout(function() {
-				$("#loadingModal").modal("hide");
+				_hideLoading();
 				$("#validationModal").modal({ backdrop: "static", keyboard: false, show: true });
 			}, 500);
 

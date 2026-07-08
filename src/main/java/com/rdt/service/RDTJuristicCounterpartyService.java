@@ -98,6 +98,13 @@ public class RDTJuristicCounterpartyService {
 			param.put("mode", "A");
 			Boolean maintPermAdd = roleService.permission(param);
 			map.put("permAdd", maintPermAdd.toString());
+			Map<String, String> paramRemove = new HashMap<String, String>();
+			paramRemove.put("roleId", role);
+			paramRemove.put("deptCode", m.get("dept_code"));
+			paramRemove.put("fcnCode", "COUNTERPARTY");
+			paramRemove.put("mode", "D");
+			Boolean maintPermRemove = roleService.permission(paramRemove);
+			map.put("permRemove", maintPermRemove.toString());
 			
 			
 			
@@ -176,8 +183,13 @@ public class RDTJuristicCounterpartyService {
 		}
 		
 		if(objSearch.get("data_date") != "" && objSearch.get("data_date") != null && !objSearch.get("data_date").toString().isEmpty()) {
-			sql += " and  data_date = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("data_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("data_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  data_date = ? ";
+					params.add(_sqlDate);
+				}
+			}
 		}
 		if(objSearch.get("counterparty_id") != "" && objSearch.get("counterparty_id") != null && !objSearch.get("counterparty_id").toString().isEmpty()) {
 			sql += " and counterparty_id like '%"+objSearch.get("counterparty_id").toString()+"%' ";
@@ -213,8 +225,13 @@ public class RDTJuristicCounterpartyService {
 		}
 		
 		if(objSearch.get("data_date") != "" && objSearch.get("data_date") != null && !objSearch.get("data_date").toString().isEmpty()) {
-			sql += " and  data_date = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("data_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("data_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  data_date = ? ";
+					params.add(_sqlDate);
+				}
+			}
 		}
 		if(objSearch.get("counterparty_id") != "" && objSearch.get("counterparty_id") != null && !objSearch.get("counterparty_id").toString().isEmpty()) {
 			sql += " and counterparty_id like '%"+objSearch.get("counterparty_id").toString()+"%' ";

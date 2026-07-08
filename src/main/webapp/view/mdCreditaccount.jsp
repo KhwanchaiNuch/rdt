@@ -140,7 +140,7 @@
 									<table class="table table-bordered table-striped" id="table">
 										<thead>
 											<tr>
-												<th width="40px">    <input type="checkbox" id="selectAllDelete" onchange="management.selectAllDelete(this)"></th>
+												<th width="40px">    <input type="checkbox" id="selectAllDelete" onchange="management.selectAllDelete(this)"> Action</th>
 												<th width="100px">Data Date</th>
 												<th>Account ID</th>
 												<th>Entity Id</th>
@@ -1383,5 +1383,14 @@
 	<jsp:include page="function/mdProductProgram/selectProductProgram.jsp" />
 	<jsp:include page="layout/history.jsp" />
 	
+
+<script>
+// Auto-sync header checkbox with row checkboxes (Select All toggle)
+$(document).on('change', '#table input[name="selectRow"]', function() {
+    var $all = $('#table input[name="selectRow"]');
+    var $checked = $all.filter(':checked');
+    $('#selectAllRows').prop('checked', $all.length > 0 && $checked.length === $all.length);
+});
+</script>
 </body>
 </html>

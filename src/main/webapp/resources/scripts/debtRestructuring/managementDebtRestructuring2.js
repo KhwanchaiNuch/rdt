@@ -765,7 +765,7 @@ var management = function() {
 		},
 		confirmRemove: function() {
 			$("#modal-delete").modal("hide");
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 
 			var data = {};
 
@@ -784,14 +784,14 @@ var management = function() {
 					if (res.status == 'SUCCESS') {
 						setTimeout(function() {
 							toastr.success(res.msg);
-							$("#loadingModal").modal("hide");
+							_hideLoading();
 						}, 500);
 						document.getElementById("txtSelectRowDelete").innerHTML = "";
 						page.search(numPage);
 					} else {
 						setTimeout(function() {
 							toastr.error(res.msg);
-							$("#loadingModal").modal("hide");
+							_hideLoading();
 						}, 500);
 
 
@@ -800,7 +800,7 @@ var management = function() {
 				}, error: function(xhr, ajaxOptions, thrownError) {
 					setTimeout(function() {
 						toastr.error('Failed Delete ! ');
-						$("#loadingModal").modal("hide");
+						_hideLoading();
 					}, 500)
 
 				}

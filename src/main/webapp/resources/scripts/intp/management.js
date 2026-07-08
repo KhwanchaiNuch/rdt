@@ -3,51 +3,131 @@ interestplan = {};
 finalinterestplan = {};
 InterestIntr = {};
 var management = function() {
+
+	function buildOption(list) {
+		var html = '<option value="">--Select Option--</option>';
+		if (list && list.length > 0) {
+			list.forEach(function(obj) {
+				html += '<option value="' + obj.cls_code + '">'
+					 + obj.cls_code + ' - ' + obj.description
+					 + '</option>';
+			});
+		}
+		return html;
+	}
+
+	var _loadingCount = 0;
+
+	var _loadingTimer = null;
+
+	function _showLoading() {
+		_loadingCount++;
+		if (_loadingCount === 1) {
+			if (!$('#_mgmt_loading_overlay').length) {
+				$('body').append('<div id="_mgmt_loading_overlay" style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);z-index:99999;display:flex;align-items:center;justify-content:center;"><div style="background:#fff;padding:24px 48px;border-radius:8px;font-size:16px;box-shadow:0 4px 16px rgba(0,0,0,0.2);"><i class=\"fa fa-spinner fa-spin\" style=\"margin-right:10px;\"></i>Loading...</div></div>');
+			} else {
+				$('#_mgmt_loading_overlay').show();
+			}
+			clearTimeout(_loadingTimer);
+			_loadingTimer = setTimeout(function() {
+				_loadingCount = 0;
+				$('#_mgmt_loading_overlay').hide();
+			}, 30000);
+		}
+	}
+
+	function _hideLoading() {
+		_loadingCount--;
+		if (_loadingCount <= 0) {
+			_loadingCount = 0;
+			clearTimeout(_loadingTimer);
+			setTimeout(function() { $('#_mgmt_loading_overlay').hide(); }, 300);
+		}
+	}
+
+	function loadClassification(ds, callback) {
+		_showLoading();
+		$.ajax({
+			url: "/rdt/maintenance/crd/interestplan/getList?fq=D&ds=" + (ds || ''),
+			type: "GET",
+			contentType: 'application/json',
+			dataType: "json",
+			crossDomain: true,
+			success: function(res) {
+				try { callback(res); } catch(e) { console.error(e); }
+			},
+			error: function(xhr, ajaxOptions, thrownError) {
+				toastr.error('Load data failed');
+			},
+			complete: function() {
+				_hideLoading();
+			}
+		});
+	}
+
+	function reloadSelect2($el, data, value) {
+		if (!$el || !$el.length) return;
+		if ($el.hasClass("select2-hidden-accessible")) {
+			$el.select2('destroy');
+		}
+		$el.html(buildOption(data));
+		$el.select2({ width: '100%' });
+		if (value === null || value === undefined || value === '') return;
+		var strValue = String(value).trim();
+		var matched = false;
+		$el.find('option').each(function() {
+			if (String($(this).val()).trim() === strValue) {
+				$el.val($(this).val()).trigger('change');
+				matched = true;
+				return false;
+			}
+		});
+		// ถ้าไม่ match - insert option ชั่วคราว เพื่อให้ user เห็นค่าเดิม
+		if (!matched) {
+			$el.append('<option value="' + strValue + '">' + strValue + '</option>');
+			$el.val(strValue).trigger('change');
+		}
+	}
+
 	return {
-		
-		getList: function() {
-			$.ajax({
-				url: "../crd/interestplan/getList?fq=D&ds=" + $("#data_date").val() || '',
-				type: "GET",
-				contentType: 'application/json',
-				dataType: "json",
-				crossDomain: true,
-				success: function(res) {
-					console.log('getList : ',res);
 
-					classification = res;
-					rdt036 = classification.rdt036;
+		getListInterestplan: function(ds, done) {
+			var currentInterestCalculation = $("#interest_calculation").val() || "";
+			var currentWholeAmount = $("#whole_amount_interest_calculation_flag").val() || "";
+			var currentFlatRate = $("#flat_rate_flag").val() || "";
+			var currentBillingInterest = $("#billing_interest_flag").val() || "";
 
-					rdtINTP11 = classification.rdtINTP11;
-					rdtINTP14 = classification.rdtINTP14;
-					rdtINTP15 = classification.rdtINTP15;
+			loadClassification(ds, function(res) {
+				rdt036 = res.rdt036;
+				rdtINTP11 = res.rdtINTP11;
+				rdtINTP14 = res.rdtINTP14;
+				rdtINTP15 = res.rdtINTP15;
 
-					str036 = '<option value="">--Select Option--</option>';
-					rdt036.forEach(obj => { str036 += '<option value="' + obj.cls_code + '">' + obj.cls_code + ' - ' + obj.description + '</option>'; });
+				reloadSelect2($("#interest_calculation"), res.rdt036, currentInterestCalculation);
+				reloadSelect2($("#whole_amount_interest_calculation_flag"), res.rdtINTP11, currentWholeAmount);
+				reloadSelect2($("#flat_rate_flag"), res.rdtINTP14, currentFlatRate);
+				reloadSelect2($("#billing_interest_flag"), res.rdtINTP15, currentBillingInterest);
 
+				if ($("#interest_calculation option[value='" + currentInterestCalculation + "']").length) {
+					$("#interest_calculation").val(currentInterestCalculation).trigger('change');
+				}
+				if ($("#whole_amount_interest_calculation_flag option[value='" + currentWholeAmount + "']").length) {
+					$("#whole_amount_interest_calculation_flag").val(currentWholeAmount).trigger('change');
+				}
+				if ($("#flat_rate_flag option[value='" + currentFlatRate + "']").length) {
+					$("#flat_rate_flag").val(currentFlatRate).trigger('change');
+				}
+				if ($("#billing_interest_flag option[value='" + currentBillingInterest + "']").length) {
+					$("#billing_interest_flag").val(currentBillingInterest).trigger('change');
+				}
 
-					strINTP11 = '<option value="">--Select Option--</option>';
-					rdtINTP11.forEach(obj => { strINTP11 += '<option value="' + obj.cls_code + '">' + obj.cls_code + ' - ' + obj.description + '</option>'; });
-
-					strINTP14 = '<option value="">--Select Option--</option>';
-					rdtINTP14.forEach(obj => { strINTP14 += '<option value="' + obj.cls_code + '">' + obj.cls_code + ' - ' + obj.description + '</option>'; });
-
-					strINTP15 = '<option value="">--Select Option--</option>';
-					rdtINTP15.forEach(obj => { strINTP15 += '<option value="' + obj.cls_code + '">' + obj.cls_code + ' - ' + obj.description + '</option>'; });
-					
-						document.getElementById("interest_calculation").innerHTML = str036; $('#interest_calculation').select2();
-			document.getElementById("whole_amount_interest_calculation_flag").innerHTML = strINTP11; $('#whole_amount_interest_calculation_flag').select2();
-			document.getElementById("flat_rate_flag").innerHTML = strINTP14; $('#flat_rate_flag').select2();
-			document.getElementById("billing_interest_flag").innerHTML = strINTP15; $('#billing_interest_flag').select2();
-
-
-					
-				}, error: function(xhr, ajaxOptions, thrownError) {
-
-					toastr.error(xhr);
+				if (typeof done === 'function') {
+					done(res);
 				}
 			});
-
+		},
+		getList: function() {
+			management.getListInterestplan($("#data_date").val());
 		},
 
 		add: function() {
@@ -177,6 +257,7 @@ var management = function() {
 						delete interestplan['OBJID'];
 					}*/
 
+					management.getListInterestplan($("#data_date").val());
 				/*}, error: function(xhr, ajaxOptions, thrownError) {
 					toastr.error("Get Data Error");
 				}
@@ -298,7 +379,7 @@ var management = function() {
 		},
 		confirmRemove: function() {
 			$("#modal-delete").modal("hide");
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 
 			var data = {};
 
@@ -317,13 +398,13 @@ var management = function() {
 					if (res.status == 'SUCCESS') {
 						setTimeout(function() {
 							toastr.success(res.msg);
-							$("#loadingModal").modal("hide");
+							_hideLoading();
 						}, 500);
 						page.search(numPage);
 					} else {
 						setTimeout(function() {
 							toastr.error(res.msg);
-							$("#loadingModal").modal("hide");
+							_hideLoading();
 						}, 500);
 
 					}
@@ -331,7 +412,7 @@ var management = function() {
 				}, error: function(xhr, ajaxOptions, thrownError) {
 					setTimeout(function() {
 						toastr.error('Failed Delete ! ');
-						$("#loadingModal").modal("hide");
+						_hideLoading();
 					}, 500)
 
 				}

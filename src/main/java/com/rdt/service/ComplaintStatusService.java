@@ -209,12 +209,22 @@ public class ComplaintStatusService {
 	
 		
 		if(objSearch.get("data_date") != "" && objSearch.get("data_date") != null && !objSearch.get("data_date").toString().isEmpty()) {
-			sql += " and  a.data_date = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("data_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("data_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  a.data_date = ? ";
+					params.add(_sqlDate);
+				}
+			}
 		}
 		if(objSearch.get("status_date") != "" && objSearch.get("status_date") != null && !objSearch.get("status_date").toString().isEmpty()) {
-			sql += " and  a.status_date = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("status_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("status_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  a.status_date = ? ";
+					params.add(_sqlDate);
+				}
+			}
 		}
 		if(objSearch.get("complaint_id") != "" && objSearch.get("complaint_id") != null && !objSearch.get("complaint_id").toString().isEmpty()) {
 			   sql += " and a.complaint_id like '%" + objSearch.get("complaint_id").toString() + "%' "; 

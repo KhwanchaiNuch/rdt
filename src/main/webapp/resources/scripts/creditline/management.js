@@ -1,63 +1,170 @@
 var selectRemove = [];
 var management = function() {
-	
+	var _loadingCount = 0;
+	var _loadingTimer = null;
+
+	function _showLoading() {
+		_loadingCount++;
+		if (_loadingCount === 1) {
+			if (!$('#_mgmt_loading_overlay').length) {
+				$('body').append('<div id="_mgmt_loading_overlay" style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);z-index:99999;display:flex;align-items:center;justify-content:center;"><div style="background:#fff;padding:24px 48px;border-radius:8px;font-size:16px;box-shadow:0 4px 16px rgba(0,0,0,0.2);"><i class=\"fa fa-spinner fa-spin\" style=\"margin-right:10px;\"></i>Loading...</div></div>');
+			} else {
+				$('#_mgmt_loading_overlay').show();
+			}
+			clearTimeout(_loadingTimer);
+			_loadingTimer = setTimeout(function() {
+				_loadingCount = 0;
+				$('#_mgmt_loading_overlay').hide();
+			}, 30000);
+		}
+	}
+
+	function _hideLoading() {
+		_loadingCount--;
+		if (_loadingCount <= 0) {
+			_loadingCount = 0;
+			clearTimeout(_loadingTimer);
+			setTimeout(function() { $('#_mgmt_loading_overlay').hide(); }, 300);
+		}
+	}
+
+
+	function buildOption(list) {
+		var html = '<option value="">--Select Option--</option>';
+		if (list && list.length > 0) {
+			list.forEach(function(obj) {
+				html += '<option value="' + obj.cls_code + '">'
+					 + obj.cls_code + ' - ' + obj.description
+					 + '</option>';
+			});
+		}
+		return html;
+	}
+
+	function loadClassification(ds, callback) {
+		_showLoading();
+		$.ajax({
+			url: "/rdt/maintenance/crd/creditline/getList?ds=" + (ds || ''),
+			type: "GET",
+			contentType: 'application/json',
+			dataType: "json",
+			crossDomain: true,
+			success: function(res) {
+				classification = res;
+				callback(res);
+				_hideLoading();
+			},
+			error: function(xhr, ajaxOptions, thrownError) {
+				toastr.error(xhr.responseText || 'Load data failed');
+				_hideLoading();
+			}
+		});
+	}
+
+	function reloadSelect2($el, data, value) {
+		if (!$el || !$el.length) return;
+		if ($el.hasClass("select2-hidden-accessible")) {
+			$el.select2('destroy');
+		}
+		$el.html(buildOption(data));
+		$el.select2({ width: '100%' });
+		if (value === null || value === undefined || value === '') return;
+		var strValue = String(value).trim();
+		var matched = false;
+		$el.find('option').each(function() {
+			if (String($(this).val()).trim() === strValue) {
+				$el.val($(this).val()).trigger('change');
+				matched = true;
+				return false;
+			}
+		});
+		// ถ้าไม่ match - insert option ชั่วคราว เพื่อให้ user เห็นค่าเดิม
+		if (!matched) {
+			$el.append('<option value="' + strValue + '">' + strValue + '</option>');
+			$el.val(strValue).trigger('change');
+		}
+	}
 
 	return {
-		getList: function() {
-			$.ajax({
-				url: "../crd/creditline/getList?ds=" + $("#data_date").val() || '',
-				type: "GET",
-				contentType: 'application/json',
-				dataType: "json",
-				crossDomain: true,
-				success: function(res) {
-					console.log('getList : ',res);
+		getListOverrideOrDeviation: function(ds, done) {
+			var current = $("#OverrideOrDeviation_override_and_deviation_type").val() || "";
+			loadClassification(ds, function(res) {
+				if (res.rdt045) rdt045 = res.rdt045;
+				str045 = buildOption(rdt045);
+				reloadSelect2($("#OverrideOrDeviation_override_and_deviation_type"), rdt045, current);
+				if (typeof done === 'function') { done(res); }
+			});
+		},
+		getListCLLT: function(ds, done) {
+			var current = $("#CreditLineLoanType_loan_and_contingent_type").val() || "";
+			loadClassification(ds, function(res) {
+				if (res.rdt040) rdt040 = res.rdt040;
+				str040 = buildOption(rdt040);
+				reloadSelect2($("#CreditLineLoanType_loan_and_contingent_type"), rdt040, current);
+				if (typeof done === 'function') { done(res); }
+			});
+		},
+		getListCreditLine: function(ds, done) {
+			var currentJointFlag = $("#joint_flag").val() || "";
+			var currentShareFlag = $("#share_flag").val() || "";
+			var currentCreditLineRevolvingType = $("#credit_line_revolving_type").val() || "";
+			var currentCreditLineCommittedType = $("#credit_line_committed_type").val() || "";
+			var currentCurrency = $("#currency").val() || "";
 
-					classification = res;
-					
-					str035 = '<option value="">--Select Option--</option>';
-			rdt035.forEach(obj => {str035 += '<option value="'+obj.cls_code+'">'+obj.cls_code+' - '+obj.description+'</option>';});
-			
-			strCL10 = '<option value="">--Select Option--</option>';
-			rdtCL10.forEach(obj => {strCL10 += '<option value="'+obj.cls_code+'">'+obj.cls_code+' - '+obj.description+'</option>';});
-			
-			strCL11 = '<option value="">--Select Option--</option>';
-			rdtCL11.forEach(obj => {strCL11 += '<option value="'+obj.cls_code+'">'+obj.cls_code+' - '+obj.description+'</option>';});
-			
-			str018 = '<option value="">--Select Option--</option>';
-			rdt018.forEach(obj => {str018 += '<option value="'+obj.cls_code+'">'+obj.cls_code+' - '+obj.description+'</option>';});
-			
-			str017 = '<option value="">--Select Option--</option>';
-			rdt017.forEach(obj => {str017 += '<option value="'+obj.cls_code+'">'+obj.cls_code+' - '+obj.description+'</option>';});
-			
-			str020 = '<option value="">--Select Option--</option>';
-			rdt020.forEach(obj => {str020 += '<option value="'+obj.cls_code+'">'+obj.cls_code+' - '+obj.description+'</option>';});
-			
-			str040 = '<option value="">--Select Option--</option>';
-			rdt040.forEach(obj => {str040 += '<option value="'+obj.cls_code+'">'+obj.cls_code+' - '+obj.description+'</option>';});
-			
-			str034 = '<option value="">--Select Option--</option>';
-			rdt034.forEach(obj => {str034 += '<option value="'+obj.cls_code+'">'+obj.cls_code+' - '+obj.description+'</option>';});
-			
-			strGE06 = '<option value="">--Select Option--</option>';
-			rdtGE06.forEach(obj => {strGE06 += '<option value="'+obj.cls_code+'">'+obj.cls_code+' - '+obj.description+'</option>';});
-			
-			str045 = '<option value="">--Select Option--</option>';
-			rdt045.forEach(obj => {str045 += '<option value="'+obj.cls_code+'">'+obj.cls_code+' - '+obj.description+'</option>';});
-		
-			document.getElementById("joint_flag").innerHTML= strCL10; $('#joint_flag').select2();
-			document.getElementById("share_flag").innerHTML= strCL11; $('#share_flag').select2();
-			document.getElementById("credit_line_revolving_type").innerHTML= str018; $('#credit_line_revolving_type').select2();
-			document.getElementById("credit_line_committed_type").innerHTML= str017; $('#credit_line_committed_type').select2();
-			document.getElementById("currency").innerHTML= str020; $('#currency').select2();
+			loadClassification(ds, function(res) {
+				// อัปเดต globals จาก response (กัน fallback ใช้ globals เดิม)
+				if (res.rdt035) rdt035 = res.rdt035;
+				if (res.rdtCL10) rdtCL10 = res.rdtCL10;
+				if (res.rdtCL11) rdtCL11 = res.rdtCL11;
+				if (res.rdt018) rdt018 = res.rdt018;
+				if (res.rdt017) rdt017 = res.rdt017;
+				if (res.rdt020) rdt020 = res.rdt020;
+				if (res.rdt040) rdt040 = res.rdt040;
+				if (res.rdt034) rdt034 = res.rdt034;
+				if (res.rdtGE06) rdtGE06 = res.rdtGE06;
+				if (res.rdt045) rdt045 = res.rdt045;
 
-					
-				}, error: function(xhr, ajaxOptions, thrownError) {
+				// อัปเดต str* globals ที่ของเดิมใช้
+				str035 = buildOption(rdt035);
+				strCL10 = buildOption(rdtCL10);
+				strCL11 = buildOption(rdtCL11);
+				str018 = buildOption(rdt018);
+				str017 = buildOption(rdt017);
+				str020 = buildOption(rdt020);
+				str040 = buildOption(rdt040);
+				str034 = buildOption(rdt034);
+				strGE06 = buildOption(rdtGE06);
+				str045 = buildOption(rdt045);
 
-					toastr.error(xhr);
+				reloadSelect2($("#joint_flag"), rdtCL10, currentJointFlag);
+				reloadSelect2($("#share_flag"), rdtCL11, currentShareFlag);
+				reloadSelect2($("#credit_line_revolving_type"), rdt018, currentCreditLineRevolvingType);
+				reloadSelect2($("#credit_line_committed_type"), rdt017, currentCreditLineCommittedType);
+				reloadSelect2($("#currency"), rdt020, currentCurrency);
+
+				if ($("#joint_flag option[value='" + currentJointFlag + "']").length) {
+					$("#joint_flag").val(currentJointFlag).trigger('change');
+				}
+				if ($("#share_flag option[value='" + currentShareFlag + "']").length) {
+					$("#share_flag").val(currentShareFlag).trigger('change');
+				}
+				if ($("#credit_line_revolving_type option[value='" + currentCreditLineRevolvingType + "']").length) {
+					$("#credit_line_revolving_type").val(currentCreditLineRevolvingType).trigger('change');
+				}
+				if ($("#credit_line_committed_type option[value='" + currentCreditLineCommittedType + "']").length) {
+					$("#credit_line_committed_type").val(currentCreditLineCommittedType).trigger('change');
+				}
+				if ($("#currency option[value='" + currentCurrency + "']").length) {
+					$("#currency").val(currentCurrency).trigger('change');
+				}
+
+				if (typeof done === 'function') {
+					done(res);
 				}
 			});
-
+		},
+		getList: function() {
+			management.getListCreditLine($("#data_date").val());
 		},
 		add: function() {
 			mode = 'add';
@@ -1186,7 +1293,7 @@ var management = function() {
 		},
 		confirmRemove : function(){
 			$("#modal-delete").modal("hide");
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			
 			var data = {};
 
@@ -1204,13 +1311,13 @@ var management = function() {
 					if(res.status == 'SUCCESS'){
 						setTimeout(function() {
 							toastr.success(res.msg);
-							$("#loadingModal").modal("hide");
+							$('#_mgmt_loading_overlay').hide();
 						}, 500);
 						page.search(numPage);
 					}else{
 						setTimeout(function() {
 							toastr.error(res.msg);
-							$("#loadingModal").modal("hide");
+							$('#_mgmt_loading_overlay').hide();
 						}, 500);
 				
 						
@@ -1219,7 +1326,7 @@ var management = function() {
 				}, error: function(xhr, ajaxOptions, thrownError) {					
 					setTimeout(function() {
 						toastr.error('Failed Delete ! ');
-						$("#loadingModal").modal("hide");
+						$('#_mgmt_loading_overlay').hide();
 					}, 500)
 				
 				}

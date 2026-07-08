@@ -28,7 +28,7 @@ var pageApproveReports = function() {
 			
 			
 		
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			var table = $('#tableApproveReports').DataTable();
 			var configData = {};
 			configData.data_date = $('#data_date_approve').val();
@@ -83,11 +83,11 @@ var pageApproveReports = function() {
 					}
 					document.getElementById("dataTableApproveReports").innerHTML = strHtml;
 					pageApproveReports.updateTable();
-					setTimeout(function() {  $("#loadingModal").modal("hide"); }, 1000);
+					_hideLoading();
 				}, error: function(xhr, ajaxOptions, thrownError) {
 					pageApproveReports.updateTable();
 					toastr.error("Search Data Error");
-					setTimeout(function() {  $("#loadingModal").modal("hide"); }, 1000);
+					_hideLoading();
 				}
 			});
 			
@@ -163,7 +163,7 @@ var pageApproveReports = function() {
 		confirmSubmit : function(mode,data) {
 			console.log("confirmSubmit");
 			$("#confirmmodal").modal("hide");
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			
 			
 			if(mode == 'new'){
@@ -197,7 +197,7 @@ var pageApproveReports = function() {
 							setTimeout(function() {
 								pageApproveReports.loadContent();
 								toastr.success('Successfully Confirm Data');
-								$("#loadingModal").modal("hide");
+								_hideLoading();
 								
 							}, 300);
 						}else{
@@ -205,7 +205,7 @@ var pageApproveReports = function() {
 					
 							document.getElementById("modal_approveError_detail").innerHTML = "<spen>"+res.msg+"</spen>";
 							setTimeout(function() {
-								$("#loadingModal").modal("hide");
+								_hideLoading();
 								$("#modalApproveError").modal({ backdrop: "static", keyboard: false, show: true });
 							}, 300);
 						}
@@ -213,14 +213,14 @@ var pageApproveReports = function() {
 					}, error: function(xhr, ajaxOptions, thrownError) {
 				
 						toastr.error("Confirm Data Error");
-						$("#loadingModal").modal("hide");
+						_hideLoading();
 					}
 				});
 				
 			}else{
 				
 				toastr.error('Confirm Data Error ! ');
-				$("#loadingModal").modal("hide");
+				_hideLoading();
 					
 			}
 		},

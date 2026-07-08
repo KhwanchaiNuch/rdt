@@ -24,7 +24,7 @@ var page = function(){
 			
 		},
 		loadContent : function(){
-			$("#loadingModal").modal({ backdrop : "static", keyboard : false, show: true});
+			_showLoading();
 			
 			$.ajax({
 				url: "/rdt/utilities/rolemapping/getList?ds=",
@@ -79,12 +79,10 @@ var page = function(){
 					  else
 					    checkList.classList.add('visible');
 					}
-					setTimeout(function() { 
-						$("#loadingModal").modal("hide"); }, 1000);	
+					_hideLoading();	
 				}, error : function(xhr, ajaxOptions,thrownError){
 					toastr.error(xhr);
-					setTimeout(function(){
-					$("#loadingModal").modal("hide"); }, 1000);
+					_hideLoading();
 					}
 			
 			});
@@ -93,7 +91,7 @@ var page = function(){
 			document.getElementById("detail").style.display = 'none';
 			document.getElementById("txtSelectRowDelete").innerHTML = "";
 			
-			$("#loadingModal").modal({ backdrop : "static", keyboard : false, show: true});
+			_showLoading();
 			$("#search_eff_date").removeClass("is-invalid");
 			
 			var table = $('#table').DataTable();
@@ -192,7 +190,7 @@ strHtml += '<td>' + data[i].remark + '</td>';
 							
 							document.getElementById("dataTable").innerHTML = strHtml;
 							page.updateTable();
-							//setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);	
+							//_hideLoading();	
 				
 					} else {
 						page.updateTable();
@@ -217,7 +215,7 @@ strHtml += '<td>' + data[i].remark + '</td>';
 
 			});
 			setTimeout(function() { 
-				$("#loadingModal").modal("hide"); 
+				_hideLoading(); 
 				console.log("mmode 2: ",mmode);
 				
 				if (mmode == "edit") {
@@ -237,7 +235,7 @@ strHtml += '<td>' + data[i].remark + '</td>';
 			page.search(numPage);
 		},
 		view : function(obj){
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 
 		
 			//rdt004 = classification.rdt004;
@@ -326,13 +324,12 @@ strHtml += '<td>' + data[i].remark + '</td>';
 			}, error: function(xhr, ajaxOptions, thrownError) {
 						/*page.updateTable();*/
 						toastr.error(xhr);
-			}
+			},
+			complete: function() { _hideLoading(); }
 		});
-			$('html, body').animate({ scrollTop: $("#detail").offset().top - 60 }, 500);
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 500);	
 	},
 	/*	showValidationModal: function(obj) {
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			document.getElementById("dataTableValidation").innerHTML = "";
 			//$("#validationModal").modal({backdrop: "static", keyboard: false, show: true });
 			var data = {};
@@ -365,7 +362,7 @@ strHtml += '<td>' + data[i].remark + '</td>';
 				}
 			});
 			setTimeout(function() {
-				$("#loadingModal").modal("hide");
+				_hideLoading();
 				$("#validationModal").modal({ backdrop: "static", keyboard: false, show: true });
 			}, 500);
 

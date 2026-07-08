@@ -3,33 +3,114 @@ var OverrideOrDeviation = {};
 var finalOverrideOrDeviation = {};
 var creditLine = {};
 var management = function() {
+
+	function buildOption(list) {
+		var html = '<option value="">--Select Option--</option>';
+		if (list && list.length > 0) {
+			list.forEach(function(obj) {
+				html += '<option value="' + obj.cls_code + '">'
+					 + obj.cls_code + ' - ' + obj.description
+					 + '</option>';
+			});
+		}
+		return html;
+	}
+
+	var _loadingCount = 0;
+
+	var _loadingTimer = null;
+
+	function _showLoading() {
+		_loadingCount++;
+		if (_loadingCount === 1) {
+			if (!$('#_mgmt_loading_overlay').length) {
+				$('body').append('<div id="_mgmt_loading_overlay" style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);z-index:99999;display:flex;align-items:center;justify-content:center;"><div style="background:#fff;padding:24px 48px;border-radius:8px;font-size:16px;box-shadow:0 4px 16px rgba(0,0,0,0.2);"><i class=\"fa fa-spinner fa-spin\" style=\"margin-right:10px;\"></i>Loading...</div></div>');
+			} else {
+				$('#_mgmt_loading_overlay').show();
+			}
+			clearTimeout(_loadingTimer);
+			_loadingTimer = setTimeout(function() {
+				_loadingCount = 0;
+				$('#_mgmt_loading_overlay').hide();
+			}, 30000);
+		}
+	}
+
+	function _hideLoading() {
+		_loadingCount--;
+		if (_loadingCount <= 0) {
+			_loadingCount = 0;
+			clearTimeout(_loadingTimer);
+			setTimeout(function() { $('#_mgmt_loading_overlay').hide(); }, 300);
+		}
+	}
+
+	function loadClassification(ds, callback) {
+		_showLoading();
+		$.ajax({
+			url: "/rdt/maintenance/crd/overrideordeviation/getList?ds=" + (ds || ''),
+			type: "GET",
+			contentType: 'application/json',
+			dataType: "json",
+			crossDomain: true,
+			success: function(res) {
+				classification = res;
+				try { callback(res); } catch(e) { console.error(e); }
+				
+			},
+			error: function(xhr, ajaxOptions, thrownError) {
+				toastr.error('Load data failed');
+				
+			},
+			complete: function() {
+				_hideLoading();
+			}
+		});
+	}
+
+	function reloadSelect2($el, data, value) {
+		if (!$el || !$el.length) return;
+		if ($el.hasClass("select2-hidden-accessible")) {
+			$el.select2('destroy');
+		}
+		$el.html(buildOption(data));
+		$el.select2({ width: '100%' });
+		if (value === null || value === undefined || value === '') return;
+		var strValue = String(value).trim();
+		var matched = false;
+		$el.find('option').each(function() {
+			if (String($(this).val()).trim() === strValue) {
+				$el.val($(this).val()).trigger('change');
+				matched = true;
+				return false;
+			}
+		});
+		// ถ้าไม่ match - insert option ชั่วคราว เพื่อให้ user เห็นค่าเดิม
+		if (!matched) {
+			$el.append('<option value="' + strValue + '">' + strValue + '</option>');
+			$el.val(strValue).trigger('change');
+		}
+	}
+
 	return {
-		getList: function() {
-			$.ajax({
-				url: "../crd/overrideordeviation/getList?ds=" + $("#data_date").val() || '',
-				type: "GET",
-				contentType: 'application/json',
-				dataType: "json",
-				crossDomain: true,
-				success: function(res) {
-					console.log('getList : ', res);
+		getListOverrideOrDeviation: function(ds, done) {
+			var currentOverrideType = $("#override_and_deviation_type").val() || "";
 
-					classification = res;
-					rdt045 = classification.rdt045;
+			loadClassification(ds, function(res) {
+				rdt045 = res.rdt045;
+				reloadSelect2($("#override_and_deviation_type"), res.rdt045, currentOverrideType);
 
+				if ($("#override_and_deviation_type option[value='" + currentOverrideType + "']").length) {
+					$("#override_and_deviation_type").val(currentOverrideType).trigger('change');
+				}
 
-					str045 = '<option value="">--Select Option--</option>';
-					rdt045.forEach(obj045 => { str045 += '<option value="' + obj045.cls_code + '">' + obj045.cls_code + ' - ' + obj045.description + '</option>'; });
-					document.getElementById("override_and_deviation_type").innerHTML = str045; $('#override_and_deviation_type').select2();
-
-
-
-				}, error: function(xhr, ajaxOptions, thrownError) {
-
-					toastr.error(xhr);
+				if (typeof done === 'function') {
+					done(res);
 				}
 			});
-
+		},
+		getList: function() {
+			management.getListOverrideOrDeviation($("#data_date").val());
 		},
 
 		add: function() {
@@ -124,6 +205,7 @@ var management = function() {
 						delete InterestReference['OBJID'];
 					}*/
 
+					management.getListOverrideOrDeviation($("#data_date").val());
 				}, error: function(xhr, ajaxOptions, thrownError) {
 					toastr.error("Get Data Error");
 				}
@@ -233,7 +315,7 @@ var management = function() {
 		},
 		confirmRemove: function() {
 			$("#modal-delete").modal("hide");
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 
 			var data = {};
 
@@ -252,13 +334,13 @@ var management = function() {
 					if (res.status == 'SUCCESS') {
 						setTimeout(function() {
 							toastr.success(res.msg);
-							$("#loadingModal").modal("hide");
+							_hideLoading();
 						}, 500);
 						page.search(numPage);
 					} else {
 						setTimeout(function() {
 							toastr.error(res.msg);
-							$("#loadingModal").modal("hide");
+							_hideLoading();
 						}, 500);
 
 
@@ -267,7 +349,7 @@ var management = function() {
 				}, error: function(xhr, ajaxOptions, thrownError) {
 					setTimeout(function() {
 						toastr.error('Failed Delete ! ');
-						$("#loadingModal").modal("hide");
+						_hideLoading();
 					}, 500)
 
 				}
@@ -356,5 +438,9 @@ var management = function() {
 }();
 jQuery(document).ready(function() {
 
+	$('#reservationdate').on('dp.change', function(e) {
+		if (!e.date) return;
+		management.getListOverrideOrDeviation($('#data_date').val());
+	});
 
 });

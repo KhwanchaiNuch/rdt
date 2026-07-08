@@ -3,40 +3,378 @@ finalCollateral = {};
 var management = function() {
 
 
-	return {
-		getList: function() {
-			$.ajax({
-				url: "../crd/collateral/getList?ds=" + $("#data_date").val() || '',
-				type: "GET",
-				contentType: 'application/json',
-				dataType: "json",
-				crossDomain: true,
-				success: function(res) {
-					console.log('getList : ',res);
-
-					classification = res;
-					
-					rdt013 = classification.rdt013;
-					rdt012 = classification.rdt012;
-					
-					str013 = '<option value="">--Select Option--</option>';
-					rdt013.forEach(obj => { str013 += '<option value="' + obj.cls_code + '">' + obj.cls_code + ' - ' + obj.description + '</option>'; });
-
-					document.getElementById("search_collateral_type").innerHTML = str013; $('#search_collateral_type').select2();
-
-					str012 = '<option value="">--Select Option--</option>';
-					rdt012.forEach(obj => { str012 += '<option value="' + obj.cls_code + '">' + obj.cls_code + ' - ' + obj.description + '</option>'; });
-
-					document.getElementById("search_collateral_status").innerHTML = str012; $('#search_collateral_status').select2();
-
-
-					
-				}, error: function(xhr, ajaxOptions, thrownError) {
-
-					toastr.error(xhr);
-				}
+	function buildOption(list) {
+		var html = '<option value="">--Select Option--</option>';
+		if (list && list.length > 0) {
+			list.forEach(function(obj) {
+				html += '<option value="' + obj.cls_code + '">' + obj.cls_code + ' - ' + obj.description + '</option>';
 			});
+		}
+		return html;
+	}
 
+	function setOptionString() {
+		rdt013 = (classification && classification.rdt013) || [];
+		rdtCOL05 = (classification && classification.rdtCOL05) || [];
+		rdtCOL06 = (classification && classification.rdtCOL06) || [];
+		rdt012 = (classification && classification.rdt012) || [];
+		rdt011 = (classification && classification.rdt011) || [];
+		rdt022 = (classification && classification.rdt022) || [];
+		rdt021 = (classification && classification.rdt021) || [];
+		rdtLND04 = (classification && classification.rdtLND04) || [];
+		rdt015 = (classification && classification.rdt015) || [];
+		rdt049 = (classification && classification.rdt049) || [];
+		rdt024 = (classification && classification.rdt024) || [];
+
+		str013 = buildOption(rdt013);
+		strCOL05 = buildOption(rdtCOL05);
+		strCOL06 = buildOption(rdtCOL06);
+		str012 = buildOption(rdt012);
+		str011 = buildOption(rdt011);
+		str022 = buildOption(rdt022);
+		str021 = buildOption(rdt021);
+		strLND04 = buildOption(rdtLND04);
+		str015 = buildOption(rdt015);
+		str049 = buildOption(rdt049);
+		str024 = buildOption(rdt024);
+	}
+
+	var _loadingCount = 0;
+	var _loadingTimer = null;
+
+	function _showLoading() {
+		_loadingCount++;
+		if (_loadingCount === 1) {
+			if (!$('#_mgmt_loading_overlay').length) {
+				$('body').append('<div id="_mgmt_loading_overlay" style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);z-index:99999;display:flex;align-items:center;justify-content:center;"><div style="background:#fff;padding:24px 48px;border-radius:8px;font-size:16px;box-shadow:0 4px 16px rgba(0,0,0,0.2);"><i class="fa fa-spinner fa-spin" style="margin-right:10px;"></i>Loading...</div></div>');
+			} else {
+				$('#_mgmt_loading_overlay').show();
+			}
+			clearTimeout(_loadingTimer);
+			_loadingTimer = setTimeout(function() {
+				_loadingCount = 0;
+				$('#_mgmt_loading_overlay').hide();
+			}, 30000);
+		}
+	}
+
+	function _hideLoading() {
+		_loadingCount--;
+		if (_loadingCount <= 0) {
+			_loadingCount = 0;
+			clearTimeout(_loadingTimer);
+			setTimeout(function() { $('#_mgmt_loading_overlay').hide(); }, 300);
+		}
+	}
+
+	function loadClassification(ds, callback) {
+		_showLoading();
+		$.ajax({
+			url: '/rdt/maintenance/crd/collateral/getList?ds=' + (ds || ''),
+			type: 'GET',
+			contentType: 'application/json',
+			dataType: 'json',
+			crossDomain: true,
+			success: function(res) {
+				console.log('getList : ', res);
+				classification = Object.assign(classification || {}, res || {});
+				setOptionString();
+				if (typeof callback === 'function') {
+					callback(classification);
+				}
+			},
+			error: function(xhr, ajaxOptions, thrownError) {
+				toastr.error('Load data failed');
+			},
+			complete: function() {
+				_hideLoading();
+			}
+		});
+	}
+
+	function reloadSelect2($el, data, value) {
+		if (!$el || !$el.length) return;
+		if ($el.hasClass('select2-hidden-accessible')) {
+			$el.select2('destroy');
+		}
+		$el.html(buildOption(data || []));
+		$el.select2({ width: '100%', dropdownParent: $('#editModal').length ? $('#editModal') : $('body') });
+		if (value === null || value === undefined || value === '') return;
+		var strValue = String(value).trim();
+		var matched = false;
+		$el.find('option').each(function() {
+			if (String($(this).val()).trim() === strValue) {
+				$el.val($(this).val()).trigger('change');
+				matched = true;
+				return false;
+			}
+		});
+		// ถ้าไม่ match - insert option ชั่วคราว เพื่อให้ user เห็นค่าเดิม
+		if (!matched) {
+			$el.append('<option value="' + strValue + '">' + strValue + '</option>');
+			$el.val(strValue).trigger('change');
+		}
+	}
+
+	function renderCollateralDynamicFields(res) {
+
+		// ถ้า backend ไม่ส่ง lkFieldsConfig มาเลย ให้ไม่ต้องทำอะไร
+		// เพื่อไม่กระทบหน้าเดิมที่ไม่มี Dynamic Fields
+		if (!res || !res.lkFieldsConfig) {
+			return;
+		}
+
+		var LKFieldsConfig = res.lkFieldsConfig || [];
+
+		// ถ้ามี key แต่เป็น array ว่าง ก็ไม่ต้อง render
+		if (LKFieldsConfig.length === 0) {
+			return;
+		}
+
+		// FIX #2: เก็บค่า edit input ปัจจุบันก่อนเคลียร์ HTML (กันค่าหายตอน rerender)
+		var currentColEditValues = {};
+		if (window.LKFieldsConfig && Array.isArray(window.LKFieldsConfig)) {
+			for (var ci = 0; ci < window.LKFieldsConfig.length; ci++) {
+				var cfn = window.LKFieldsConfig[ci].fields_name;
+				var $cel = $("#" + cfn);
+				if ($cel.length) {
+					var cv = $cel.val();
+					if (cv !== undefined && cv !== null && cv !== '') {
+						currentColEditValues[cfn] = cv;
+					}
+				}
+			}
+		}
+
+		window.LKFieldsConfig = LKFieldsConfig;
+
+		$('#editLKFieldsConfig').html('');
+		$('#viewLKFieldsConfig').html('');
+
+		// ===== VIEW =====
+		var strHtml = '';
+		for (var i = 0; i < LKFieldsConfig.length; i++) {
+			var viewItem = LKFieldsConfig[i];
+			strHtml += '<div class="col-md-6">';
+			strHtml += '<div class="position-relative row form-group">';
+			strHtml += '<label class="col-sm-5 col-form-label textRight">' + viewItem.display_name + ' : </label>';
+			strHtml += '<div class="col-sm-7 col-form-label">';
+			if (window.collateral && window.collateral[viewItem.fields_name]) {
+				strHtml += '<span>' + window.collateral[viewItem.fields_name] + '</span>';
+			}
+			strHtml += '</div></div></div>';
+		}
+		$('#viewLKFieldsConfig').html(strHtml);
+
+		// FIX #1: ถ้าไม่มี edit container (เช่นหน้า view-only) ให้ข้ามเฉพาะส่วน EDIT
+		//         (VIEW ด้านบนถูก render ไปแล้ว) - ป้องกันไม่ให้ early return บัง VIEW
+		if (!$('#editLKFieldsConfig').length) {
+			return;
+		}
+
+		// ===== EDIT =====
+		strHtml = '';
+		for (var j = 0; j < LKFieldsConfig.length; j++) {
+			var item = LKFieldsConfig[j];
+			var type = (item.display_name_type || '').toUpperCase();
+			strHtml += '<div class="col-md-6">';
+			strHtml += '<div class="position-relative row form-group">';
+			strHtml += '<label class="col-sm-5 col-form-label textRight">' + item.display_name + ' : </label>';
+			strHtml += '<div class="col-sm-7 col-form-label">';
+			if (type === 'DATE') {
+				strHtml += '<div class="input-group date" id="reservationdate_' + item.fields_name + '" data-target-input="nearest">';
+				strHtml += '<input type="text" class="form-control datetimepicker-input form-control-sm" data-target="#reservationdate_' + item.fields_name + '" id="' + item.fields_name + '" />';
+				strHtml += '<div class="input-group-append" data-target="#reservationdate_' + item.fields_name + '" data-toggle="datetimepicker">';
+				strHtml += '<div class="input-group-text"><i class="fa fa-calendar"></i></div>';
+				strHtml += '</div></div>';
+			} else {
+				strHtml += '<input type="text" class="form-control form-control-sm" id="' + item.fields_name + '">';
+			}
+			strHtml += '</div></div></div>';
+		}
+		$('#editLKFieldsConfig').html(strHtml);
+
+		for (var k = 0; k < LKFieldsConfig.length; k++) {
+			if ((LKFieldsConfig[k].display_name_type || '').toUpperCase() === 'DATE') {
+				$('#reservationdate_' + LKFieldsConfig[k].fields_name).datetimepicker({ format: 'DD/MM/YYYY' });
+			}
+			// FIX #2: ลำดับ: ค่าที่ผู้ใช้กรอกอยู่ > window.collateral
+			var kfn = LKFieldsConfig[k].fields_name;
+			var kval = currentColEditValues[kfn];
+			if ((kval === undefined || kval === null || kval === '') && window.collateral) {
+				kval = window.collateral[kfn];
+			}
+			if (kval !== undefined && kval !== null && kval !== '') {
+				$('#' + kfn).val(kval);
+			}
+		}
+	}
+
+
+	return {
+		getListCollateral: function(ds, done) {
+
+			loadClassification(ds, function(res) {
+
+				rdt013 = res.rdt013 || [];
+				rdtCOL05 = res.rdtCOL05 || [];
+				rdtCOL06 = res.rdtCOL06 || [];
+				rdt012 = res.rdt012 || [];
+
+				reloadSelect2(
+					$("#collateral_type"),
+					rdt013,
+					$("#collateral_type").val()
+				);
+
+				reloadSelect2(
+					$("#collateral_registration_flag"),
+					rdtCOL05,
+					$("#collateral_registration_flag").val()
+				);
+
+				reloadSelect2(
+					$("#collateral_provision_flag"),
+					rdtCOL06,
+					$("#collateral_provision_flag").val()
+				);
+
+				reloadSelect2(
+					$("#collateral_status"),
+					rdt012,
+					$("#collateral_status").val()
+				);
+
+				renderCollateralDynamicFields(res);
+
+				if (typeof done === 'function') {
+					done(res);
+				}
+
+			});
+		},
+
+		getListCollateralxId: function(ds) {
+
+			loadClassification(ds, function(res) {
+
+				rdt011 = res.rdt011 || [];
+				rdt022 = res.rdt022 || [];
+				rdt021 = res.rdt021 || [];
+
+				str011 = buildOption(rdt011);
+				str022 = buildOption(rdt022);
+				str021 = buildOption(rdt021);
+
+				reloadSelect2(
+					$("#CollateralxId_collateral_reference_type"),
+					rdt011,
+					$("#CollateralxId_collateral_reference_type").val()
+				);
+
+				reloadSelect2(
+					$("#CollateralxId_dopa_location"),
+					rdt022,
+					$("#CollateralxId_dopa_location").val()
+				);
+
+				reloadSelect2(
+					$("#CollateralxId_dol_location"),
+					rdt021,
+					$("#CollateralxId_dol_location").val()
+				);
+
+			});
+		},
+
+		getListLand: function(ds) {
+
+			loadClassification(ds, function(res) {
+
+				rdtLND04 = res.rdtLND04 || [];
+				rdt015 = res.rdt015 || [];
+				rdt022 = res.rdt022 || [];
+				rdt021 = res.rdt021 || [];
+
+				strLND04 = buildOption(rdtLND04);
+				str015 = buildOption(rdt015);
+				str022 = buildOption(rdt022);
+				str021 = buildOption(rdt021);
+
+				reloadSelect2(
+					$("#Land_land_ownership_flag"),
+					rdtLND04,
+					$("#Land_land_ownership_flag").val()
+				);
+
+				reloadSelect2(
+					$("#Land_country"),
+					rdt015,
+					$("#Land_country").val()
+				);
+
+				reloadSelect2(
+					$("#Land_dopa_location"),
+					rdt022,
+					$("#Land_dopa_location").val()
+				);
+
+				reloadSelect2(
+					$("#Land_dol_location"),
+					rdt021,
+					$("#Land_dol_location").val()
+				);
+
+			});
+		},
+
+		getListBuilding: function(ds) {
+
+			loadClassification(ds, function(res) {
+
+				rdt049 = res.rdt049 || [];
+				rdt015 = res.rdt015 || [];
+				rdt022 = res.rdt022 || [];
+				rdt021 = res.rdt021 || [];
+				rdt024 = res.rdt024 || [];
+
+				str049 = buildOption(rdt049);
+				str015 = buildOption(rdt015);
+				str022 = buildOption(rdt022);
+				str021 = buildOption(rdt021);
+				str024 = buildOption(rdt024);
+
+				reloadSelect2(
+					$("#Building_property_type"),
+					rdt049,
+					$("#Building_property_type").val()
+				);
+
+				reloadSelect2(
+					$("#Building_country"),
+					rdt015,
+					$("#Building_country").val()
+				);
+
+				reloadSelect2(
+					$("#Building_dopa_location"),
+					rdt022,
+					$("#Building_dopa_location").val()
+				);
+
+				reloadSelect2(
+					$("#Building_dol_location"),
+					rdt021,
+					$("#Building_dol_location").val()
+				);
+
+				reloadSelect2(
+					$("#Building_developer_type"),
+					rdt024,
+					$("#Building_developer_type").val()
+				);
+
+			});
 		},
 		add: function() {
 			console.log("ADD");
@@ -57,51 +395,9 @@ var management = function() {
 
 
 
-			rdt013 = classification.rdt013;
-			rdtCOL05 = classification.rdtCOL05;
-			rdtCOL06 = classification.rdtCOL06;
-			rdt012 = classification.rdt012;
-			rdt011 = classification.rdt011;
-			rdt022 = classification.rdt022;
-			rdt021 = classification.rdt021;
-			rdtLND04 = classification.rdtLND04;
-			rdt015 = classification.rdt015;
-			rdt049 = classification.rdt049;
-			rdt024 = classification.rdt024;
-
-			str013 = '<option value="">--Select Option--</option>';
-			rdt013.forEach(obj => { str013 += '<option value="' + obj.cls_code + '">' + obj.cls_code + ' - ' + obj.description + '</option>'; });
-			strCOL05 = '<option value="">--Select Option--</option>';
-			rdtCOL05.forEach(obj => { strCOL05 += '<option value="' + obj.cls_code + '">' + obj.cls_code + ' - ' + obj.description + '</option>'; });
-			strCOL06 = '<option value="">--Select Option--</option>';
-			rdtCOL06.forEach(obj => { strCOL06 += '<option value="' + obj.cls_code + '">' + obj.cls_code + ' - ' + obj.description + '</option>'; });
-			str012 = '<option value="">--Select Option--</option>';
-			rdt012.forEach(obj => { str012 += '<option value="' + obj.cls_code + '">' + obj.cls_code + ' - ' + obj.description + '</option>'; });
-			str011 = '<option value="">--Select Option--</option>';
-			rdt011.forEach(obj => { str011 += '<option value="' + obj.cls_code + '">' + obj.cls_code + ' - ' + obj.description + '</option>'; });
-			str022 = '<option value="">--Select Option--</option>';
-			rdt022.forEach(obj => { str022 += '<option value="' + obj.cls_code + '">' + obj.cls_code + ' - ' + obj.description + '</option>'; });
-			str021 = '<option value="">--Select Option--</option>';
-			rdt021.forEach(obj => { str021 += '<option value="' + obj.cls_code + '">' + obj.cls_code + ' - ' + obj.description + '</option>'; });
-			strLND04 = '<option value="">--Select Option--</option>';
-			rdtLND04.forEach(obj => { strLND04 += '<option value="' + obj.cls_code + '">' + obj.cls_code + ' - ' + obj.description + '</option>'; });
-			str015 = '<option value="">--Select Option--</option>';
-			rdt015.forEach(obj => { str015 += '<option value="' + obj.cls_code + '">' + obj.cls_code + ' - ' + obj.description + '</option>'; });
-			str049 = '<option value="">--Select Option--</option>';
-			rdt049.forEach(obj => { str049 += '<option value="' + obj.cls_code + '">' + obj.cls_code + ' - ' + obj.description + '</option>'; });
-			str024 = '<option value="">--Select Option--</option>';
-			rdt024.forEach(obj => { str024 += '<option value="' + obj.cls_code + '">' + obj.cls_code + ' - ' + obj.description + '</option>'; });
 
 
 			$('#reservationdate').datetimepicker({ format: 'DD/MM/YYYY', });
-			
-
-			document.getElementById("collateral_type").innerHTML = str013; $('#collateral_type').select2();
-			document.getElementById("collateral_registration_flag").innerHTML = strCOL05; $('#collateral_registration_flag').select2();
-			document.getElementById("collateral_provision_flag").innerHTML = strCOL06; $('#collateral_provision_flag').select2();
-			document.getElementById("collateral_status").innerHTML = str012; $('#collateral_status').select2();
-
-			
 			$("#data_date").val(''); $("#data_date").removeClass("is-invalid");
 			$("#collateral_id").val(''); $("#collateral_id").removeClass("is-invalid");
 			$("#collateral_type").val('').change(); $("#collateral_type").removeClass("is-invalid");
@@ -146,50 +442,12 @@ var management = function() {
 			document.getElementById("dataTableEditLand").innerHTML = '';
 			document.getElementById("dataTableEditBuilding").innerHTML = '';
 
-			rdt013 = classification.rdt013;
-			rdtCOL05 = classification.rdtCOL05;
-			rdtCOL06 = classification.rdtCOL06;
-			rdt012 = classification.rdt012;
-			rdt011 = classification.rdt011;
-			rdt022 = classification.rdt022;
-			rdt021 = classification.rdt021;
-			rdtLND04 = classification.rdtLND04;
-			rdt015 = classification.rdt015;
-			rdt049 = classification.rdt049;
-			rdt024 = classification.rdt024;
-
-			str013 = '<option value="">--Select Option--</option>';
-			rdt013.forEach(obj => { str013 += '<option value="' + obj.cls_code + '">' + obj.cls_code + ' - ' + obj.description + '</option>'; });
-			strCOL05 = '<option value="">--Select Option--</option>';
-			rdtCOL05.forEach(obj => { strCOL05 += '<option value="' + obj.cls_code + '">' + obj.cls_code + ' - ' + obj.description + '</option>'; });
-			strCOL06 = '<option value="">--Select Option--</option>';
-			rdtCOL06.forEach(obj => { strCOL06 += '<option value="' + obj.cls_code + '">' + obj.cls_code + ' - ' + obj.description + '</option>'; });
-			str012 = '<option value="">--Select Option--</option>';
-			rdt012.forEach(obj => { str012 += '<option value="' + obj.cls_code + '">' + obj.cls_code + ' - ' + obj.description + '</option>'; });
-			str011 = '<option value="">--Select Option--</option>';
-			rdt011.forEach(obj => { str011 += '<option value="' + obj.cls_code + '">' + obj.cls_code + ' - ' + obj.description + '</option>'; });
-			str022 = '<option value="">--Select Option--</option>';
-			rdt022.forEach(obj => { str022 += '<option value="' + obj.cls_code + '">' + obj.cls_code + ' - ' + obj.description + '</option>'; });
-			str021 = '<option value="">--Select Option--</option>';
-			rdt021.forEach(obj => { str021 += '<option value="' + obj.cls_code + '">' + obj.cls_code + ' - ' + obj.description + '</option>'; });
-			strLND04 = '<option value="">--Select Option--</option>';
-			rdtLND04.forEach(obj => { strLND04 += '<option value="' + obj.cls_code + '">' + obj.cls_code + ' - ' + obj.description + '</option>'; });
-			str015 = '<option value="">--Select Option--</option>';
-			rdt015.forEach(obj => { str015 += '<option value="' + obj.cls_code + '">' + obj.cls_code + ' - ' + obj.description + '</option>'; });
-			str049 = '<option value="">--Select Option--</option>';
-			rdt049.forEach(obj => { str049 += '<option value="' + obj.cls_code + '">' + obj.cls_code + ' - ' + obj.description + '</option>'; });
-			str024 = '<option value="">--Select Option--</option>';
-			rdt024.forEach(obj => { str024 += '<option value="' + obj.cls_code + '">' + obj.cls_code + ' - ' + obj.description + '</option>'; });
 
 
 			$('#reservationdate').datetimepicker({ format: 'DD/MM/YYYY', });
 			$('#reservationdate_Land_data_date').datetimepicker({ format: 'DD/MM/YYYY', });
 			$('#reservationdate_Building_data_date').datetimepicker({ format: 'DD/MM/YYYY', });
 
-			document.getElementById("collateral_type").innerHTML = str013; $('#collateral_type').select2();
-			document.getElementById("collateral_registration_flag").innerHTML = strCOL05; $('#collateral_registration_flag').select2();
-			document.getElementById("collateral_provision_flag").innerHTML = strCOL06; $('#collateral_provision_flag').select2();
-			document.getElementById("collateral_status").innerHTML = str012; $('#collateral_status').select2();
 
 			
 			$("#editModal").modal({ backdrop: "static", keyboard: false, show: true });
@@ -208,12 +466,15 @@ var management = function() {
 
 					$("#data_date").val(collateral.data_date);
 					$("#collateral_id").val(collateral.collateral_id);
-					$("#collateral_type").val(collateral.collateral_type).change();
-					$("#collateral_registration_flag").val(collateral.collateral_registration_flag).change();
-					$("#collateral_provision_flag").val(collateral.collateral_provision_flag).change();
-					$("#collateral_status").val(collateral.collateral_status).change();
 					$("#remark_1").val(collateral.remark_1);
 					$("#dept_code").val(collateral.dept_code).change();
+
+					management.getListCollateral(collateral.data_date, function() {
+						$("#collateral_type").val(String(collateral.collateral_type || '')).trigger('change');
+						$("#collateral_registration_flag").val(String(collateral.collateral_registration_flag || '')).trigger('change');
+						$("#collateral_provision_flag").val(String(collateral.collateral_provision_flag || '')).trigger('change');
+						$("#collateral_status").val(String(collateral.collateral_status || '')).trigger('change');
+					});
 
 
 					if (mode != 'copy') {
@@ -411,6 +672,25 @@ var management = function() {
 			configData.data.remark_1 = $("#remark_1").val() || '';
 			configData.data.dept_code = $("#dept_code").val() || '';
 			configData.finalCollateral = finalCollateral;
+
+			if (typeof LKFieldsConfig !== 'undefined' && LKFieldsConfig) {
+				LKFieldsConfig.forEach(function(config) {
+					var fieldID = config.fields_name;
+					if (fieldID && $('#' + fieldID).length) {
+						configData.data[fieldID] = $('#' + fieldID).val() || '';
+						if ((config.display_name_type || '').toUpperCase() === 'DATE') {
+							var data = $('#' + fieldID).val() || '';
+							if (data !== '') {
+								var parts = data.split('/');
+								configData.data[fieldID] = parts[2] + '-' + parts[1] + '-' + parts[0];
+							}
+						}
+					} else {
+						console.warn('Invalid fieldID: ' + fieldID);
+					}
+				});
+			}
+
 
 			
 			configData.listCollateralxId = listCollateralxId;
@@ -800,7 +1080,7 @@ var management = function() {
 			*/
 			var data_date = $("#data_date").val() || '';
 
-			$('#reservationdateLand').datetimepicker({ format: 'DD/MM/YYYY', });
+			$('#reservationdate_Land_data_date').datetimepicker({ format: 'DD/MM/YYYY', });
 			$("#Land_data_date").val(data_date);
 			$("#Land_land_ownership_flag").val('').change();
 			$("#Land_country").val('').change();
@@ -1156,7 +1436,7 @@ var management = function() {
 		
 			var data_date = $("#data_date").val() || '';
 
-			$('#reservationdateBuilding').datetimepicker({ format: 'DD/MM/YYYY', });
+			$('#reservationdate_Building_data_date').datetimepicker({ format: 'DD/MM/YYYY', });
 			$("#Building_data_date").val(data_date);	
 			$("#Building_property_type").val('').change();
 			$("#Building_country").val('').change();
@@ -1316,7 +1596,7 @@ var management = function() {
 			strHtml += '<div class="form-group"> ';
 			strHtml += '<div class="input-group date" ';
 			strHtml += 'id="reservationdateBuilding_data_date_'+i+'" ';
-			strHtml += 'data-target-input="nearest"> ';
+			strHtml += 'data-target-input="nearest" > ';
 			strHtml += '<input type="text" ';
 			strHtml += 'class="form-control datetimepicker-input form-control-sm" ';
 			strHtml += 'data-target="#reservationdateBuilding_data_date_'+i+'" ';
@@ -1589,7 +1869,7 @@ var management = function() {
 		},
 		confirmRemove: function() {
 			$("#modal-delete").modal("hide");
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 
 			var data = {};
 
@@ -1607,13 +1887,13 @@ var management = function() {
 					if (res.status == 'SUCCESS') {
 						setTimeout(function() {
 							toastr.success(res.msg);
-							$("#loadingModal").modal("hide");
+							_hideLoading();
 						}, 500);
 						page.search(numPage);
 					} else {
 						setTimeout(function() {
 							toastr.error(res.msg);
-							$("#loadingModal").modal("hide");
+							_hideLoading();
 						}, 500);
 
 
@@ -1622,7 +1902,7 @@ var management = function() {
 				}, error: function(xhr, ajaxOptions, thrownError) {
 					setTimeout(function() {
 						toastr.error('Failed Delete ! ');
-						$("#loadingModal").modal("hide");
+						_hideLoading();
 					}, 500)
 
 				}
@@ -1720,12 +2000,16 @@ var management = function() {
 			document.getElementById("btnSearchCollateral").disabled = false;
 		},
 
-		/*######################################################*/
+       /*######################################################*/
 
 	};
 
 }();
 jQuery(document).ready(function() {
 
+	$('#reservationdate').on('dp.change', function(e) {
+		if (!e.date) return;
+		management.getListCollateral($('#data_date').val());
+	});
 
 });

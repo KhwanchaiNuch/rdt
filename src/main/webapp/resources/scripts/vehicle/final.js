@@ -50,7 +50,7 @@ var page = function() {
 						});
 				},
 		loadContent: function() {
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 	
 			$.ajax({
 				url: "../collateral/veh/getList?ds=" + ($("#search_data_date").val() || ""),
@@ -137,7 +137,7 @@ var page = function() {
 			$('#search_validation_status').select2();
 			$('#search_dept_code').select2();
 			
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+			_hideLoading();
 		
 		},
 		search: function(p) {
@@ -153,7 +153,7 @@ var page = function() {
 				}
 					
 			
-				$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+				_showLoading();
 				$( "#search_data_date" ).removeClass("is-invalid");
 
 				var table = $('#table').DataTable();
@@ -275,7 +275,7 @@ var page = function() {
 			});
 	
 		
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+			_hideLoading();
 
 
 		},
@@ -293,7 +293,7 @@ var page = function() {
 		view: function(obj) {
 			Vehicle = obj;
 			listVehicle = [];
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			
 			//rdtGE_06 = classification.rdtGE_06;
 
@@ -371,22 +371,23 @@ var page = function() {
 					}, error: function(xhr, ajaxOptions, thrownError) {
 						/*page.updateTable();*/
 						toastr.error(xhr);
-					}
+					},
+					complete: function() { _hideLoading(); }
 				});
 			
 
-
 			$('html, body').animate({ scrollTop: $("#detail").offset().top - 60 }, 500);
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 500);
 		},
 		showValidationModal: function(obj) {
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			document.getElementById("dataTableValidation").innerHTML = "";
 			/*$("#validationModal").modal({backdrop: "static", keyboard: false, show: true });*/
+			
+			
 			var data = {};
-			data.id = obj.pledge_valuation_id+'|'+obj.valuation_group_id;
+			data.id = obj.collateral_id+'|'+obj.vehicle_brand+'|'+obj.other_vehicle_brand_description+'|'+obj.vehicle_type;
 			data.pcs_dte = obj.pcs_dte;
-			data.data_entity = "Pledge_Valuation_Group";
+			data.data_entity = "Vehicle";
 
 			$.ajax({
 				url: '../../validation/getById',
@@ -414,7 +415,7 @@ var page = function() {
 				}
 			});
 			setTimeout(function() {
-				$("#loadingModal").modal("hide");
+				_hideLoading();
 				$("#validationModal").modal({ backdrop: "static", keyboard: false, show: true });
 			}, 500);
 

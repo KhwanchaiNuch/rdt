@@ -97,6 +97,13 @@ public class RDTCollateralService {
 			param.put("mode", "U");
 			Boolean maintPermAdd = roleService.permission(param);
 			map.put("permAdd", maintPermAdd.toString());
+			Map<String, String> paramRemove = new HashMap<String, String>();
+			paramRemove.put("roleId", role);
+			paramRemove.put("deptCode", m.get("dept_code"));
+			paramRemove.put("fcnCode", "Collateral");
+			paramRemove.put("mode", "D");
+			Boolean maintPermRemove = roleService.permission(paramRemove);
+			map.put("permRemove", maintPermRemove.toString());
 			
 			JSONObject jsonData = new JSONObject();
 			jsonData.putAll(map);
@@ -170,8 +177,13 @@ public class RDTCollateralService {
 		}
 		
 		if(objSearch.get("data_date") != "" && objSearch.get("data_date") != null && !objSearch.get("data_date").toString().isEmpty()) {
-			sql += " and  a.data_date = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("data_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("data_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  a.data_date = ? ";
+					params.add(_sqlDate);
+				}
+			}
 		}
 		if(objSearch.get("collateral_id") != "" && objSearch.get("collateral_id") != null && !objSearch.get("collateral_id").toString().isEmpty()) {
 			sql += " and a.collateral_id like '%"+objSearch.get("collateral_id").toString()+"%' ";

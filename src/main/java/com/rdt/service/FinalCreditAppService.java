@@ -183,8 +183,13 @@ public class FinalCreditAppService {
 		
 
 		if(objSearch.get("data_date") != "" && objSearch.get("data_date") != null) {
-			sql += " and  app.pcs_dte = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("data_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("data_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  app.pcs_dte = ? ";
+					params.add(_sqlDate);
+				}
+			}
 		}
 		
 		if(objSearch.get("application_id").toString() != "" && objSearch.get("application_id").toString() != null && !objSearch.get("application_id").toString().isEmpty() ) { 

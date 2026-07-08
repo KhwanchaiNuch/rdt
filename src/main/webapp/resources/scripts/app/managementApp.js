@@ -15,8 +15,7 @@ var management = function() {
     }
 
     function loadClassification(ds, callback) {
-        $('body').append($('#loadingModal'));
-        $("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+        _showLoading();
 
         $.ajax({
             url: "/rdt/maintenance/crd/application/getList?ds=" + (ds || ''),
@@ -29,15 +28,11 @@ var management = function() {
                 if (typeof callback === "function") {
                     callback(res);
                 }
-                setTimeout(function() {
-                    $("#loadingModal").modal("hide");
-                }, 300);
+                _hideLoading();
             },
             error: function(xhr) {
                 toastr.error(xhr.responseText || "Load data failed");
-                setTimeout(function() {
-                    $("#loadingModal").modal("hide");
-                }, 300);
+                _hideLoading();
             }
         });
     }

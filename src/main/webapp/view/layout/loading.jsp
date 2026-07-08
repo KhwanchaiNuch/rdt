@@ -1,37 +1,33 @@
 <%@ page language="java" contentType="text/html; charset=utf-8"
 	pageEncoding="utf-8"%>
-<style>
-#loadingModal {
-    z-index: 200000 !important;
+<script>
+/* Global CSS-overlay loading — replaces Bootstrap #loadingModal */
+var _loadingCount = 0;
+var _loadingTimer = null;
+
+function _showLoading() {
+    _loadingCount++;
+    if (_loadingCount === 1) {
+        if (!$('#_mgmt_loading_overlay').length) {
+            $('body').append('<div id="_mgmt_loading_overlay" style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);z-index:99999;display:flex;align-items:center;justify-content:center;"><div style="background:#fff;padding:24px 48px;border-radius:8px;font-size:16px;box-shadow:0 4px 16px rgba(0,0,0,0.2);"><i class=\"fa fa-spinner fa-spin\" style=\"margin-right:10px;\"></i>Loading...</div></div>');
+        } else {
+            $('#_mgmt_loading_overlay').show();
+        }
+        clearTimeout(_loadingTimer);
+        _loadingTimer = setTimeout(function() {
+            _loadingCount = 0;
+            $('#_mgmt_loading_overlay').hide();
+        }, 30000);
+    }
 }
 
-#loadingModal .modal-dialog {
-    z-index: 200001 !important;
-    pointer-events: none;
+function _hideLoading() {
+    _loadingCount--;
+    if (_loadingCount <= 0) {
+        _loadingCount = 0;
+        clearTimeout(_loadingTimer);
+        setTimeout(function() { $('#_mgmt_loading_overlay').hide(); }, 300);
+    }
 }
+</script>
 
-#loadingModal .modal-content {
-    border: 0;
-    background: transparent;
-    box-shadow: none;
-}
-
-#loadingModal .modal-body {
-    background: #fff;
-    border-radius: 8px;
-    display: inline-block;
-    padding: 18px 28px;
-    box-shadow: 0 4px 18px rgba(0,0,0,0.25);
-}
-</style>
-
-<div class="modal fade" id="loadingModal"  tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" >
-     <div class="modal-dialog modal-sm" style="position: fixed; top: 50%; left: 50%; margin-top: -50px; margin-left: -100px;">
-         <div class="modal-content">
-             <div class="modal-body text-center">
-                 <h3><i class="fa fa-spinner fa-spin"></i> Loading...</h3>
-             </div>
-         </div>
-     </div>
- </div>
- 

@@ -36,7 +36,7 @@ var page = function() {
 			page.loadContent();
 
 		}, loadContent: function() {
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 
 			$.ajax({
 				url: "../crd/collateral/getList?ds=",
@@ -92,11 +92,11 @@ var page = function() {
 
 					setTimeout(function() { $('#search_dept_code').select2();
 					$('#dept_code').select2();
-					$("#loadingModal").modal("hide"); }, 1000);
+					_hideLoading(); }, 1000);
 
 				}, error: function(xhr, ajaxOptions, thrownError) {
 					toastr.error(xhr);
-					setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+					_hideLoading();
 				}
 			});
 
@@ -111,7 +111,7 @@ var page = function() {
 			var counterparty_id = $("#search_counterparty_id").val() || '';
 
 
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			$("#search_data_date").removeClass("is-invalid");
 
 			var table = $('#table').DataTable();
@@ -157,7 +157,11 @@ var page = function() {
 							strHtml += "<tr ondblclick='page.view(" + obj + ")'>";
 							strHtml += '<td>';
 
-							strHtml += '<input type="checkbox" name="selectRow" value="' + data[i].OBJID + '" onchange="management.selectRowDelete()">';
+							if (data[i].permRemove == "true" || data[i].permRemove == "Y") {
+								strHtml += '<input type="checkbox" name="selectRow" value="' + data[i].OBJID + '" onchange="management.selectRowDelete()">';
+							} else {
+								strHtml += '<input type="checkbox" disabled>';
+							}
 							if (data[i].permAdd == "true") {
 								strHtml += "<div class='status circle circle-copy' data-toggle='tooltip' data-placement='right' title='copy'><i class='fas fa-copy' aria-hidden='true' onclick='management.copy(" + obj + ")'></i></div>";
 							} else {
@@ -205,7 +209,7 @@ var page = function() {
 			  $.fn.dataTable.moment('DD/MM/YYYY');
 			var table = $("#table").DataTable({
 				"columnDefs": [
-					{ width: 60, targets: 0 },
+					{ width: 100, targets: 0, orderable: false, searchable: false },
 					{ width: 70, targets: 1 }
 				],"pageLength": paginationMax,
 				"order": [[1, 'desc']] // จัดเรียงตาม data_date ในคอลัมน์ที่ 1 (index 1) จากมากไปน้อย
@@ -219,10 +223,8 @@ var page = function() {
 
 
 			setTimeout(function() {
-				$("#loadingModal").modal("hide");
-				$("#loadingModal").removeClass("in");
+				_hideLoading();
 				$(".modal-backdrop").remove();
-				$("#loadingModal").hide();
 				if (mode == "edit") {
 					page.view(objDetail);
 				}
@@ -242,9 +244,11 @@ var page = function() {
 
 		},
 		view: function(obj) {
+			management.getListCollateral(obj.data_date, function() {
+
 
 			objDetail = obj;
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 
 			rdt013 = classification.rdt013;
 			rdtCOL05 = classification.rdtCOL05;
@@ -480,7 +484,7 @@ var page = function() {
 
 					document.getElementById("detail").style.display = 'block';
 					$('html, body').animate({ scrollTop: $("#detail").offset().top - 60 }, 500);
-					setTimeout(function() { $("#loadingModal").modal("hide"); }, 500);
+					_hideLoading();
 
 
 
@@ -488,13 +492,15 @@ var page = function() {
 					/*page.updateTable();*/
 					toastr.error(xhr);
 					$('html, body').animate({ scrollTop: $("#detail").offset().top - 60 }, 500);
-					setTimeout(function() { $("#loadingModal").modal("hide"); }, 500);
+					_hideLoading();
 				}
 			})
 
 
 
 
+		
+			});
 		},
 		showData: function(id) {
 			console.log("ID : ", id);

@@ -15,7 +15,7 @@ var listauditLogEXC = [];
 var page = function() {
 	return {
 		init: function() {
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			var table = $("#table").DataTable({
 				"columnDefs": [
 					{ "width": "110px", "targets": 0, type: "date" },
@@ -66,16 +66,16 @@ var page = function() {
 					func_Sel.options[func_Sel.options.length] = new Option(y, y);
 				}
 			}
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+			_hideLoading();
 		},
 		loadContent: function() {
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 
 		},
 		search: function(p) {
 			document.getElementById("detail").style.display = 'none';
 
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			console.log('searchauditLog');
 
 
@@ -174,7 +174,7 @@ var page = function() {
 						}
 
 						document.getElementById("dataTable").innerHTML = strHtml;
-						setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+						_hideLoading();
 						page.updateTable();
 
 					} else {
@@ -192,7 +192,7 @@ var page = function() {
 		view: function(obj) {
 
 
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 
 			listauditLogDTL = [];
 			listauditLogEXC = [];
@@ -330,10 +330,9 @@ var page = function() {
 				}, error: function(xhr, ajaxOptions, thrownError) {
 					/*page.updateTable();*/
 					toastr.error(xhr);
-				}
+				},
+				complete: function() { _hideLoading(); }
 			});
-			$('html, body').animate({ scrollTop: $("#detail").offset().top - 60 }, 500);
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 500);
 		},
 		updateTable: function() {
 
@@ -358,7 +357,7 @@ var page = function() {
 				$("span").tooltip({ container: 'body' });
 
 			});
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+			_hideLoading();
 		},
 		showData: function(id) {
 			console.log("ID : ", id);

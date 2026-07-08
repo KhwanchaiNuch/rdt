@@ -93,6 +93,13 @@ public class ActiveAccountorTotalTransactionService {
 			param.put("mode", "A");
 			Boolean maintPermAdd = roleService.permission(param);
 			map.put("permAdd", maintPermAdd.toString());
+			Map<String, String> paramRemove = new HashMap<String, String>();
+			paramRemove.put("roleId", role);
+			paramRemove.put("deptCode", m.get("dept_code"));
+			paramRemove.put("fcnCode", "Active Account or Total Transaction");
+			paramRemove.put("mode", "D");
+			Boolean maintPermRemove = roleService.permission(paramRemove);
+			map.put("permRemove", maintPermRemove.toString());
 			
 			
 			
@@ -199,8 +206,13 @@ public class ActiveAccountorTotalTransactionService {
 
 		
 		if(objSearch.get("data_date") != "" && objSearch.get("data_date") != null && !objSearch.get("data_date").toString().isEmpty()) {
-			sql += " and  a.data_date = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("data_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("data_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  a.data_date = ? ";
+					params.add(_sqlDate);
+				}
+			}
 		}
 		if(!objSearch.get("product_or_service_type").toString().equals("All") && objSearch.get("product_or_service_type") != "" && objSearch.get("product_or_service_type") != null && !objSearch.get("product_or_service_type").toString().isEmpty()) {
 			sql += " and  a.product_or_service_type = ? ";

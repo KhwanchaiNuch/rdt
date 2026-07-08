@@ -37,7 +37,7 @@ var page = function() {
 			page.loadContent();
 
 		},loadContent: function() {
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 	
 			$.ajax({
 				url: "../crd/creditlineavailability/getList?ds=",
@@ -90,11 +90,11 @@ var page = function() {
 					$('#search_dept_code').select2();
 					$('#dept_code').select2();
 			
-					setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+					_hideLoading();
 
 				}, error: function(xhr, ajaxOptions, thrownError) {
 					toastr.error(xhr);
-					setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+					_hideLoading();
 				}
 			});
 			
@@ -109,7 +109,7 @@ var page = function() {
 			var counterparty_id = $("#search_counterparty_id").val() || '';
 
 			
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			$( "#search_data_date" ).removeClass("is-invalid");
 
 			var table = $('#table').DataTable();
@@ -214,7 +214,7 @@ var page = function() {
 		        ],"pageLength": paginationMax
 			});
 
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+			_hideLoading();
 
 
 		},
@@ -231,7 +231,7 @@ var page = function() {
 		},
 		view: function(obj) {
 			var objRow = obj;
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			 
 			rdt019 = classification.rdt019;
 			rdt020 = classification.rdt020; 
@@ -310,13 +310,12 @@ var page = function() {
 					}, error: function(xhr, ajaxOptions, thrownError) {
 						/*page.updateTable();*/
 						toastr.error(xhr);
-					}
+					},
+					complete: function() { _hideLoading(); }
 				});
 			
 
-
 			$('html, body').animate({ scrollTop: $("#detail").offset().top - 60 }, 500);
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 500);
 		},
 		showData : function(id){
 			console.log("ID : ",id);

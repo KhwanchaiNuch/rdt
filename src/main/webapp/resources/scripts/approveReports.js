@@ -26,7 +26,7 @@ var pageApproveReports = function() {
 			
 	
 		
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			var table = $('#tableApproveReports').DataTable();
 			var configData = {};
 			configData.data_date = $('#data_date_approve').val();
@@ -97,7 +97,7 @@ var pageApproveReports = function() {
 					
 					setTimeout(function() {
 						pageApproveReports.updateTable();  
-						$("#loadingModal").modal("hide"); 
+						_hideLoading(); 
 						
 						}, 1000);
 				}, error: function(xhr, ajaxOptions, thrownError) {
@@ -105,7 +105,7 @@ var pageApproveReports = function() {
 					toastr.error("Search Data Error");
 					setTimeout(function() {  
 						pageApproveReports.updateTable();
-						$("#loadingModal").modal("hide"); 
+						_hideLoading(); 
 						}, 1000);
 				}
 			});
@@ -163,7 +163,7 @@ var pageApproveReports = function() {
 		confirmSubmit : function(mode,data) {
 			console.log("confirmSubmit");
 			$("#confirmmodal").modal("hide");
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			
 			
 			if(mode == 'new'){
@@ -195,7 +195,7 @@ var pageApproveReports = function() {
 							setTimeout(function() {
 								pageApproveReports.loadContent();
 								toastr.success('Successfully Approve Data');
-								$("#loadingModal").modal("hide");
+								_hideLoading();
 							}, 300);
 						}else{
 							var graphID = res.graphID ;
@@ -204,7 +204,7 @@ var pageApproveReports = function() {
 					
 							document.getElementById("modal_approveError_detail").innerHTML = "<spen>"+res.msg+"</spen>";
 							setTimeout(function() {
-								$("#loadingModal").modal("hide");
+								_hideLoading();
 								$("#modalApproveError").modal({ backdrop: "static", keyboard: false, show: true });
 							}, 300);
 						}
@@ -218,7 +218,7 @@ var pageApproveReports = function() {
 			}else{
 				setTimeout(function() {
 						toastr.error('Failed run graph Approve ! ');
-						$("#loadingModal").modal("hide");
+						_hideLoading();
 					}, 300)
 			}
 		},

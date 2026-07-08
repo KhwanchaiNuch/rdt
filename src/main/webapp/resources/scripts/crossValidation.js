@@ -26,7 +26,7 @@ var pageCrossValidation = function() {
 		},
 		loadingpagecross: function() {
 
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 
 			var table2 = $("#tableCrossValidation").DataTable();
 			document.getElementById("dataTableCrossValidation").innerHTML = '';
@@ -123,14 +123,14 @@ $.fn.dataTable.moment('DD/MM/YYYY');
 
 			});
 
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+			_hideLoading();
 
 		},
 		reValidate: function() {
 			console.log("Re-Validate");
 
 
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 
 			var Type = $('#data_frequency').val();
 			console.log(Type);
@@ -160,13 +160,13 @@ $.fn.dataTable.moment('DD/MM/YYYY');
 					for (var i = 0; i < listvalidate.length; i++) {
 						pageCrossValidation.runGraph(listvalidate[i].GRAPH_ID, Type);	
 					}
-					setTimeout(function() { $("#loadingModal").modal("hide"); }, 5000);
+					_hideLoading();
 
 
 				}, error: function(xhr, ajaxOptions, thrownError) {
 
 					toastr.error("Search Data Error");
-					setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+					_hideLoading();
 				}
 			});
 
@@ -178,7 +178,7 @@ $.fn.dataTable.moment('DD/MM/YYYY');
 		runGraph: function(graphIDs, page) {
 			pageRunGraph = page;
 
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			permRunGraphExecute = graphIDs;
 			var data_date = $("#data_date_cross").val();
 
@@ -201,7 +201,7 @@ $.fn.dataTable.moment('DD/MM/YYYY');
 					if (res.status == 'SUCCESS') {
 						setTimeout(function() {
 							toastr.success('Successfully Execute Cross Validation');
-							$("#loadingModal").modal("hide");
+							_hideLoading();
 						}, 500);
 					} else {
 						var graphID = res.graphID;
@@ -210,7 +210,7 @@ $.fn.dataTable.moment('DD/MM/YYYY');
 
 						document.getElementById("modal_revaliDate_detail").innerHTML = "<spen>" + res.msg + "</spen>";
 						setTimeout(function() {
-							$("#loadingModal").modal("hide");
+							_hideLoading();
 							$("#modalRevaliDate").modal({ backdrop: "static", keyboard: false, show: true });
 						}, 500);
 
@@ -220,7 +220,7 @@ $.fn.dataTable.moment('DD/MM/YYYY');
 				}, error: function(xhr, ajaxOptions, thrownError) {
 					setTimeout(function() {
 						toastr.error('Failed run graph Execute Cross Validation ! ');
-						$("#loadingModal").modal("hide");
+						_hideLoading();
 					}, 500)
 
 				}

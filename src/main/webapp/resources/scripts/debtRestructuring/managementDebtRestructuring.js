@@ -18,8 +18,7 @@ var management = function() {
     }
 
     function loadClassification(ds, callback) {
-        $('body').append($('#loadingModal'));
-        $("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+        _showLoading();
 
         $.ajax({
             url: "/rdt/maintenance/crd/dr/getList?ds=" + (ds || ''),
@@ -32,15 +31,11 @@ var management = function() {
                 if (typeof callback === "function") {
                     callback(res);
                 }
-                setTimeout(function() {
-                    $("#loadingModal").modal("hide");
-                }, 300);
+                _hideLoading();
             },
             error: function(xhr) {
                 toastr.error(xhr.responseText || "Load data failed");
-                setTimeout(function() {
-                    $("#loadingModal").modal("hide");
-                }, 300);
+                _hideLoading();
             }
         });
     }
@@ -58,8 +53,8 @@ var management = function() {
             width: "100%"
         };
 
-        if (dropdownParent) {
-            config.dropdownParent = dropdownParent;
+        if ($('#editModal').length) {
+            config.dropdownParent = $('#editModal');
         }
 
         $el.select2(config);
@@ -575,7 +570,7 @@ var management = function() {
 
         confirmRemove: function() {
             $("#modal-delete").modal("hide");
-            $("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+            _showLoading();
 
             var data = {};
             data.objIds = selectRemove.toString();
@@ -591,21 +586,21 @@ var management = function() {
                     if (res.status == 'SUCCESS') {
                         setTimeout(function() {
                             toastr.success(res.msg);
-                            $("#loadingModal").modal("hide");
+                            _hideLoading();
                         }, 500);
                         document.getElementById("txtSelectRowDelete").innerHTML = "";
                         page.search(numPage);
                     } else {
                         setTimeout(function() {
                             toastr.error(res.msg);
-                            $("#loadingModal").modal("hide");
+                            _hideLoading();
                         }, 500);
                     }
                 },
                 error: function() {
                     setTimeout(function() {
                         toastr.error('Failed Delete ! ');
-                        $("#loadingModal").modal("hide");
+                        _hideLoading();
                     }, 500);
                 }
             });

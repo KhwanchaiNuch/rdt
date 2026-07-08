@@ -181,13 +181,23 @@ public class FinalDebtRestructuringMethodService {
 		
 
 		if(objSearch.get("data_date") != "" && objSearch.get("data_date") != null) {
-			sql += " and  drm.pcs_dte = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("data_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("data_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  drm.pcs_dte = ? ";
+					params.add(_sqlDate);
+				}
+			}
 		}
 
 		if(objSearch.get("debt_restructuring_date") != "" && objSearch.get("debt_restructuring_date") != null && !objSearch.get("debt_restructuring_date").toString().isEmpty()) {
-			sql += " and  drm.debt_restructuring_date = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("debt_restructuring_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("debt_restructuring_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  drm.debt_restructuring_date = ? ";
+					params.add(_sqlDate);
+				}
+			}
 		}
 		/*if(objSearch.get("debt_restructuring_date").toString() != "" && objSearch.get("debt_restructuring_date").toString() != null && !objSearch.get("debt_restructuring_date").toString().isEmpty() ) { 
 		   sql += " and dr.debt_restructuring_date like '%" + objSearch.get("debt_restructuring_date").toString() + "%' "; 

@@ -96,6 +96,13 @@ public class RDTOstdMonthlyService {
 			param.put("mode", "A");
 			Boolean maintPermAdd = roleService.permission(param);
 			map.put("permAdd", maintPermAdd.toString());
+			Map<String, String> paramRemove = new HashMap<String, String>();
+			paramRemove.put("roleId", role);
+			paramRemove.put("deptCode", m.get("dept_code"));
+			paramRemove.put("fcnCode", "Outstanding Monthly");
+			paramRemove.put("mode", "D");
+			Boolean maintPermRemove = roleService.permission(paramRemove);
+			map.put("permRemove", maintPermRemove.toString());
 			
 			
 			
@@ -177,8 +184,13 @@ public class RDTOstdMonthlyService {
 		}
 		
 		if(objSearch.get("data_date") != "" && objSearch.get("data_date") != null && !objSearch.get("data_date").toString().isEmpty()) {
-			sql += " and  a.data_date = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("data_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("data_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  a.data_date = ? ";
+					params.add(_sqlDate);
+				}
+			}
 		}
 		//if(objSearch.get("transaction_id") != "" && objSearch.get("transaction_id") != null && !objSearch.get("transaction_id").toString().isEmpty()) {
 		//	sql += " and a.transaction_id like '%"+objSearch.get("transaction_id").toString()+"%' ";

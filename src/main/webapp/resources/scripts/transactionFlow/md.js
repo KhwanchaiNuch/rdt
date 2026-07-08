@@ -48,7 +48,7 @@ var page = function() {
 			page.loadContent();
 
 		},loadContent: function() {
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 	
 			$.ajax({
 				url: "../crd/transactionflow/getList?ds=",
@@ -98,11 +98,11 @@ var page = function() {
 					$('#search_dept_code').select2();
 					$('#dept_code').select2();
 			
-					setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+					_hideLoading();
 
 				}, error: function(xhr, ajaxOptions, thrownError) {
 					toastr.error(xhr);
-					setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+					_hideLoading();
 				}
 			});
 			
@@ -117,7 +117,7 @@ var page = function() {
 			var counterparty_id = $("#search_counterparty_id").val() || '';
 
 			
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			$( "#search_data_date" ).removeClass("is-invalid");
 
 			var table = $('#table').DataTable();
@@ -170,7 +170,11 @@ var page = function() {
 							strHtml += "<tr ondblclick='page.view(" + JSON.stringify(newObj) + ")'>";
 								strHtml += '<td>';
 					
-								strHtml += '<input type="checkbox" name="selectRow" value="'+data[i].OBJID+'" onchange="management.selectRowDelete()">';
+								if (data[i].permRemove == "true" || data[i].permRemove == "Y") {
+									strHtml += '<input type="checkbox" name="selectRow" value="'+data[i].OBJID+'" onchange="management.selectRowDelete()">';
+								} else {
+									strHtml += '<input type="checkbox" disabled>';
+								}
 								if(data[i].permAdd == "true"){
 									strHtml += "<div class='status circle circle-copy' data-toggle='tooltip' data-placement='right' title='copy'><i class='fas fa-copy' aria-hidden='true' onclick='management.copy("+obj+")'></i></div>";
 								}else{
@@ -224,7 +228,7 @@ var page = function() {
 			$.fn.dataTable.moment('DD/MM/YYYY');
 			var table = $("#table").DataTable({
 				"columnDefs" : [
-					{ width: 40, targets: 0 },
+					{ width: 100, targets: 0, orderable: false, searchable: false },
 		            { width: 70, targets: 1 },
 					{ width: 140, targets: 2 },
 					{ width: 140, targets: 3 },
@@ -240,7 +244,7 @@ var page = function() {
 			});
 
 			setTimeout(function() { 
-				$("#loadingModal").modal("hide"); 
+				_hideLoading(); 
 				if(mode == "edit"){
 					page.view(objDetail);
 				}
@@ -261,8 +265,10 @@ var page = function() {
 			
 		},
 		view: function(obj) {
+			management.getListTransactionFlow(obj.data_date, function() {
+
 			objDetail = obj;
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			rdt042 = classification.rdt042;
 			rdt060 = classification.rdt060;
 			rdt020 = classification.rdt020;
@@ -503,13 +509,14 @@ var page = function() {
 					}, error: function(xhr, ajaxOptions, thrownError) {
 						/*page.updateTable();*/
 						toastr.error(xhr);
-					}
+					},
+					complete: function() { _hideLoading(); }
 				});
 			
 
-
 			$('html, body').animate({ scrollTop: $("#detail").offset().top - 60 }, 500);
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 500);
+		
+			});
 		},
 		showData : function(id){
 			console.log("ID : ",id);

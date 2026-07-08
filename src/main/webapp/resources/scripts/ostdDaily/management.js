@@ -1,8 +1,42 @@
 var selectRemove = [];
 var management = function() {
+	var _loadingCount = 0;
+	var _loadingTimer = null;
+
+	function _showLoading() {
+		_loadingCount++;
+		if (_loadingCount === 1) {
+			if (!$('#_mgmt_loading_overlay').length) {
+				$('body').append('<div id="_mgmt_loading_overlay" style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);z-index:99999;display:flex;align-items:center;justify-content:center;"><div style="background:#fff;padding:24px 48px;border-radius:8px;font-size:16px;box-shadow:0 4px 16px rgba(0,0,0,0.2);"><i class=\"fa fa-spinner fa-spin\" style=\"margin-right:10px;\"></i>Loading...</div></div>');
+			} else {
+				$('#_mgmt_loading_overlay').show();
+			}
+			clearTimeout(_loadingTimer);
+			_loadingTimer = setTimeout(function() {
+				_loadingCount = 0;
+				$('#_mgmt_loading_overlay').hide();
+			}, 30000);
+		}
+	}
+
+	function _hideLoading() {
+		_loadingCount--;
+		if (_loadingCount <= 0) {
+			_loadingCount = 0;
+			clearTimeout(_loadingTimer);
+			setTimeout(function() { $('#_mgmt_loading_overlay').hide(); }, 300);
+		}
+	}
+
 	
 
 	return {
+		getListOstdDaily: function(ds, done) {
+			// stub - no-op (placeholder for consistency with /maintenance pages)
+			if (typeof done === 'function') {
+				done({});
+			}
+		},
 		add: function() {
 			
 			ostdDaily = {}; 
@@ -189,7 +223,7 @@ var management = function() {
 		},
 		confirmRemove: function(){
 			$("#modal-delete").modal("hide");
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			
 			var data = {};
 
@@ -208,13 +242,13 @@ var management = function() {
 					if(res.status == 'SUCCESS'){
 						setTimeout(function() {
 							toastr.success(res.msg);
-							$("#loadingModal").modal("hide");
+							$('#_mgmt_loading_overlay').hide();
 						}, 500);
 						page.search(numPage);
 					}else{
 						setTimeout(function() {
 							toastr.error(res.msg);
-							$("#loadingModal").modal("hide");
+							$('#_mgmt_loading_overlay').hide();
 						}, 500);
 				
 						
@@ -223,7 +257,7 @@ var management = function() {
 				}, error: function(xhr, ajaxOptions, thrownError) {					
 					setTimeout(function() {
 						toastr.error('Failed Delete ! ');
-						$("#loadingModal").modal("hide");
+						$('#_mgmt_loading_overlay').hide();
 					}, 500)
 				
 				}
@@ -315,5 +349,9 @@ var management = function() {
 }();
 jQuery(document).ready(function() {
 
+	$('#reservationdate').on('dp.change', function(e) {
+		if (!e.date) return;
+		management.getListOstdDaily($('#data_date').val());
+	});
 
 });

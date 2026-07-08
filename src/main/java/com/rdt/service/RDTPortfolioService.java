@@ -96,6 +96,13 @@ public class RDTPortfolioService {
 			param.put("mode", "A");
 			Boolean maintPermAdd = roleService.permission(param);
 			map.put("permAdd", maintPermAdd.toString());
+			Map<String, String> paramRemove = new HashMap<String, String>();
+			paramRemove.put("roleId", role);
+			paramRemove.put("deptCode", m.get("dept_code"));
+			paramRemove.put("fcnCode", "Portfolio");
+			paramRemove.put("mode", "D");
+			Boolean maintPermRemove = roleService.permission(paramRemove);
+			map.put("permRemove", maintPermRemove.toString());
 			
 			
 			
@@ -174,8 +181,13 @@ public class RDTPortfolioService {
 		}
 		
 		if(objSearch.get("data_date") != "" && objSearch.get("data_date") != null && !objSearch.get("data_date").toString().isEmpty()) {
-			sql += " and  data_date = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("data_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("data_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  data_date = ? ";
+					params.add(_sqlDate);
+				}
+			}
 		}
 		if(objSearch.get("portfolio_id") != "" && objSearch.get("portfolio_id") != null && !objSearch.get("portfolio_id").toString().isEmpty()) {
 			sql += " and portfolio_id like '%"+objSearch.get("portfolio_id").toString()+"%' ";

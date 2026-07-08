@@ -12,7 +12,7 @@
 			
 	</bean>
 	<!-- Deploy to Local Server -->
- <bean id="rdtRef"
+   <!--  <bean id="rdtRef"
 		class="org.springframework.jdbc.datasource.DriverManagerDataSource">
 		<property name="driverClassName" value="${jdbc.driver}" />
 		<property name="url" value="${jdbc.url}${jdbc.schema.rdt}" />
@@ -25,15 +25,15 @@
 		<property name="url" value="${jdbc.url}${jdbc.schema.af1}" />
 		<property name="username" value="${jdbc.username}" />
 		<property name="password" value="${jdbc.password}" />
-	</bean> 
+	</bean> -->    
 	<!-- Deploy to Websphere Server -->
-   <!--  <bean id="af1Ref" class="org.springframework.jndi.JndiObjectFactoryBean"> 
+    <bean id="af1Ref" class="org.springframework.jndi.JndiObjectFactoryBean"> 
 		<property name="jndiName" value="jdbc/afDS" />
 	</bean>
 
 	<bean id="rdtRef" class="org.springframework.jndi.JndiObjectFactoryBean">
 		<property name="jndiName" value="jdbc/rdtDS" />
-	</bean>  --> 
+	</bean>   
 
  
 	<bean id="queryAF1" class="com.rdt.dao.Query">

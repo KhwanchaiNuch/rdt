@@ -179,8 +179,13 @@ public class FinalPortfolioService {
 		
 
 		if(objSearch.get("data_date") != "" && objSearch.get("data_date") != null) {
-			sql += " and  prt.pcs_dte = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("data_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("data_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  prt.pcs_dte = ? ";
+					params.add(_sqlDate);
+				}
+			}
 		}
 		
 		if(objSearch.get("portfolio_id").toString() != "" && objSearch.get("portfolio_id").toString() != null && !objSearch.get("portfolio_id").toString().isEmpty() ) { 

@@ -98,6 +98,13 @@ public class RDTReviewService {
 			param.put("mode", "A");
 			Boolean maintPermAdd = roleService.permission(param);
 			map.put("permAdd", maintPermAdd.toString());
+			Map<String, String> paramRemove = new HashMap<String, String>();
+			paramRemove.put("roleId", role);
+			paramRemove.put("deptCode", m.get("dept_code"));
+			paramRemove.put("fcnCode", "Review");
+			paramRemove.put("mode", "D");
+			Boolean maintPermRemove = roleService.permission(paramRemove);
+			map.put("permRemove", maintPermRemove.toString());
 
 			JSONObject jsonData = new JSONObject();
 			jsonData.putAll(map);
@@ -174,14 +181,24 @@ public class RDTReviewService {
 
 		if (objSearch.get("data_date") != "" && objSearch.get("data_date") != null
 				&& !objSearch.get("data_date").toString().isEmpty()) {
-			sql += " and  data_date = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("data_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("data_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  data_date = ? ";
+					params.add(_sqlDate);
+				}
+			}
 		}
 
 		if (objSearch.get("review_date") != "" && objSearch.get("review_date") != null
 				&& !objSearch.get("review_date").toString().isEmpty()) {
-			sql += " and  review_date = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("review_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("review_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  review_date = ? ";
+					params.add(_sqlDate);
+				}
+			}
 		}
 		if (objSearch.get("reference_id") != "" && objSearch.get("reference_id") != null
 				&& !objSearch.get("reference_id").toString().isEmpty()) {

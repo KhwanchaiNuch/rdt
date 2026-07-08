@@ -9,7 +9,7 @@ var refreshData = function() {
 		runGraph :  function(graphIDs,page){
 			pageRunGraph = page;
 				
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			permRunGraphExecute = graphIDs;
 			var data_date = $("#search_data_date").val();
 		
@@ -32,7 +32,7 @@ var refreshData = function() {
 					if(res.status == 'SUCCESS'){
 						setTimeout(function() {
 							toastr.success('Successfully Refresh Data');
-							$("#loadingModal").modal("hide");
+							_hideLoading();
 						}, 500);
 					}else{
 						var graphID = res.graphID ;
@@ -41,7 +41,7 @@ var refreshData = function() {
 				
 						document.getElementById("modal_refreshData_detail").innerHTML = "<spen>"+res.msg+"</spen>";
 						setTimeout(function() {
-							$("#loadingModal").modal("hide");
+							_hideLoading();
 							$("#modalRefreshData").modal({ backdrop: "static", keyboard: false, show: true });
 						}, 500);
 				
@@ -51,7 +51,7 @@ var refreshData = function() {
 				}, error: function(xhr, ajaxOptions, thrownError) {					
 					setTimeout(function() {
 						toastr.error('Failed run graph refreshData ! ');
-						$("#loadingModal").modal("hide");
+						_hideLoading();
 					}, 500)
 				
 				}

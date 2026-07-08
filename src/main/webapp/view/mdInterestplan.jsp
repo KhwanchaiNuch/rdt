@@ -146,7 +146,7 @@
 									<table class="table table-bordered table-striped" id="table">
 										<thead>
 											<tr>
-												<th width="10px">Action</th>
+												<th width="10px"><input type="checkbox" id="selectAllRows" onclick="$('#table input[name=selectRow]').prop('checked', this.checked).trigger('change')" title="Select All"> Action</th>
 												<th width="50px">Data Date</th>
 												<th width="30px">Account ID</th>
 												<th width="60px">Interest Rate Effective Date</th>
@@ -444,5 +444,14 @@
 	
 
 
+
+<script>
+// Auto-sync header checkbox with row checkboxes (Select All toggle)
+$(document).on('change', '#table input[name="selectRow"]', function() {
+    var $all = $('#table input[name="selectRow"]');
+    var $checked = $all.filter(':checked');
+    $('#selectAllRows').prop('checked', $all.length > 0 && $checked.length === $all.length);
+});
+</script>
 </body>
 </html>

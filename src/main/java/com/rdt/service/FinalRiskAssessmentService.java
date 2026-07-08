@@ -179,13 +179,23 @@ public class FinalRiskAssessmentService {
 		
 
 		if(objSearch.get("data_date") != "" && objSearch.get("data_date") != null) {
-			sql += " and  rsk.pcs_dte = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("data_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("data_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  rsk.pcs_dte = ? ";
+					params.add(_sqlDate);
+				}
+			}
 		}
 
 		if(objSearch.get("risk_assessment_date") != "" && objSearch.get("risk_assessment_date") != null && !objSearch.get("risk_assessment_date").toString().isEmpty()) {
-			sql += " and  rsk.risk_assessment_date = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("risk_assessment_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("risk_assessment_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  rsk.risk_assessment_date = ? ";
+					params.add(_sqlDate);
+				}
+			}
 		}		
 
 		if(objSearch.get("reference_id").toString() != "" && objSearch.get("reference_id").toString() != null && !objSearch.get("reference_id").toString().isEmpty() ) { 

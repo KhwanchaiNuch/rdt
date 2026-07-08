@@ -256,8 +256,13 @@ public class FinalCounterpartyDGService {
 		
 
 		if(objSearch.get("data_date") != "" && objSearch.get("data_date") != null) {
-			sql += " and  dg.pcs_dte = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("data_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("data_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  dg.pcs_dte = ? ";
+					params.add(_sqlDate);
+				}
+			}
 		}
 		//if(objSearch.get("customer_name").toString() != "" && objSearch.get("customer_name").toString() != null && !objSearch.get("customer_name").toString().isEmpty() ) {
 		//	sql += " and mn.display_name like '%" + objSearch.get("customer_name").toString() + "%' ";
@@ -373,8 +378,13 @@ public class FinalCounterpartyDGService {
 		
 
 		if(objSearch.get("data_date") != "" && objSearch.get("data_date") != null) {
-			sql += " and  dg.data_date = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("data_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("data_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  dg.data_date = ? ";
+					params.add(_sqlDate);
+				}
+			}
 		}
  
 		if(objSearch.get("debtor_group_id").toString() != "" && objSearch.get("debtor_group_id").toString() != null && !objSearch.get("debtor_group_id").toString().isEmpty()) {

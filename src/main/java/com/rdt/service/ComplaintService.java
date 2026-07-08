@@ -93,6 +93,13 @@ public class ComplaintService {
 			param.put("mode", "A");
 			Boolean maintPermAdd = roleService.permission(param);
 			map.put("permAdd", maintPermAdd.toString());
+			Map<String, String> paramRemove = new HashMap<String, String>();
+			paramRemove.put("roleId", role);
+			paramRemove.put("deptCode", m.get("dept_code"));
+			paramRemove.put("fcnCode", "COMPLAINT");
+			paramRemove.put("mode", "D");
+			Boolean maintPermRemove = roleService.permission(paramRemove);
+			map.put("permRemove", maintPermRemove.toString());
 			
 			
 			
@@ -206,12 +213,22 @@ public class ComplaintService {
 	
 		
 		if(objSearch.get("data_date") != "" && objSearch.get("data_date") != null && !objSearch.get("data_date").toString().isEmpty()) {
-			sql += " and  a.data_date = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("data_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("data_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  a.data_date = ? ";
+					params.add(_sqlDate);
+				}
+			}
 		}
 		if(objSearch.get("complaint_date") != "" && objSearch.get("complaint_date") != null && !objSearch.get("complaint_date").toString().isEmpty()) {
-			sql += " and  a.complaint_date = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("complaint_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("complaint_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  a.complaint_date = ? ";
+					params.add(_sqlDate);
+				}
+			}
 		}
 		if(objSearch.get("complaint_id") != "" && objSearch.get("complaint_id") != null && !objSearch.get("complaint_id").toString().isEmpty()) {
 			   sql += " and a.complaint_id like '%" + objSearch.get("complaint_id").toString() + "%' "; 

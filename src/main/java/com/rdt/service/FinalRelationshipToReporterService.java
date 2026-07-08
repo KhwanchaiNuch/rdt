@@ -186,8 +186,13 @@ public class FinalRelationshipToReporterService {
 		
 
 		if(objSearch.get("data_date") != "" && objSearch.get("data_date") != null) {
-			sql += " and  rtr.pcs_dte = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("data_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("data_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  rtr.pcs_dte = ? ";
+					params.add(_sqlDate);
+				}
+			}
 		}
 		//if(objSearch.get("customer_name").toString() != "" && objSearch.get("customer_name").toString() != null && !objSearch.get("customer_name").toString().isEmpty() ) {
 		//	sql += " and mn.display_name like '%" + objSearch.get("customer_name").toString() + "%' ";

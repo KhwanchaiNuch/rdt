@@ -180,8 +180,13 @@ public class FinalValuationService {
 		
 
 		if(objSearch.get("data_date") != "" && objSearch.get("data_date") != null) {
-			sql += " and  val.pcs_dte = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("data_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("data_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  val.pcs_dte = ? ";
+					params.add(_sqlDate);
+				}
+			}
 		}
 		
 		/*if(objSearch.get("land_collateral_id").toString() != "" && objSearch.get("land_collateral_id").toString() != null && !objSearch.get("land_collateral_id").toString().isEmpty() ) { 
@@ -189,8 +194,13 @@ public class FinalValuationService {
 			}*/
 
 		if(objSearch.get("valuation_date") != "" && objSearch.get("valuation_date") != null && !objSearch.get("valuation_date").toString().isEmpty()) {
-			sql += " and  val.valuation_date = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("valuation_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("valuation_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  val.valuation_date = ? ";
+					params.add(_sqlDate);
+				}
+			}
 		}
 		
 		if(objSearch.get("valuation_group_id").toString() != "" && objSearch.get("valuation_group_id").toString() != null && !objSearch.get("valuation_group_id").toString().isEmpty() ) { 

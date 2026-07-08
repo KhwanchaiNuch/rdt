@@ -24,28 +24,16 @@ var page = (function() {
 
 	function showLoading() {
 		lastActiveEl = document.activeElement; // จำ element ที่ focus อยู่ (เช่นปุ่ม Save)
-		$("#loadingModal").modal({
-			backdrop: "static",
-			keyboard: false,
-			show: true,
-			focus: false // สำคัญ: ไม่ให้ bootstrap บังคับ focus เข้า loadingModal
-		});
+		_showLoading();
 	}
 
 	function hideLoading() {
-		var lm = document.getElementById("loadingModal");
-
-		// ถ้า focus อยู่ใน loadingModal ให้ย้ายออกก่อน
-		if (lm && lm.contains(document.activeElement)) {
-			document.activeElement.blur();
-		}
-
 		// คืน focus กลับไปจุดเดิม (เช่น Save button ใน editModal)
 		if (lastActiveEl && typeof lastActiveEl.focus === "function") {
 			try { lastActiveEl.focus(); } catch (e) { }
 		}
 
-		$("#loadingModal").modal("hide");
+		_hideLoading();
 	}
 
 

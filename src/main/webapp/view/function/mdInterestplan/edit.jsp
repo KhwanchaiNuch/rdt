@@ -30,7 +30,7 @@
 													Date<i class="fas fa-asterisk"></i> : </label>
 												<div class="col-sm-7 col-form-label">
 													<div class="input-group date" id="reservationdate_data_date"
-														data-target-input="nearest" onchange="management.getList()">
+														data-target-input="nearest" onchange="management.getListInterestplan($('#data_date').val())">
 														<input type="text"
 															class="form-control datetimepicker-input form-control-sm"
 															data-target="#reservationdate_data_date" id="data_date"

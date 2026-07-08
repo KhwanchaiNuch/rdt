@@ -224,14 +224,23 @@ public class Process {
     public static String toDateSqlFormat(String dateString){
     	if(isNullOrEmpty(dateString))return null;
         if(!isNullOrEmpty(dateString) && dateString.indexOf("/") > 0){
+            String timePart = "";
+            String datePart = dateString;
             if(dateString.length() > 10){
                 String[] arrDteTme = dateString.split(" ");
-                dateString = arrDteTme[0];
-                String[] arr = dateString.split("/");
-                return arr[2]+"-"+arr[1]+"-"+arr[0]+" "+arrDteTme[1];
-            }else{
-                String[] arr = dateString.split("/");
-                return arr[2]+"-"+arr[1]+"-"+arr[0];
+                datePart = arrDteTme[0];
+                if(arrDteTme.length > 1) timePart = " " + arrDteTme[1];
+            }
+            // Strict validation: reject invalid dates like 31/06/2024
+            try {
+                SimpleDateFormat in = new SimpleDateFormat("dd/MM/yyyy");
+                in.setLenient(false);
+                Date d = in.parse(datePart);
+                SimpleDateFormat out = new SimpleDateFormat("yyyy-MM-dd");
+                return out.format(d) + timePart;
+            } catch (Exception e) {
+                Logger.error(new Exception("toDateSqlFormat invalid date: '" + dateString + "' - " + e.getMessage()));
+                return null;
             }
         }
         return dateString;

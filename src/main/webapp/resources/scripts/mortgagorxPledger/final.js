@@ -27,7 +27,7 @@ var page = function() {
 
 		},
 		loadContent: function() {
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 	
 			$.ajax({
 				url: "../counterparty/mxp/getList?ds=",
@@ -99,7 +99,7 @@ var page = function() {
 			
 			setTimeout(function() { 
 				$('#search_dept_code').select2();
-				$("#loadingModal").modal("hide"); 
+				_hideLoading(); 
 				
 			}, 1000);
 		
@@ -117,7 +117,7 @@ var page = function() {
 				}
 					
 			
-				$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+				_showLoading();
 				$( "#search_data_date" ).removeClass("is-invalid");
 
 				var table = $('#table').DataTable();
@@ -219,7 +219,7 @@ var page = function() {
 			});
 	
 		
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+			_hideLoading();
 
 
 		},
@@ -238,7 +238,7 @@ var page = function() {
 			portfolio = obj;
 			//listCounterpartyXId = [];
 			listCounterpartyWEB = [];
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			
 /*			rdt033 = classification.rdt033;	
 			rdtGRPD_08 = classification.rdtGRPD_08;	*/
@@ -300,25 +300,24 @@ var page = function() {
 					}, error: function(xhr, ajaxOptions, thrownError) {
 						/*page.updateTable();*/
 						toastr.error(xhr);
-					}
+					},
+					complete: function() { _hideLoading(); }
 				});
 			
 
-
 			$('html, body').animate({ scrollTop: $("#detail").offset().top - 60 }, 500);
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 500);
 		},
 		showValidationModal: function(obj) {
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			document.getElementById("dataTableValidation").innerHTML = "";
 			/*$("#validationModal").modal({backdrop: "static", keyboard: false, show: true });*/
 			var data = {};
-			data.id = obj.account_id;
+			data.id = obj.collateral_id+'|'+obj.counterparty_id;
 			data.pcs_dte = obj.pcs_dte;
-			data.data_entity = "Portfolio";
+			data.data_entity = "Mortgagor_x_Pledger";
 
 			$.ajax({
-				url: '../../validation/getById',
+				url: '../validation/getById',
 				type: "POST",
 				data: JSON.stringify(data), // look here!
 				contentType: 'application/json; charset=utf-8',
@@ -343,7 +342,7 @@ var page = function() {
 				}
 			});
 			setTimeout(function() {
-				$("#loadingModal").modal("hide");
+				_hideLoading();
 				$("#validationModal").modal({ backdrop: "static", keyboard: false, show: true });
 			}, 500);
 

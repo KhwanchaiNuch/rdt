@@ -19,7 +19,7 @@ var page = function() {
 	return {
 
 		init: function() {
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			dataTable = $("#table").DataTable({
 				"autoWidth": true,
 				"columnDefs": [{ "width": "70px", "targets": 1, "type": "date-eu", "className": 'dt-body-center' }],"pageLength": paginationMax
@@ -84,13 +84,13 @@ var page = function() {
 				$("div").tooltip({ container: 'body' });
 				$("span").tooltip({ container: 'body' });
 			});
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+			_hideLoading();
 		},
 
 		loadContent: function() {
 			var def = {};
 			page.getBotClass();
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 
 			$.ajax({
 				url: "../crd/legaloperation/search",
@@ -107,17 +107,17 @@ var page = function() {
 					$("div").tooltip({ container: 'body' });
 					$("span").tooltip({ container: 'body' });
 
-					setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+					_hideLoading();
 				}, error: function(xhr, ajaxOptions, thrownError) {
 					toastr.error("Error : " + xhr.status + " - " + xhr.statusText);
-					setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+					_hideLoading();
 				}
 			});
 		},
 
 		search: function() {
 			$("#detail").hide();
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			var searchDataDate = $("#search_data_date").val();
 			var searchAccountID = $("#search_account_id").val();
 			data.search = {};
@@ -140,14 +140,14 @@ var page = function() {
 					$("div").tooltip({ container: 'body' });
 					$("span").tooltip({ container: 'body' });
 
-					setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+					_hideLoading();
 				}, error: function(xhr, ajaxOptions, thrownError) {
 					toastr.error("Error : " + xhr.status + " - " + xhr.statusText);
-					setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+					_hideLoading();
 				}
 			});
 
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+			_hideLoading();
 			//console.log('data.search',data.search);
 		},
 
@@ -289,7 +289,7 @@ var page = function() {
 		submitData: function() {
 			var isValid = page.submitDataValidation();
 			if (isValid == true) {
-				$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+				_showLoading();
 				$.each(data.detailEdit, function(index, value) {
 					if ($("#" + index).length) {
 						data.detailEdit[index] = $("#" + index).val();
@@ -315,15 +315,15 @@ var page = function() {
 							toastr.error(res.msg);
 							console.log(res.exception);
 						}
-						setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+						_hideLoading();
 					}, error: function(xhr, ajaxOptions, thrownError) {
 						toastr.error("Error : " + xhr.status + " - " + xhr.statusText);
-						setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+						_hideLoading();
 					}
 				});
 
 				$('html, body').animate({ scrollTop: $("#detail").offset().top - 60 }, 500);
-				setTimeout(function() { $("#loadingModal").modal("hide"); }, 500);
+				_hideLoading();
 
 			} else {
 				toastr.error("Please Input Required Field");
@@ -343,7 +343,7 @@ var page = function() {
 
 		submitDeleteRow: function() {
 			$("#modal-delete").modal("hide");
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 
 			$.ajax({
 				url: "../crd/legaloperation/remove",
@@ -362,11 +362,11 @@ var page = function() {
 						toastr.error(res.msg);
 					}
 
-					setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+					_hideLoading();
 				}, error: function(xhr, ajaxOptions, thrownError) {
 					//console.log("xhr",xhr,"ajaxOptions",ajaxOptions,"thrownError",thrownError)
 					toastr.error("Error : " + xhr.status + " - " + xhr.statusText);
-					setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+					_hideLoading();
 				}
 			});
 
@@ -499,11 +499,11 @@ var page = function() {
 					$("div").tooltip({ container: 'body' });
 					$("span").tooltip({ container: 'body' });
 				});
-				setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+				_hideLoading();
 			} catch (e) {
-				setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+				_hideLoading();
 			}
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+			_hideLoading();
 		},
 
 		showData: function(id) {

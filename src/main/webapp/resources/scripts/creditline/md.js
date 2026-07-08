@@ -36,7 +36,7 @@ var page = function() {
 			page.loadContent();
 
 		}, loadContent: function() {
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 
 			$.ajax({
 				url: "../crd/creditline/getList?ds=",
@@ -147,16 +147,24 @@ var page = function() {
 								}
 							}
 
+							// FIX #2: set ค่ากลับให้ edit fields จาก window.creditLine
+							for (var __si = 0; __si < LKFieldsConfig.length; __si++) {
+								var __sfn = LKFieldsConfig[__si].fields_name;
+								if (window.creditLine && window.creditLine[__sfn] !== undefined && window.creditLine[__sfn] !== null && window.creditLine[__sfn] !== '') {
+									$("#" + __sfn).val(window.creditLine[__sfn]);
+								}
+							}
+
 					}else{
 						document.getElementById("viewLKFieldsConfig").innerHTML = "";
 						document.getElementById("editLKFieldsConfig").innerHTML = "";
 					}
 
-					setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+					_hideLoading();
 
 				}, error: function(xhr, ajaxOptions, thrownError) {
 					toastr.error(xhr);
-					setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+					_hideLoading();
 				}
 			});
 
@@ -171,7 +179,7 @@ var page = function() {
 			var counterparty_id = $("#search_counterparty_id").val() || '';
 
 
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			$("#search_data_date").removeClass("is-invalid");
 
 			var table = $('#table').DataTable();
@@ -216,7 +224,11 @@ var page = function() {
 							strHtml += "<tr ondblclick='page.view(" + obj + ")'>";
 							strHtml += '<td>';
 
-							strHtml += '<input type="checkbox" name="selectRow" value="' + data[i].OBJID + '" onchange="management.selectRowDelete()">';
+							if (data[i].permRemove == "true" || data[i].permRemove == "Y") {
+								strHtml += '<input type="checkbox" name="selectRow" value="' + data[i].OBJID + '" onchange="management.selectRowDelete()">';
+							} else {
+								strHtml += '<input type="checkbox" disabled>';
+							}
 							if (data[i].permAdd == "true") {
 								strHtml += "<div class='status circle circle-copy' data-toggle='tooltip' data-placement='right' title='copy'><i class='fas fa-copy' aria-hidden='true' onclick='management.copy(" + obj + ")'></i></div>";
 							} else {
@@ -264,7 +276,7 @@ var page = function() {
 $.fn.dataTable.moment('DD/MM/YYYY');
 			var table = $("#table").DataTable({
 				"columnDefs": [
-					{ width: 70, targets: 0 },
+					{ width: 100, targets: 0, orderable: false, searchable: false },
 					{ width: 70, targets: 1 }
 				],
 				"pageLength": paginationMax
@@ -279,7 +291,7 @@ $.fn.dataTable.moment('DD/MM/YYYY');
 
 
 			setTimeout(function() {
-				$("#loadingModal").modal("hide");
+				_hideLoading();
 				if (mode == "edit") {
 					page.view(objDetail);
 				}
@@ -300,8 +312,10 @@ $.fn.dataTable.moment('DD/MM/YYYY');
 
 		},
 		view: function(obj) {
+			management.getListCreditLine(obj.data_date, function() {
+
 			objDetail = obj;
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 
 
 			rdt035 = classification.rdt035;
@@ -579,6 +593,14 @@ $.fn.dataTable.moment('DD/MM/YYYY');
 							}
 						}
 
+						// FIX #2: set ค่ากลับให้ edit fields จาก window.creditLine
+						for (var __si2 = 0; __si2 < LKFieldsConfig.length; __si2++) {
+							var __sfn2 = LKFieldsConfig[__si2].fields_name;
+							if (window.creditLine && window.creditLine[__sfn2] !== undefined && window.creditLine[__sfn2] !== null && window.creditLine[__sfn2] !== '') {
+								$("#" + __sfn2).val(window.creditLine[__sfn2]);
+							}
+						}
+
 					}else{
 						document.getElementById("viewLKFieldsConfig").innerHTML = "";
 						document.getElementById("editLKFieldsConfig").innerHTML = "";
@@ -591,13 +613,13 @@ $.fn.dataTable.moment('DD/MM/YYYY');
 				}, error: function(xhr, ajaxOptions, thrownError) {
 					/*page.updateTable();*/
 					toastr.error(xhr);
-				}
+				},
+				complete: function() { _hideLoading(); }
 			});
 
-
-
 			$('html, body').animate({ scrollTop: $("#detail").offset().top - 60 }, 500);
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 500);
+		
+			});
 		},
 		showData: function(id) {
 			console.log("ID : ", id);

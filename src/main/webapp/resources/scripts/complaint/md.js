@@ -27,7 +27,7 @@ var page = function() {
 			page.loadContent();
 
 		}, loadContent: function() {
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 
 			$.ajax({
 				url: "../../maintenance/mkc/comp/getList?ds=",
@@ -83,11 +83,11 @@ var page = function() {
 					$('#search_fx_agent_flag').select2();
 					$('#search_dept_code').select2();
 					$('#dept_code').select2();
-					$("#loadingModal").modal("hide"); }, 1000);
+					_hideLoading(); }, 1000);
 
 				}, error: function(xhr, ajaxOptions, thrownError) {
 					toastr.error(xhr);
-					setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+					_hideLoading();
 				}
 			});
 
@@ -108,7 +108,7 @@ var page = function() {
 					return
 				}
 			}
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			$("#search_data_date").removeClass("is-invalid");
 
 			var table = $('#table').DataTable();
@@ -156,7 +156,11 @@ var page = function() {
 							var obj = JSON.stringify(data[i]);
 							strHtml += "<tr ondblclick='page.view(" + obj + ")'>";
 							strHtml += '<td>';
-							strHtml += '<input type="checkbox" name="selectRow" value="' + data[i].OBJID + '" onchange="management.selectRowDelete()">';
+							if (data[i].permRemove == "true" || data[i].permRemove == "Y") {
+								strHtml += '<input type="checkbox" name="selectRow" value="' + data[i].OBJID + '" onchange="management.selectRowDelete()">';
+							} else {
+								strHtml += '<input type="checkbox" disabled>';
+							}
 							if (pageType == 'maintenance') {
 								if (data[i].permAdd == "true") {
 									strHtml += "<div class='status circle circle-copy' data-toggle='tooltip' data-placement='right' title='copy'><i class='fas fa-copy' aria-hidden='true' onclick='management.copy(" + obj + ")'></i></div>";
@@ -226,7 +230,7 @@ var page = function() {
 $.fn.dataTable.moment('DD/MM/YYYY');
 			var table = $("#table").DataTable({
 				"columnDefs": [
-					{ width: 70, targets: 0 },
+					{ width: 100, targets: 0, orderable: false, searchable: false },
 					{ width: 100, targets: 1 },
 					{ width: 150, targets: 2 },
 					{ width: 250, targets: 3 },
@@ -239,7 +243,7 @@ $.fn.dataTable.moment('DD/MM/YYYY');
 			});
 
 			setTimeout(function() {
-				$("#loadingModal").modal("hide");
+				_hideLoading();
 				if (mode == "edit") {
 					page.view(objDetail);
 				} else {
@@ -263,11 +267,13 @@ $.fn.dataTable.moment('DD/MM/YYYY');
 
 		},
 		view: function(obj) {
+			management.getListComplaint(obj.data_date, function() {
+
 			console.log("pageType : ", pageType);
 			objDetail = obj;
 			model = {};
 			listComplaintStatus = [];
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 
 			rdt061 = classification.rdt061;
 			rdt062 = classification.rdt062;
@@ -424,13 +430,13 @@ $.fn.dataTable.moment('DD/MM/YYYY');
 				}, error: function(xhr, ajaxOptions, thrownError) {
 					/*page.updateTable();*/
 					toastr.error(xhr);
-				}
+				},
+				complete: function() { _hideLoading(); }
 			});
 
-
-
 			$('html, body').animate({ scrollTop: $("#detail").offset().top - 60 }, 500);
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 500);
+		
+			});
 		},
 		showData: function(id) {
 			console.log("ID : ", id);
@@ -446,7 +452,7 @@ $.fn.dataTable.moment('DD/MM/YYYY');
 			}
 		},
 		showValidationModal: function(obj) {
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			document.getElementById("dataTableValidation").innerHTML = "";
 			/*$("#validationModal").modal({backdrop: "static", keyboard: false, show: true });*/
 			var data = {};
@@ -481,7 +487,7 @@ $.fn.dataTable.moment('DD/MM/YYYY');
 				}
 			});
 			setTimeout(function() {
-				$("#loadingModal").modal("hide");
+				_hideLoading();
 				$("#validationModal").modal({ backdrop: "static", keyboard: false, show: true });
 			}, 500);
 

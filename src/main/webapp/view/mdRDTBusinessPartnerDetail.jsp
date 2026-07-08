@@ -148,7 +148,7 @@
 									<table class="table table-bordered table-striped" id="table">
 										<thead>
 											<tr>
-												<th width="70px">Action</th> 
+												<th width="70px"><input type="checkbox" id="selectAllRows" onclick="$('#table input[name=selectRow]').prop('checked', this.checked).trigger('change')" title="Select All"> Action</th>
 												<th width="100px">Data Date</th>
 												<th width="150px">Contract Number</th>
 												<th>Business Partner Type</th>
@@ -341,5 +341,14 @@
 	<jsp:include page="function/businessPartnerDetail/edit.jsp" />
 	<jsp:include page="function/businessPartnerDetail/delete.jsp" />
 	<jsp:include page="layout/history.jsp" />
+
+<script>
+// Auto-sync header checkbox with row checkboxes (Select All toggle)
+$(document).on('change', '#table input[name="selectRow"]', function() {
+    var $all = $('#table input[name="selectRow"]');
+    var $checked = $all.filter(':checked');
+    $('#selectAllRows').prop('checked', $all.length > 0 && $checked.length === $all.length);
+});
+</script>
 </body>
 </html>

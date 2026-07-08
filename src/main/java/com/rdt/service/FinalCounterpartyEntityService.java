@@ -183,8 +183,13 @@ public class FinalCounterpartyEntityService {
 		
 
 		if(objSearch.get("data_date") != "" && objSearch.get("data_date") != null) {
-			sql += " and  cpen.pcs_dte = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("data_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("data_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  cpen.pcs_dte = ? ";
+					params.add(_sqlDate);
+				}
+			}
 		}
 		
 		

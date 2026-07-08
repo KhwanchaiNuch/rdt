@@ -186,8 +186,13 @@ public class FinalCreditLineGeaService {
 		
  
 		if(objSearch.get("data_date") != "" && objSearch.get("data_date") != null) {
-			sql += " and  gea.pcs_dte = ? ";             //data_date
-			params.add(Process.toDateSqlFormat(objSearch.get("data_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("data_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  gea.pcs_dte = ? ";             //data_date
+					params.add(_sqlDate);
+				}
+			}
 		}	
 		if(objSearch.get("pledge_or_endorsement_id").toString() != "" && objSearch.get("pledge_or_endorsement_id").toString() != null && !objSearch.get("pledge_or_endorsement_id").toString().isEmpty()) {
 			sql += " and gea.pledge_or_endorsement_id like '%" + objSearch.get("pledge_or_endorsement_id").toString() + "%' ";

@@ -31,7 +31,7 @@
 												</label>
 												<div class="col-sm-7 col-form-label">
 													<div class="input-group date" id="reservationdate"
-														data-target-input="nearest" onchange="management.getList()">
+														data-target-input="nearest" onchange="management.getListCollateral($('#data_date').val())">
 														<input type="text"
 															class="form-control datetimepicker-input form-control-sm"
 															data-target="#reservationdate" id="data_date"
@@ -206,7 +206,8 @@
 															<div class="input-group date"
 																id="reservationdateCollateralxId"
 																name="reservationdateCollateralxId"
-																data-target-input="nearest">
+																data-target-input="nearest"
+																onchange="management.getListCollateralxId($('#CollateralxId_data_date').val())" >
 																<input type="text"
 																	class="form-control datetimepicker-input form-control-sm"
 																	data-target="#reservationdateCollateralxId"
@@ -317,7 +318,8 @@
 														<div class="form-group">
 															<div class="input-group date"
 																id="reservationdate_Land_data_date"
-																data-target-input="nearest">
+																data-target-input="nearest"
+																onchange="management.getListLand($('#Land_data_date').val())">
 																<input type="text"
 																	class="form-control datetimepicker-input form-control-sm"
 																	data-target="#reservationdate_Land_data_date"
@@ -442,7 +444,8 @@
 														<div class="form-group">
 															<div class="input-group date"
 																id="reservationdate_Building_data_date"
-																data-target-input="nearest">
+																data-target-input="nearest"
+																onchange="management.getListBuilding($('#Building_data_date').val())">
 																<input type="text"
 																	class="form-control datetimepicker-input form-control-sm"
 																	data-target="#reservationdate_Building_data_date"

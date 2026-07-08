@@ -28,7 +28,7 @@ var page = function() {
 			page.loadContent();
 
 		},loadContent: function() {
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 	
 			$.ajax({
 				url: "../ctp/MortgagorxPledger/getList?ds=",
@@ -74,11 +74,11 @@ var page = function() {
 					$('#search_dept_code').select2();
 					$('#dept_code').select2();
 			
-					setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+					_hideLoading();
 
 				}, error: function(xhr, ajaxOptions, thrownError) {
 					toastr.error(xhr);
-					setTimeout(function() { $("#loadingModal").modal("hide"); }, 1000);
+					_hideLoading();
 				}
 			});
 			
@@ -93,7 +93,7 @@ var page = function() {
 			var collateral_id = $("#search_collateral_id").val() || '';
 
 			
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			$( "#search_data_date" ).removeClass("is-invalid");
 
 			var table = $('#table').DataTable();
@@ -137,7 +137,11 @@ var page = function() {
 							strHtml += "<tr ondblclick='page.view(" + obj + ")'>";
 								strHtml += '<td>';
 					
-								strHtml += '<input type="checkbox" name="selectRow" value="'+data[i].OBJID+'" onchange="management.selectRowDelete()">';
+								if (data[i].permRemove == "true" || data[i].permRemove == "Y") {
+									strHtml += '<input type="checkbox" name="selectRow" value="'+data[i].OBJID+'" onchange="management.selectRowDelete()">';
+								} else {
+									strHtml += '<input type="checkbox" disabled>';
+								}
 								if(data[i].permAdd == "true"){
 									//strHtml += "<div class='status circle circle-copy'><i class='fas fa-copy' aria-hidden='true' onclick='management.copy("+obj+")'></i></div>";
 									strHtml += "<div class='status circle circle-copy' data-toggle='tooltip' data-placement='right' title='copy'><i class='fas fa-copy' aria-hidden='true' onclick='management.copy("+obj+")'></i></div>";
@@ -186,7 +190,7 @@ var page = function() {
 			var table = $("#table").DataTable({
 				"order": [[ 1, "desc" ]],
 				"columnDefs" : [
-					{ width: 40, targets: 0 },
+					{ width: 100, targets: 0, orderable: false, searchable: false },
 		            { width: 70, targets: 1 }
 		        ],"pageLength": paginationMax
 			});
@@ -197,7 +201,7 @@ var page = function() {
 			});
 			
 			setTimeout(function() { 
-				$("#loadingModal").modal("hide"); 
+				_hideLoading(); 
 				if(mode == "edit"){
 					page.view(objDetail);
 				}
@@ -217,9 +221,11 @@ var page = function() {
 			
 		},
 		view: function(obj) {
+			management.getListMortgagorXPledger(obj.data_date, function() {
+
 			//var objRow = obj;
 			objDetail = obj;
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			//rdt042 = classification.rdt042;
 			
 			rdt = {};
@@ -287,13 +293,14 @@ var page = function() {
 					}, error: function(xhr, ajaxOptions, thrownError) {
 						/*page.updateTable();*/
 						toastr.error(xhr);
-					}
+					},
+					complete: function() { _hideLoading(); }
 				});
 			
 
-
 			$('html, body').animate({ scrollTop: $("#detail").offset().top - 60 }, 500);
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 500);
+		
+			});
 		},
 		showData : function(id){
 			console.log("ID : ",id);

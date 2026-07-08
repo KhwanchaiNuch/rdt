@@ -183,13 +183,23 @@ public class FinalInterestIntrvService {
 		
 
 		if(objSearch.get("data_date") != "" && objSearch.get("data_date") != null) {
-			sql += " and  intrv.pcs_dte = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("data_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("data_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  intrv.pcs_dte = ? ";
+					params.add(_sqlDate);
+				}
+			}
 		}	
  
 		if(objSearch.get("effective_date") != "" && objSearch.get("effective_date") != null && !objSearch.get("effective_date").toString().isEmpty()) {		
-			sql += " and  intrv.effective_date = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("effective_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("effective_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  intrv.effective_date = ? ";
+					params.add(_sqlDate);
+				}
+			}
 			 
 		}		
 

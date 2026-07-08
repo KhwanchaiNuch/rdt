@@ -161,7 +161,7 @@
 									<table class="table table-bordered table-striped" id="table">
 										<thead>
 											<tr>
-												<th>Action</th>
+												<th><input type="checkbox" id="selectAllRows" onclick="$('#table input[name=selectRow]').prop('checked', this.checked).trigger('change')" title="Select All"> Action</th>
 												<th>Data Date</th>
 												<th>Suggestion ID</th>
 												<th>Suggestion Date</th>
@@ -408,5 +408,14 @@
 	<jsp:include page="function/suggestion/edit.jsp" />
 	<jsp:include page="function/suggestion/delete.jsp" />
 	<jsp:include page="layout/history.jsp" />
+
+<script>
+// Auto-sync header checkbox with row checkboxes (Select All toggle)
+$(document).on('change', '#table input[name="selectRow"]', function() {
+    var $all = $('#table input[name="selectRow"]');
+    var $checked = $all.filter(':checked');
+    $('#selectAllRows').prop('checked', $all.length > 0 && $checked.length === $all.length);
+});
+</script>
 </body>
 </html>

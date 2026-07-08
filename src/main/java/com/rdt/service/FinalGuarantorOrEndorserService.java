@@ -177,8 +177,13 @@ public class FinalGuarantorOrEndorserService {
 		
 
 		if(objSearch.get("data_date") != "" && objSearch.get("data_date") != null) {
-			sql += " and  ge.pcs_dte = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("data_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("data_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  ge.pcs_dte = ? ";
+					params.add(_sqlDate);
+				}
+			}
 		}
 		
 		if(objSearch.get("guarantor_or_endorser_group_id").toString() != "" && objSearch.get("guarantor_or_endorser_group_id").toString() != null && !objSearch.get("guarantor_or_endorser_group_id").toString().isEmpty() ) { 

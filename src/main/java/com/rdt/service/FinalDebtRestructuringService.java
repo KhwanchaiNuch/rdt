@@ -180,15 +180,25 @@ public class FinalDebtRestructuringService {
 		
 
 		if(objSearch.get("data_date") != "" && objSearch.get("data_date") != null ) {
-			sql += " and  dr.pcs_dte = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("data_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("data_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  dr.pcs_dte = ? ";
+					params.add(_sqlDate);
+				}
+			}
 		}
 		System.out.println("++++++++SQLdebt_restructuring_date+++++++++");
 		System.out.println("debt_restructuring_date : "+objSearch.get("debt_restructuring_date"));
 		
 		if(objSearch.get("debt_restructuring_date") != "" && objSearch.get("debt_restructuring_date") != null && !objSearch.get("debt_restructuring_date").toString().isEmpty()) {
-			sql += " and  dr.debt_restructuring_date = ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("debt_restructuring_date").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("debt_restructuring_date").toString());
+				if (_sqlDate != null) {
+					sql += " and  dr.debt_restructuring_date = ? ";
+					params.add(_sqlDate);
+				}
+			}
 		}
 			
 		/*if(objSearch.get("debt_restructuring_date").toString() != "" && objSearch.get("debt_restructuring_date").toString() != null && !objSearch.get("debt_restructuring_date").toString().isEmpty() ) { 

@@ -30,7 +30,7 @@ var page = function() {
 
 		},
 		loadContent: function() {
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 
 			$.ajax({
 				url: "/rdt/maintenance/crd/billingorexpectedpayment/getList?ds=",
@@ -72,13 +72,11 @@ var page = function() {
 					setTimeout(function() {
 						$('#search_dept_code').select2();
 						$('#dept_code').select2();
-						$("#loadingModal").modal("hide");
+						_hideLoading();
 					}, 1000);
 				}, error: function(xhr, ajaxOptions, thrownError) {
 					toastr.error(xhr);
-					setTimeout(function() {
-						$("#loadingModal").modal("hide");
-					}, 1000);
+					_hideLoading();
 				}
 
 			});
@@ -97,7 +95,7 @@ var page = function() {
 
 			var account_id = $("#search_account_id").val() || '';
 
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			$("#search_date_date").removeClass("is-invalid");
 
 			var table = $('#table').DataTable();
@@ -143,7 +141,11 @@ var page = function() {
 							strHtml += "<tr ondblclick='page.view(" + obj + ")'>";
 							strHtml += '<td width="70px">';
 
-							strHtml += '<input type="checkbox" name="selectRow" value="' + data[i].OBJID + '" onchange="management.selectRowDelete()">';
+							if (data[i].permRemove == "true" || data[i].permRemove == "Y") {
+								strHtml += '<input type="checkbox" name="selectRow" value="' + data[i].OBJID + '" onchange="management.selectRowDelete()">';
+							} else {
+								strHtml += '<input type="checkbox" disabled>';
+							}
 							if (data[i].permAdd == "true") {
 								strHtml += "<div class='status circle circle-copy' data-toggle='tooltip' data-placement='right' title='copy'><i class='fas fa-copy' aria-hidden='true' onclick='management.copy(" + obj + ")'></i></div>";
 							} else {
@@ -189,6 +191,7 @@ var page = function() {
 		updateTable: function() {
 
 			var table = $("#table").DataTable({
+				"columnDefs": [{ "width": 100, "targets": 0, "orderable": false, "searchable": false }],
 				"pageLength": paginationMax
 			});
 			$(document).ready(function() {
@@ -197,7 +200,7 @@ var page = function() {
 
 			});
 			setTimeout(function() {
-				$("#loadingModal").modal("hide");
+				_hideLoading();
 				if (mode == "edit") {
 					page.view(objDetail);
 				}
@@ -215,12 +218,14 @@ var page = function() {
 			page.search(numPage);
 		},
 		view: function(obj) {
+			management.getListBillingorExpectedPayment(obj.data_date, function() {
+
 			BillingorExpectedPayment = obj;
 			objDetail = obj;
 			console.log("OBJ BillingorExpectedPayment MD ", BillingorExpectedPayment);
 
 
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 
 			rdt046 = classification.rdt046;
 
@@ -300,13 +305,14 @@ var page = function() {
 				}, error: function(xhr, ajaxOptions, thrownError) {
 					/*page.updateTable();*/
 					toastr.error(xhr);
-				}
+				},
+				complete: function() { _hideLoading(); }
 			});
-			$('html, body').animate({ scrollTop: $("#detail").offset().top - 60 }, 500);
-			setTimeout(function() { $("#loadingModal").modal("hide"); }, 500);
+		
+			});
 		},
 		showValidationModal: function(obj) {
-			$("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
+			_showLoading();
 			document.getElementById("dataTableValidation").innerHTML = "";
 			/*$("#validationModal").modal({backdrop: "static", keyboard: false, show: true });*/
 			var data = {};
@@ -339,7 +345,7 @@ var page = function() {
 				}
 			});
 			setTimeout(function() {
-				$("#loadingModal").modal("hide");
+				_hideLoading();
 				$("#validationModal").modal({ backdrop: "static", keyboard: false, show: true });
 			}, 500);
 

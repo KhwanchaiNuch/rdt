@@ -153,8 +153,13 @@ public class AuditLogHDRService {
 		}
 		if (objSearch.get("CREATE_DATE") != "" && objSearch.get("CREATE_DATE") != null
 				&& !objSearch.get("CREATE_DATE").toString().isEmpty()) {
-			sql += " and  CREATE_DATE >= ? ";
-			params.add(Process.toDateSqlFormat(objSearch.get("CREATE_DATE").toString()));
+			{
+				String _sqlDate = Process.toDateSqlFormat(objSearch.get("CREATE_DATE").toString());
+				if (_sqlDate != null) {
+					sql += " and  CREATE_DATE >= ? ";
+					params.add(_sqlDate);
+				}
+			}
 		}
 		if (objSearch.get("DATE_TO") != "" && objSearch.get("DATE_TO") != null
 				&& !objSearch.get("DATE_TO").toString().isEmpty()) {

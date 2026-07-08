@@ -84,10 +84,8 @@
         return html;
     }
 
-    function loadClassification(ds, callback,uri) {
-        $('body').append($('#loadingModal'));
-        $("#loadingModal").modal({ backdrop: "static", keyboard: false, show: true });
-
+    function loadClassification(ds, callback, uri) {
+        _showLoading();
         $.ajax({
             url: uri + (ds || ''),
             type: "GET",
@@ -99,15 +97,12 @@
                 if (typeof callback === "function") {
                     callback(res);
                 }
-                setTimeout(function() {
-                    $("#loadingModal").modal("hide");
-                }, 300);
             },
             error: function(xhr) {
                 toastr.error(xhr.responseText || "Load data failed");
-                setTimeout(function() {
-                    $("#loadingModal").modal("hide");
-                }, 300);
+            },
+            complete: function() {
+                _hideLoading();
             }
         });
     }
